@@ -1,0 +1,27 @@
+
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_accounts.py ____________________
+ImportError while importing test module '/home/ubuntu/workspace/superior_ticket system/tests/test_accounts.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_accounts.py:4: in <module>
+    from tickets import services as s
+E   ImportError: cannot import name 'services' from 'tickets' (/home/ubuntu/workspace/superior_ticket system/tickets/__init__.py)
+____________________ ERROR collecting tests/test_booking.py ____________________
+ImportError while importing test module '/home/ubuntu/workspace/superior_ticket system/tests/test_booking.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_booking.py:7: in <module>
+    from tickets import services as s
+E   ImportError: cannot import name 'services' from 'tickets' (/home/ubuntu/workspace/superior_ticket system/tickets/__init__.py)
+=========================== short test summary info ============================
+ERROR tests/test_accounts.py
+ERROR tests/test_booking.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 0.29s

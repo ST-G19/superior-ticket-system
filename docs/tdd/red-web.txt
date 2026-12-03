@@ -1,0 +1,561 @@
+FFFFFFFFFFFF                                                             [100%]
+=================================== FAILURES ===================================
+_______________________ test_public_routes_and_contacts ________________________
+
+client = <django.test.client.Client object at 0x76a7ff2be240>
+world = namespace(admin=<Account: Person 1 (admin)>, customer=<Account: Person 2 (customer)>, other=<Account: Person 3 (custom..., <Seat: A A05>, <Seat: A A06>], contact={'name': 'Order Contact', 'email': 'order@example.tw', 'phone': '0912345678'})
+
+    def test_public_routes_and_contacts(client,world):
+        for url in ['/',f'/concerts/{world.concert.pk}/',f'/shows/{world.show.pk}/','/faq/','/register/','/login/customer/','/login/admin/']:
+>           assert client.get(url).status_code==200
+E           assert 404 == 200
+E            +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+E            +    where <HttpResponseNotFound status_code=404, "text/html; charset=utf-8"> = get('/')
+E            +      where get = <django.test.client.Client object at 0x76a7ff2be240>.get
+
+tests/test_web.py:19: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:293 Not Found: /
+___________ test_login_leading_zero_logout_and_old_challenge_replay ____________
+
+client = <django.test.client.Client object at 0x76a7ff2bdca0>
+world = namespace(admin=<Account: Person 1 (admin)>, customer=<Account: Person 2 (customer)>, other=<Account: Person 3 (custom..., <Seat: A A05>, <Seat: A A06>], contact={'name': 'Order Contact', 'email': 'order@example.tw', 'phone': '0912345678'})
+
+    def test_login_leading_zero_logout_and_old_challenge_replay(client,world):
+>       with patch('tickets.views.new_code',return_value='001234'):
+
+tests/test_web.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/unittest/mock.py:1442: in __enter__
+    self.target = self.getter()
+                  ^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'tickets.views'
+
+    def resolve_name(name):
+        """
+        Resolve a name to an object.
+    
+        It is expected that `name` will be a string in one of the following
+        formats, where W is shorthand for a valid Python identifier and dot stands
+        for a literal period in these pseudo-regexes:
+    
+        W(.W)*
+        W(.W)*:(W(.W)*)?
+    
+        The first form is intended for backward compatibility only. It assumes that
+        some part of the dotted name is a package, and the rest is an object
+        somewhere within that package, possibly nested inside other objects.
+        Because the place where the package stops and the object hierarchy starts
+        can't be inferred by inspection, repeated attempts to import must be done
+        with this form.
+    
+        In the second form, the caller makes the division point clear through the
+        provision of a single colon: the dotted name to the left of the colon is a
+        package to be imported, and the dotted name to the right is the object
+        hierarchy within that package. Only one import is needed in this form. If
+        it ends with the colon, then a module object is returned.
+    
+        The function will return an object (which might be a module), or raise one
+        of the following exceptions:
+    
+        ValueError - if `name` isn't in a recognised format
+        ImportError - if an import failed when it shouldn't have
+        AttributeError - if a failure occurred when traversing the object hierarchy
+                         within the imported package to get to the desired object.
+        """
+        global _NAME_PATTERN
+        if _NAME_PATTERN is None:
+            # Lazy import to speedup Python startup time
+            import re
+            dotted_words = r'(?!\d)(\w+)(\.(?!\d)(\w+))*'
+            _NAME_PATTERN = re.compile(f'^(?P<pkg>{dotted_words})'
+                                       f'(?P<cln>:(?P<obj>{dotted_words})?)?$',
+                                       re.UNICODE)
+    
+        m = _NAME_PATTERN.match(name)
+        if not m:
+            raise ValueError(f'invalid format: {name!r}')
+        gd = m.groupdict()
+        if gd.get('cln'):
+            # there is a colon - a one-step import is all that's needed
+            mod = importlib.import_module(gd['pkg'])
+            parts = gd.get('obj')
+            parts = parts.split('.') if parts else []
+        else:
+            # no colon - have to iterate to find the package boundary
+            parts = name.split('.')
+            modname = parts.pop(0)
+            # first part *must* be a module/package.
+            mod = importlib.import_module(modname)
+            while parts:
+                p = parts[0]
+                s = f'{modname}.{p}'
+                try:
+                    mod = importlib.import_module(s)
+                    parts.pop(0)
+                    modname = s
+                except ImportError:
+                    break
+        # if we reach this point, mod is the module, already imported, and
+        # parts is the list of parts in the object hierarchy to be traversed, or
+        # an empty list if just the module is wanted.
+        result = mod
+        for p in parts:
+>           result = getattr(result, p)
+                     ^^^^^^^^^^^^^^^^^^
+E           AttributeError: module 'tickets' has no attribute 'views'
+
+/usr/lib/python3.12/pkgutil.py:528: AttributeError
+__________ test_failed_attempt_consumes_code_and_refresh_invalidates ___________
+
+client = <django.test.client.Client object at 0x76a7ff27e210>
+world = namespace(admin=<Account: Person 1 (admin)>, customer=<Account: Person 2 (customer)>, other=<Account: Person 3 (custom..., <Seat: A A05>, <Seat: A A06>], contact={'name': 'Order Contact', 'email': 'order@example.tw', 'phone': '0912345678'})
+
+    def test_failed_attempt_consumes_code_and_refresh_invalidates(client,world):
+>       client.get('/login/customer/'); old=dict(client.session['challenge'])
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_web.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <django.contrib.sessions.backends.db.SessionStore object at 0x76a7ff27fd70>
+key = 'challenge'
+
+    def __getitem__(self, key):
+>       return self._session[key]
+               ^^^^^^^^^^^^^^^^^^
+E       KeyError: 'challenge'
+
+.venv/lib/python3.12/site-packages/django/contrib/sessions/backends/base.py:55: KeyError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:293 Not Found: /login/customer/
+__________________ test_wrong_or_missing_challenge_rejected[] __________________
+
+client = <django.test.client.Client object at 0x76a7ff27da00>
+world = namespace(admin=<Account: Person 1 (admin)>, customer=<Account: Person 2 (customer)>, other=<Account: Person 3 (custom..., <Seat: A A05>, <Seat: A A06>], contact={'name': 'Order Contact', 'email': 'order@example.tw', 'phone': '0912345678'})
+code = ''
+
+    @pytest.mark.parametrize('code',['','123','999999'])
+    def test_wrong_or_missing_challenge_rejected(client,world,code):
+>       with patch('tickets.views.new_code',return_value='123456'):
+
+tests/test_web.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/unittest/mock.py:1442: in __enter__
+    self.target = self.getter()
+                  ^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'tickets.views'
+
+    def resolve_name(name):
+        """
+        Resolve a name to an object.
+    
+        It is expected that `name` will be a string in one of the following
+        formats, where W is shorthand for a valid Python identifier and dot stands
+        for a literal period in these pseudo-regexes:
+    
+        W(.W)*
+        W(.W)*:(W(.W)*)?
+    
+        The first form is intended for backward compatibility only. It assumes that
+        some part of the dotted name is a package, and the rest is an object
+        somewhere within that package, possibly nested inside other objects.
+        Because the place where the package stops and the object hierarchy starts
+        can't be inferred by inspection, repeated attempts to import must be done
+        with this form.
+    
+        In the second form, the caller makes the division point clear through the
+        provision of a single colon: the dotted name to the left of the colon is a
+        package to be imported, and the dotted name to the right is the object
+        hierarchy within that package. Only one import is needed in this form. If
+        it ends with the colon, then a module object is returned.
+    
+        The function will return an object (which might be a module), or raise one
+        of the following exceptions:
+    
+        ValueError - if `name` isn't in a recognised format
+        ImportError - if an import failed when it shouldn't have
+        AttributeError - if a failure occurred when traversing the object hierarchy
+                         within the imported package to get to the desired object.
+        """
+        global _NAME_PATTERN
+        if _NAME_PATTERN is None:
+            # Lazy import to speedup Python startup time
+            import re
+            dotted_words = r'(?!\d)(\w+)(\.(?!\d)(\w+))*'
+            _NAME_PATTERN = re.compile(f'^(?P<pkg>{dotted_words})'
+                                       f'(?P<cln>:(?P<obj>{dotted_words})?)?$',
+                                       re.UNICODE)
+    
+        m = _NAME_PATTERN.match(name)
+        if not m:
+            raise ValueError(f'invalid format: {name!r}')
+        gd = m.groupdict()
+        if gd.get('cln'):
+            # there is a colon - a one-step import is all that's needed
+            mod = importlib.import_module(gd['pkg'])
+            parts = gd.get('obj')
+            parts = parts.split('.') if parts else []
+        else:
+            # no colon - have to iterate to find the package boundary
+            parts = name.split('.')
+            modname = parts.pop(0)
+            # first part *must* be a module/package.
+            mod = importlib.import_module(modname)
+            while parts:
+                p = parts[0]
+                s = f'{modname}.{p}'
+                try:
+                    mod = importlib.import_module(s)
+                    parts.pop(0)
+                    modname = s
+                except ImportError:
+                    break
+        # if we reach this point, mod is the module, already imported, and
+        # parts is the list of parts in the object hierarchy to be traversed, or
+        # an empty list if just the module is wanted.
+        result = mod
+        for p in parts:
+>           result = getattr(result, p)
+                     ^^^^^^^^^^^^^^^^^^
+E           AttributeError: module 'tickets' has no attribute 'views'
+
+/usr/lib/python3.12/pkgutil.py:528: AttributeError
+________________ test_wrong_or_missing_challenge_rejected[123] _________________
+
+client = <django.test.client.Client object at 0x76a7ff2d54c0>
+world = namespace(admin=<Account: Person 1 (admin)>, customer=<Account: Person 2 (customer)>, other=<Account: Person 3 (custom..., <Seat: A A05>, <Seat: A A06>], contact={'name': 'Order Contact', 'email': 'order@example.tw', 'phone': '0912345678'})
+code = '123'
+
+    @pytest.mark.parametrize('code',['','123','999999'])
+    def test_wrong_or_missing_challenge_rejected(client,world,code):
+>       with patch('tickets.views.new_code',return_value='123456'):
+
+tests/test_web.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/unittest/mock.py:1442: in __enter__
+    self.target = self.getter()
+                  ^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'tickets.views'
+
+    def resolve_name(name):
+        """
+        Resolve a name to an object.
+    
+        It is expected that `name` will be a string in one of the following
+        formats, where W is shorthand for a valid Python identifier and dot stands
+        for a literal period in these pseudo-regexes:
+    
+        W(.W)*
+        W(.W)*:(W(.W)*)?
+    
+        The first form is intended for backward compatibility only. It assumes that
+        some part of the dotted name is a package, and the rest is an object
+        somewhere within that package, possibly nested inside other objects.
+        Because the place where the package stops and the object hierarchy starts
+        can't be inferred by inspection, repeated attempts to import must be done
+        with this form.
+    
+        In the second form, the caller makes the division point clear through the
+        provision of a single colon: the dotted name to the left of the colon is a
+        package to be imported, and the dotted name to the right is the object
+        hierarchy within that package. Only one import is needed in this form. If
+        it ends with the colon, then a module object is returned.
+    
+        The function will return an object (which might be a module), or raise one
+        of the following exceptions:
+    
+        ValueError - if `name` isn't in a recognised format
+        ImportError - if an import failed when it shouldn't have
+        AttributeError - if a failure occurred when traversing the object hierarchy
+                         within the imported package to get to the desired object.
+        """
+        global _NAME_PATTERN
+        if _NAME_PATTERN is None:
+            # Lazy import to speedup Python startup time
+            import re
+            dotted_words = r'(?!\d)(\w+)(\.(?!\d)(\w+))*'
+            _NAME_PATTERN = re.compile(f'^(?P<pkg>{dotted_words})'
+                                       f'(?P<cln>:(?P<obj>{dotted_words})?)?$',
+                                       re.UNICODE)
+    
+        m = _NAME_PATTERN.match(name)
+        if not m:
+            raise ValueError(f'invalid format: {name!r}')
+        gd = m.groupdict()
+        if gd.get('cln'):
+            # there is a colon - a one-step import is all that's needed
+            mod = importlib.import_module(gd['pkg'])
+            parts = gd.get('obj')
+            parts = parts.split('.') if parts else []
+        else:
+            # no colon - have to iterate to find the package boundary
+            parts = name.split('.')
+            modname = parts.pop(0)
+            # first part *must* be a module/package.
+            mod = importlib.import_module(modname)
+            while parts:
+                p = parts[0]
+                s = f'{modname}.{p}'
+                try:
+                    mod = importlib.import_module(s)
+                    parts.pop(0)
+                    modname = s
+                except ImportError:
+                    break
+        # if we reach this point, mod is the module, already imported, and
+        # parts is the list of parts in the object hierarchy to be traversed, or
+        # an empty list if just the module is wanted.
+        result = mod
+        for p in parts:
+>           result = getattr(result, p)
+                     ^^^^^^^^^^^^^^^^^^
+E           AttributeError: module 'tickets' has no attribute 'views'
+
+/usr/lib/python3.12/pkgutil.py:528: AttributeError
+_______________ test_wrong_or_missing_challenge_rejected[999999] _______________
+
+client = <django.test.client.Client object at 0x76a7ff2bc6e0>
+world = namespace(admin=<Account: Person 1 (admin)>, customer=<Account: Person 2 (customer)>, other=<Account: Person 3 (custom..., <Seat: A A05>, <Seat: A A06>], contact={'name': 'Order Contact', 'email': 'order@example.tw', 'phone': '0912345678'})
+code = '999999'
+
+    @pytest.mark.parametrize('code',['','123','999999'])
+    def test_wrong_or_missing_challenge_rejected(client,world,code):
+>       with patch('tickets.views.new_code',return_value='123456'):
+
+tests/test_web.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/unittest/mock.py:1442: in __enter__
+    self.target = self.getter()
+                  ^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'tickets.views'
+
+    def resolve_name(name):
+        """
+        Resolve a name to an object.
+    
+        It is expected that `name` will be a string in one of the following
+        formats, where W is shorthand for a valid Python identifier and dot stands
+        for a literal period in these pseudo-regexes:
+    
+        W(.W)*
+        W(.W)*:(W(.W)*)?
+    
+        The first form is intended for backward compatibility only. It assumes that
+        some part of the dotted name is a package, and the rest is an object
+        somewhere within that package, possibly nested inside other objects.
+        Because the place where the package stops and the object hierarchy starts
+        can't be inferred by inspection, repeated attempts to import must be done
+        with this form.
+    
+        In the second form, the caller makes the division point clear through the
+        provision of a single colon: the dotted name to the left of the colon is a
+        package to be imported, and the dotted name to the right is the object
+        hierarchy within that package. Only one import is needed in this form. If
+        it ends with the colon, then a module object is returned.
+    
+        The function will return an object (which might be a module), or raise one
+        of the following exceptions:
+    
+        ValueError - if `name` isn't in a recognised format
+        ImportError - if an import failed when it shouldn't have
+        AttributeError - if a failure occurred when traversing the object hierarchy
+                         within the imported package to get to the desired object.
+        """
+        global _NAME_PATTERN
+        if _NAME_PATTERN is None:
+            # Lazy import to speedup Python startup time
+            import re
+            dotted_words = r'(?!\d)(\w+)(\.(?!\d)(\w+))*'
+            _NAME_PATTERN = re.compile(f'^(?P<pkg>{dotted_words})'
+                                       f'(?P<cln>:(?P<obj>{dotted_words})?)?$',
+                                       re.UNICODE)
+    
+        m = _NAME_PATTERN.match(name)
+        if not m:
+            raise ValueError(f'invalid format: {name!r}')
+        gd = m.groupdict()
+        if gd.get('cln'):
+            # there is a colon - a one-step import is all that's needed
+            mod = importlib.import_module(gd['pkg'])
+            parts = gd.get('obj')
+            parts = parts.split('.') if parts else []
+        else:
+            # no colon - have to iterate to find the package boundary
+            parts = name.split('.')
+            modname = parts.pop(0)
+            # first part *must* be a module/package.
+            mod = importlib.import_module(modname)
+            while parts:
+                p = parts[0]
+                s = f'{modname}.{p}'
+                try:
+                    mod = importlib.import_module(s)
+                    parts.pop(0)
+                    modname = s
+                except ImportError:
+                    break
+        # if we reach this point, mod is the module, already imported, and
+        # parts is the list of parts in the object hierarchy to be traversed, or
+        # an empty list if just the module is wanted.
+        result = mod
+        for p in parts:
+>           result = getattr(result, p)
+                     ^^^^^^^^^^^^^^^^^^
+E           AttributeError: module 'tickets' has no attribute 'views'
+
+/usr/lib/python3.12/pkgutil.py:528: AttributeError
+___________________ test_challenge_bound_to_session_and_role ___________________
+
+world = namespace(admin=<Account: Person 1 (admin)>, customer=<Account: Person 2 (customer)>, other=<Account: Person 3 (custom..., <Seat: A A05>, <Seat: A A06>], contact={'name': 'Order Contact', 'email': 'order@example.tw', 'phone': '0912345678'})
+
+    def test_challenge_bound_to_session_and_role(world):
+>       a,b=Client(),Client(); a.get('/login/customer/'); c=a.session['challenge']
+                                                            ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_web.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <django.contrib.sessions.backends.db.SessionStore object at 0x76a7ff27cda0>
+key = 'challenge'
+
+    def __getitem__(self, key):
+>       return self._session[key]
+               ^^^^^^^^^^^^^^^^^^
+E       KeyError: 'challenge'
+
+.venv/lib/python3.12/site-packages/django/contrib/sessions/backends/base.py:55: KeyError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:293 Not Found: /login/customer/
+__________________ test_role_boundaries_and_every_admin_page ___________________
+
+client = <django.test.client.Client object at 0x76a7ff27e090>
+world = namespace(admin=<Account: Person 1 (admin)>, customer=<Account: Person 2 (customer)>, other=<Account: Person 3 (custom..., <Seat: A A05>, <Seat: A A06>], contact={'name': 'Order Contact', 'email': 'order@example.tw', 'phone': '0912345678'})
+
+    def test_role_boundaries_and_every_admin_page(client,world):
+>       assert login(client,world.customer).status_code==302
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_web.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_web.py:14: in login
+    challenge=client.session['challenge']
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <django.contrib.sessions.backends.db.SessionStore object at 0x76a7ff27e900>
+key = 'challenge'
+
+    def __getitem__(self, key):
+>       return self._session[key]
+               ^^^^^^^^^^^^^^^^^^
+E       KeyError: 'challenge'
+
+.venv/lib/python3.12/site-packages/django/contrib/sessions/backends/base.py:55: KeyError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:293 Not Found: /login/customer/
+___________________ test_browser_post_flow_and_confirmation ____________________
+
+client = <django.test.client.Client object at 0x76a7ff2a05f0>
+world = namespace(admin=<Account: Person 1 (admin)>, customer=<Account: Person 2 (customer)>, other=<Account: Person 3 (custom..., <Seat: A A05>, <Seat: A A06>], contact={'name': 'Order Contact', 'email': 'order@example.tw', 'phone': '0912345678'})
+
+    def test_browser_post_flow_and_confirmation(client,world):
+>       login(client,world.customer)
+
+tests/test_web.py:73: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_web.py:14: in login
+    challenge=client.session['challenge']
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <django.contrib.sessions.backends.db.SessionStore object at 0x76a7ff2a0320>
+key = 'challenge'
+
+    def __getitem__(self, key):
+>       return self._session[key]
+               ^^^^^^^^^^^^^^^^^^
+E       KeyError: 'challenge'
+
+.venv/lib/python3.12/site-packages/django/contrib/sessions/backends/base.py:55: KeyError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:293 Not Found: /login/customer/
+_____________________ test_unauthorized_direct_order_urls ______________________
+
+client = <django.test.client.Client object at 0x76a7ff2a1880>
+world = namespace(admin=<Account: Person 1 (admin)>, customer=<Account: Person 2 (customer)>, other=<Account: Person 3 (custom..., <Seat: A A05>, <Seat: A A06>], contact={'name': 'Order Contact', 'email': 'order@example.tw', 'phone': '0912345678'})
+
+    def test_unauthorized_direct_order_urls(client,world):
+>       order=book(world); login(client,world.other)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_web.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_web.py:14: in login
+    challenge=client.session['challenge']
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <django.contrib.sessions.backends.db.SessionStore object at 0x76a7ff2a0aa0>
+key = 'challenge'
+
+    def __getitem__(self, key):
+>       return self._session[key]
+               ^^^^^^^^^^^^^^^^^^
+E       KeyError: 'challenge'
+
+.venv/lib/python3.12/site-packages/django/contrib/sessions/backends/base.py:55: KeyError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:293 Not Found: /login/customer/
+___________ test_registration_profile_password_and_admin_creation_ui ___________
+
+client = <django.test.client.Client object at 0x76a7ff2855e0>
+world = namespace(admin=<Account: Person 1 (admin)>, customer=<Account: Person 2 (customer)>, other=<Account: Person 3 (custom..., <Seat: A A05>, <Seat: A A06>], contact={'name': 'Order Contact', 'email': 'order@example.tw', 'phone': '0912345678'})
+
+    def test_registration_profile_password_and_admin_creation_ui(client,world):
+>       assert client.post('/register/',{'name':'New','email':'new@example.tw','phone':'0987654321','password':'password1'}).status_code==302
+E       assert 404 == 302
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+E        +    where <HttpResponseNotFound status_code=404, "text/html; charset=utf-8"> = post('/register/', {'name': 'New', 'email': 'new@example.tw', 'phone': '0987654321', 'password': 'password1'})
+E        +      where post = <django.test.client.Client object at 0x76a7ff2855e0>.post
+
+tests/test_web.py:92: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:293 Not Found: /register/
+____________________________ test_csrf_is_enforced _____________________________
+
+world = namespace(admin=<Account: Person 1 (admin)>, customer=<Account: Person 2 (customer)>, other=<Account: Person 3 (custom..., <Seat: A A05>, <Seat: A A06>], contact={'name': 'Order Contact', 'email': 'order@example.tw', 'phone': '0912345678'})
+
+    def test_csrf_is_enforced(world):
+        client=Client(enforce_csrf_checks=True)
+>       assert client.post('/register/',{'name':'x'}).status_code==403
+E       assert 404 == 403
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+E        +    where <HttpResponseNotFound status_code=404, "text/html; charset=utf-8"> = post('/register/', {'name': 'x'})
+E        +      where post = <django.test.client.Client object at 0x76a7ff43b470>.post
+
+tests/test_web.py:103: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:293 Not Found: /register/
+=========================== short test summary info ============================
+FAILED tests/test_web.py::test_public_routes_and_contacts - assert 404 == 200
+FAILED tests/test_web.py::test_login_leading_zero_logout_and_old_challenge_replay
+FAILED tests/test_web.py::test_failed_attempt_consumes_code_and_refresh_invalidates
+FAILED tests/test_web.py::test_wrong_or_missing_challenge_rejected[] - Attrib...
+FAILED tests/test_web.py::test_wrong_or_missing_challenge_rejected[123] - Att...
+FAILED tests/test_web.py::test_wrong_or_missing_challenge_rejected[999999] - ...
+FAILED tests/test_web.py::test_challenge_bound_to_session_and_role - KeyError...
+FAILED tests/test_web.py::test_role_boundaries_and_every_admin_page - KeyErro...
+FAILED tests/test_web.py::test_browser_post_flow_and_confirmation - KeyError:...
+FAILED tests/test_web.py::test_unauthorized_direct_order_urls - KeyError: 'ch...
+FAILED tests/test_web.py::test_registration_profile_password_and_admin_creation_ui
+FAILED tests/test_web.py::test_csrf_is_enforced - assert 404 == 403
+12 failed in 1.42s

@@ -1,0 +1,562 @@
+FEEEEEEEEEEEEEEEE                                                        [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of test_cross_organizer_read_update_remove_denied[organizer] __
+
+db = None
+
+    @pytest.fixture
+    def tenants(db):
+        owners=[]
+        for n in [1,2]:
+>           actor=s.register({'name':f'Owner{n}','email':f'owner{n}@example.tw','password':'password1','organization_name':f'Studio{n}','contact_email':f'studio{n}@example.tw'},role='organizer')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_organizer_ownership.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tickets/services.py:45: in run
+    if failure: raise failure
+                ^^^^^^^^^^^^^
+tickets/services.py:40: in run
+    result=fn(*args,_now=now,**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'name': 'Owner1', 'email': 'owner1@example.tw', 'password': 'password1', 'organization_name': 'Studio1', ...}
+role = 'organizer', actor = None
+_now = datetime.datetime(2026, 11, 30, 13, 39, 9, 664336, tzinfo=datetime.timezone.utc)
+
+    @serialized
+    def register(data,role='customer',actor=None,*,_now):
+>       if role not in ['customer','admin']: raise RuleError(_('Unknown role.'))
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       tickets.rules.RuleError: 無效的帳號角色。
+
+tickets/services.py:88: RuleError
+__ ERROR at setup of test_cross_organizer_read_update_remove_denied[concert] ___
+
+db = None
+
+    @pytest.fixture
+    def tenants(db):
+        owners=[]
+        for n in [1,2]:
+>           actor=s.register({'name':f'Owner{n}','email':f'owner{n}@example.tw','password':'password1','organization_name':f'Studio{n}','contact_email':f'studio{n}@example.tw'},role='organizer')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_organizer_ownership.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tickets/services.py:45: in run
+    if failure: raise failure
+                ^^^^^^^^^^^^^
+tickets/services.py:40: in run
+    result=fn(*args,_now=now,**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'name': 'Owner1', 'email': 'owner1@example.tw', 'password': 'password1', 'organization_name': 'Studio1', ...}
+role = 'organizer', actor = None
+_now = datetime.datetime(2026, 11, 30, 13, 39, 9, 692638, tzinfo=datetime.timezone.utc)
+
+    @serialized
+    def register(data,role='customer',actor=None,*,_now):
+>       if role not in ['customer','admin']: raise RuleError(_('Unknown role.'))
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       tickets.rules.RuleError: 無效的帳號角色。
+
+tickets/services.py:88: RuleError
+____ ERROR at setup of test_cross_organizer_read_update_remove_denied[show] ____
+
+db = None
+
+    @pytest.fixture
+    def tenants(db):
+        owners=[]
+        for n in [1,2]:
+>           actor=s.register({'name':f'Owner{n}','email':f'owner{n}@example.tw','password':'password1','organization_name':f'Studio{n}','contact_email':f'studio{n}@example.tw'},role='organizer')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_organizer_ownership.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tickets/services.py:45: in run
+    if failure: raise failure
+                ^^^^^^^^^^^^^
+tickets/services.py:40: in run
+    result=fn(*args,_now=now,**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'name': 'Owner1', 'email': 'owner1@example.tw', 'password': 'password1', 'organization_name': 'Studio1', ...}
+role = 'organizer', actor = None
+_now = datetime.datetime(2026, 11, 30, 13, 39, 9, 721318, tzinfo=datetime.timezone.utc)
+
+    @serialized
+    def register(data,role='customer',actor=None,*,_now):
+>       if role not in ['customer','admin']: raise RuleError(_('Unknown role.'))
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       tickets.rules.RuleError: 無效的帳號角色。
+
+tickets/services.py:88: RuleError
+____ ERROR at setup of test_cross_organizer_read_update_remove_denied[zone] ____
+
+db = None
+
+    @pytest.fixture
+    def tenants(db):
+        owners=[]
+        for n in [1,2]:
+>           actor=s.register({'name':f'Owner{n}','email':f'owner{n}@example.tw','password':'password1','organization_name':f'Studio{n}','contact_email':f'studio{n}@example.tw'},role='organizer')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_organizer_ownership.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tickets/services.py:45: in run
+    if failure: raise failure
+                ^^^^^^^^^^^^^
+tickets/services.py:40: in run
+    result=fn(*args,_now=now,**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'name': 'Owner1', 'email': 'owner1@example.tw', 'password': 'password1', 'organization_name': 'Studio1', ...}
+role = 'organizer', actor = None
+_now = datetime.datetime(2026, 11, 30, 13, 39, 9, 750333, tzinfo=datetime.timezone.utc)
+
+    @serialized
+    def register(data,role='customer',actor=None,*,_now):
+>       if role not in ['customer','admin']: raise RuleError(_('Unknown role.'))
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       tickets.rules.RuleError: 無效的帳號角色。
+
+tickets/services.py:88: RuleError
+____ ERROR at setup of test_cross_organizer_read_update_remove_denied[seat] ____
+
+db = None
+
+    @pytest.fixture
+    def tenants(db):
+        owners=[]
+        for n in [1,2]:
+>           actor=s.register({'name':f'Owner{n}','email':f'owner{n}@example.tw','password':'password1','organization_name':f'Studio{n}','contact_email':f'studio{n}@example.tw'},role='organizer')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_organizer_ownership.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tickets/services.py:45: in run
+    if failure: raise failure
+                ^^^^^^^^^^^^^
+tickets/services.py:40: in run
+    result=fn(*args,_now=now,**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'name': 'Owner1', 'email': 'owner1@example.tw', 'password': 'password1', 'organization_name': 'Studio1', ...}
+role = 'organizer', actor = None
+_now = datetime.datetime(2026, 11, 30, 13, 39, 9, 779516, tzinfo=datetime.timezone.utc)
+
+    @serialized
+    def register(data,role='customer',actor=None,*,_now):
+>       if role not in ['customer','admin']: raise RuleError(_('Unknown role.'))
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       tickets.rules.RuleError: 無效的帳號角色。
+
+tickets/services.py:88: RuleError
+___ ERROR at setup of test_cross_organizer_read_update_remove_denied[promo] ____
+
+db = None
+
+    @pytest.fixture
+    def tenants(db):
+        owners=[]
+        for n in [1,2]:
+>           actor=s.register({'name':f'Owner{n}','email':f'owner{n}@example.tw','password':'password1','organization_name':f'Studio{n}','contact_email':f'studio{n}@example.tw'},role='organizer')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_organizer_ownership.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tickets/services.py:45: in run
+    if failure: raise failure
+                ^^^^^^^^^^^^^
+tickets/services.py:40: in run
+    result=fn(*args,_now=now,**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'name': 'Owner1', 'email': 'owner1@example.tw', 'password': 'password1', 'organization_name': 'Studio1', ...}
+role = 'organizer', actor = None
+_now = datetime.datetime(2026, 11, 30, 13, 39, 9, 809856, tzinfo=datetime.timezone.utc)
+
+    @serialized
+    def register(data,role='customer',actor=None,*,_now):
+>       if role not in ['customer','admin']: raise RuleError(_('Unknown role.'))
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       tickets.rules.RuleError: 無效的帳號角色。
+
+tickets/services.py:88: RuleError
+_ ERROR at setup of test_foreign_parent_injection_rejected_on_create_and_reparent[concert-organizer-organizer-extra0] _
+
+db = None
+
+    @pytest.fixture
+    def tenants(db):
+        owners=[]
+        for n in [1,2]:
+>           actor=s.register({'name':f'Owner{n}','email':f'owner{n}@example.tw','password':'password1','organization_name':f'Studio{n}','contact_email':f'studio{n}@example.tw'},role='organizer')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_organizer_ownership.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tickets/services.py:45: in run
+    if failure: raise failure
+                ^^^^^^^^^^^^^
+tickets/services.py:40: in run
+    result=fn(*args,_now=now,**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'name': 'Owner1', 'email': 'owner1@example.tw', 'password': 'password1', 'organization_name': 'Studio1', ...}
+role = 'organizer', actor = None
+_now = datetime.datetime(2026, 11, 30, 13, 39, 9, 890693, tzinfo=datetime.timezone.utc)
+
+    @serialized
+    def register(data,role='customer',actor=None,*,_now):
+>       if role not in ['customer','admin']: raise RuleError(_('Unknown role.'))
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       tickets.rules.RuleError: 無效的帳號角色。
+
+tickets/services.py:88: RuleError
+_ ERROR at setup of test_foreign_parent_injection_rejected_on_create_and_reparent[show-concert-concert-extra1] _
+
+db = None
+
+    @pytest.fixture
+    def tenants(db):
+        owners=[]
+        for n in [1,2]:
+>           actor=s.register({'name':f'Owner{n}','email':f'owner{n}@example.tw','password':'password1','organization_name':f'Studio{n}','contact_email':f'studio{n}@example.tw'},role='organizer')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_organizer_ownership.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tickets/services.py:45: in run
+    if failure: raise failure
+                ^^^^^^^^^^^^^
+tickets/services.py:40: in run
+    result=fn(*args,_now=now,**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'name': 'Owner1', 'email': 'owner1@example.tw', 'password': 'password1', 'organization_name': 'Studio1', ...}
+role = 'organizer', actor = None
+_now = datetime.datetime(2026, 11, 30, 13, 39, 9, 918799, tzinfo=datetime.timezone.utc)
+
+    @serialized
+    def register(data,role='customer',actor=None,*,_now):
+>       if role not in ['customer','admin']: raise RuleError(_('Unknown role.'))
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       tickets.rules.RuleError: 無效的帳號角色。
+
+tickets/services.py:88: RuleError
+_ ERROR at setup of test_foreign_parent_injection_rejected_on_create_and_reparent[zone-show-show-extra2] _
+
+db = None
+
+    @pytest.fixture
+    def tenants(db):
+        owners=[]
+        for n in [1,2]:
+>           actor=s.register({'name':f'Owner{n}','email':f'owner{n}@example.tw','password':'password1','organization_name':f'Studio{n}','contact_email':f'studio{n}@example.tw'},role='organizer')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_organizer_ownership.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tickets/services.py:45: in run
+    if failure: raise failure
+                ^^^^^^^^^^^^^
+tickets/services.py:40: in run
+    result=fn(*args,_now=now,**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'name': 'Owner1', 'email': 'owner1@example.tw', 'password': 'password1', 'organization_name': 'Studio1', ...}
+role = 'organizer', actor = None
+_now = datetime.datetime(2026, 11, 30, 13, 39, 9, 949735, tzinfo=datetime.timezone.utc)
+
+    @serialized
+    def register(data,role='customer',actor=None,*,_now):
+>       if role not in ['customer','admin']: raise RuleError(_('Unknown role.'))
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       tickets.rules.RuleError: 無效的帳號角色。
+
+tickets/services.py:88: RuleError
+_ ERROR at setup of test_foreign_parent_injection_rejected_on_create_and_reparent[seat-zone-zone-extra3] _
+
+db = None
+
+    @pytest.fixture
+    def tenants(db):
+        owners=[]
+        for n in [1,2]:
+>           actor=s.register({'name':f'Owner{n}','email':f'owner{n}@example.tw','password':'password1','organization_name':f'Studio{n}','contact_email':f'studio{n}@example.tw'},role='organizer')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_organizer_ownership.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tickets/services.py:45: in run
+    if failure: raise failure
+                ^^^^^^^^^^^^^
+tickets/services.py:40: in run
+    result=fn(*args,_now=now,**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'name': 'Owner1', 'email': 'owner1@example.tw', 'password': 'password1', 'organization_name': 'Studio1', ...}
+role = 'organizer', actor = None
+_now = datetime.datetime(2026, 11, 30, 13, 39, 9, 978705, tzinfo=datetime.timezone.utc)
+
+    @serialized
+    def register(data,role='customer',actor=None,*,_now):
+>       if role not in ['customer','admin']: raise RuleError(_('Unknown role.'))
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       tickets.rules.RuleError: 無效的帳號角色。
+
+tickets/services.py:88: RuleError
+_ ERROR at setup of test_foreign_parent_injection_rejected_on_create_and_reparent[promo-organizer-organizer-extra4] _
+
+db = None
+
+    @pytest.fixture
+    def tenants(db):
+        owners=[]
+        for n in [1,2]:
+>           actor=s.register({'name':f'Owner{n}','email':f'owner{n}@example.tw','password':'password1','organization_name':f'Studio{n}','contact_email':f'studio{n}@example.tw'},role='organizer')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_organizer_ownership.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tickets/services.py:45: in run
+    if failure: raise failure
+                ^^^^^^^^^^^^^
+tickets/services.py:40: in run
+    result=fn(*args,_now=now,**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'name': 'Owner1', 'email': 'owner1@example.tw', 'password': 'password1', 'organization_name': 'Studio1', ...}
+role = 'organizer', actor = None
+_now = datetime.datetime(2026, 11, 30, 13, 39, 10, 9752, tzinfo=datetime.timezone.utc)
+
+    @serialized
+    def register(data,role='customer',actor=None,*,_now):
+>       if role not in ['customer','admin']: raise RuleError(_('Unknown role.'))
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       tickets.rules.RuleError: 無效的帳號角色。
+
+tickets/services.py:88: RuleError
+____ ERROR at setup of test_orders_and_reports_are_scoped_to_owned_concerts ____
+
+db = None
+
+    @pytest.fixture
+    def tenants(db):
+        owners=[]
+        for n in [1,2]:
+>           actor=s.register({'name':f'Owner{n}','email':f'owner{n}@example.tw','password':'password1','organization_name':f'Studio{n}','contact_email':f'studio{n}@example.tw'},role='organizer')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_organizer_ownership.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tickets/services.py:45: in run
+    if failure: raise failure
+                ^^^^^^^^^^^^^
+tickets/services.py:40: in run
+    result=fn(*args,_now=now,**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'name': 'Owner1', 'email': 'owner1@example.tw', 'password': 'password1', 'organization_name': 'Studio1', ...}
+role = 'organizer', actor = None
+_now = datetime.datetime(2026, 11, 30, 13, 39, 10, 38771, tzinfo=datetime.timezone.utc)
+
+    @serialized
+    def register(data,role='customer',actor=None,*,_now):
+>       if role not in ['customer','admin']: raise RuleError(_('Unknown role.'))
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       tickets.rules.RuleError: 無效的帳號角色。
+
+tickets/services.py:88: RuleError
+______ ERROR at setup of test_organizer_can_cancel_only_own_unpaid_order _______
+
+db = None
+
+    @pytest.fixture
+    def tenants(db):
+        owners=[]
+        for n in [1,2]:
+>           actor=s.register({'name':f'Owner{n}','email':f'owner{n}@example.tw','password':'password1','organization_name':f'Studio{n}','contact_email':f'studio{n}@example.tw'},role='organizer')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_organizer_ownership.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tickets/services.py:45: in run
+    if failure: raise failure
+                ^^^^^^^^^^^^^
+tickets/services.py:40: in run
+    result=fn(*args,_now=now,**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'name': 'Owner1', 'email': 'owner1@example.tw', 'password': 'password1', 'organization_name': 'Studio1', ...}
+role = 'organizer', actor = None
+_now = datetime.datetime(2026, 11, 30, 13, 39, 10, 67601, tzinfo=datetime.timezone.utc)
+
+    @serialized
+    def register(data,role='customer',actor=None,*,_now):
+>       if role not in ['customer','admin']: raise RuleError(_('Unknown role.'))
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       tickets.rules.RuleError: 無效的帳號角色。
+
+tickets/services.py:88: RuleError
+___ ERROR at setup of test_promo_identity_and_eligibility_are_per_organizer ____
+
+db = None
+
+    @pytest.fixture
+    def tenants(db):
+        owners=[]
+        for n in [1,2]:
+>           actor=s.register({'name':f'Owner{n}','email':f'owner{n}@example.tw','password':'password1','organization_name':f'Studio{n}','contact_email':f'studio{n}@example.tw'},role='organizer')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_organizer_ownership.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tickets/services.py:45: in run
+    if failure: raise failure
+                ^^^^^^^^^^^^^
+tickets/services.py:40: in run
+    result=fn(*args,_now=now,**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'name': 'Owner1', 'email': 'owner1@example.tw', 'password': 'password1', 'organization_name': 'Studio1', ...}
+role = 'organizer', actor = None
+_now = datetime.datetime(2026, 11, 30, 13, 39, 10, 96170, tzinfo=datetime.timezone.utc)
+
+    @serialized
+    def register(data,role='customer',actor=None,*,_now):
+>       if role not in ['customer','admin']: raise RuleError(_('Unknown role.'))
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       tickets.rules.RuleError: 無效的帳號角色。
+
+tickets/services.py:88: RuleError
+_ ERROR at setup of test_organizer_profile_is_self_service_and_cannot_be_created_or_deleted_in_backend _
+
+db = None
+
+    @pytest.fixture
+    def tenants(db):
+        owners=[]
+        for n in [1,2]:
+>           actor=s.register({'name':f'Owner{n}','email':f'owner{n}@example.tw','password':'password1','organization_name':f'Studio{n}','contact_email':f'studio{n}@example.tw'},role='organizer')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_organizer_ownership.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tickets/services.py:45: in run
+    if failure: raise failure
+                ^^^^^^^^^^^^^
+tickets/services.py:40: in run
+    result=fn(*args,_now=now,**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'name': 'Owner1', 'email': 'owner1@example.tw', 'password': 'password1', 'organization_name': 'Studio1', ...}
+role = 'organizer', actor = None
+_now = datetime.datetime(2026, 11, 30, 13, 39, 10, 127212, tzinfo=datetime.timezone.utc)
+
+    @serialized
+    def register(data,role='customer',actor=None,*,_now):
+>       if role not in ['customer','admin']: raise RuleError(_('Unknown role.'))
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       tickets.rules.RuleError: 無效的帳號角色。
+
+tickets/services.py:88: RuleError
+____ ERROR at setup of test_actor_objects_cannot_forge_another_organization ____
+
+db = None
+
+    @pytest.fixture
+    def tenants(db):
+        owners=[]
+        for n in [1,2]:
+>           actor=s.register({'name':f'Owner{n}','email':f'owner{n}@example.tw','password':'password1','organization_name':f'Studio{n}','contact_email':f'studio{n}@example.tw'},role='organizer')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_organizer_ownership.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tickets/services.py:45: in run
+    if failure: raise failure
+                ^^^^^^^^^^^^^
+tickets/services.py:40: in run
+    result=fn(*args,_now=now,**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'name': 'Owner1', 'email': 'owner1@example.tw', 'password': 'password1', 'organization_name': 'Studio1', ...}
+role = 'organizer', actor = None
+_now = datetime.datetime(2026, 11, 30, 13, 39, 10, 156718, tzinfo=datetime.timezone.utc)
+
+    @serialized
+    def register(data,role='customer',actor=None,*,_now):
+>       if role not in ['customer','admin']: raise RuleError(_('Unknown role.'))
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       tickets.rules.RuleError: 無效的帳號角色。
+
+tickets/services.py:88: RuleError
+=================================== FAILURES ===================================
+___________ test_public_organizer_registration_is_atomic_and_scoped ____________
+
+    def test_public_organizer_registration_is_atomic_and_scoped():
+        data={'name':'Owner','email':'owner@example.tw','password':'password1','organization_name':'Studio','contact_phone':'0912345678'}
+>       owner=s.register(data,role='organizer')
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_organizer_ownership.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tickets/services.py:45: in run
+    if failure: raise failure
+                ^^^^^^^^^^^^^
+tickets/services.py:40: in run
+    result=fn(*args,_now=now,**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'name': 'Owner', 'email': 'owner@example.tw', 'password': 'password1', 'organization_name': 'Studio', ...}
+role = 'organizer', actor = None
+_now = datetime.datetime(2026, 11, 30, 13, 39, 9, 587031, tzinfo=datetime.timezone.utc)
+
+    @serialized
+    def register(data,role='customer',actor=None,*,_now):
+>       if role not in ['customer','admin']: raise RuleError(_('Unknown role.'))
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       tickets.rules.RuleError: 無效的帳號角色。
+
+tickets/services.py:88: RuleError
+=========================== short test summary info ============================
+ERROR tests/test_organizer_ownership.py::test_cross_organizer_read_update_remove_denied[organizer]
+ERROR tests/test_organizer_ownership.py::test_cross_organizer_read_update_remove_denied[concert]
+ERROR tests/test_organizer_ownership.py::test_cross_organizer_read_update_remove_denied[show]
+ERROR tests/test_organizer_ownership.py::test_cross_organizer_read_update_remove_denied[zone]
+ERROR tests/test_organizer_ownership.py::test_cross_organizer_read_update_remove_denied[seat]
+ERROR tests/test_organizer_ownership.py::test_cross_organizer_read_update_remove_denied[promo]
+ERROR tests/test_organizer_ownership.py::test_foreign_parent_injection_rejected_on_create_and_reparent[concert-organizer-organizer-extra0]
+ERROR tests/test_organizer_ownership.py::test_foreign_parent_injection_rejected_on_create_and_reparent[show-concert-concert-extra1]
+ERROR tests/test_organizer_ownership.py::test_foreign_parent_injection_rejected_on_create_and_reparent[zone-show-show-extra2]
+ERROR tests/test_organizer_ownership.py::test_foreign_parent_injection_rejected_on_create_and_reparent[seat-zone-zone-extra3]
+ERROR tests/test_organizer_ownership.py::test_foreign_parent_injection_rejected_on_create_and_reparent[promo-organizer-organizer-extra4]
+ERROR tests/test_organizer_ownership.py::test_orders_and_reports_are_scoped_to_owned_concerts
+ERROR tests/test_organizer_ownership.py::test_organizer_can_cancel_only_own_unpaid_order
+ERROR tests/test_organizer_ownership.py::test_promo_identity_and_eligibility_are_per_organizer
+ERROR tests/test_organizer_ownership.py::test_organizer_profile_is_self_service_and_cannot_be_created_or_deleted_in_backend
+ERROR tests/test_organizer_ownership.py::test_actor_objects_cannot_forge_another_organization
+FAILED tests/test_organizer_ownership.py::test_public_organizer_registration_is_atomic_and_scoped
+1 failed, 16 errors in 1.14s

@@ -1,0 +1,232 @@
+FFFFFFFFFF.                                                              [100%]
+=================================== FAILURES ===================================
+__ test_first_visit_defaults_to_traditional_chinese_even_with_english_browser __
+
+client = <django.test.client.Client object at 0x7e9cdf86ab10>
+world = namespace(admin=<Account: Person 1 (admin)>, customer=<Account: Person 2 (customer)>, other=<Account: Person 3 (custom..., <Seat: A A05>, <Seat: A A06>], contact={'name': 'Order Contact', 'email': 'order@example.tw', 'phone': '0912345678'})
+
+    def test_first_visit_defaults_to_traditional_chinese_even_with_english_browser(client,world):
+        response=client.get('/',HTTP_ACCEPT_LANGUAGE='en-US,en;q=0.9')
+        assert response.status_code==200
+>       assert response['Content-Language']=='zh-hant'
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_i18n.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.12/site-packages/django/http/response.py:204: in __getitem__
+    return self.headers[header]
+           ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = {'Content-Type': 'text/html; charset=utf-8', 'Content-Length': '3170', 'Vary': 'Cookie', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'same-origin', 'Cross-Origin-Opener-Policy': 'same-origin'}
+key = 'Content-Language'
+
+    def __getitem__(self, key):
+>       return self._store[key.lower()][1]
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'content-language'
+
+.venv/lib/python3.12/site-packages/django/utils/datastructures.py:308: KeyError
+______ test_switch_returns_to_current_page_and_persists_across_navigation ______
+
+client = <django.test.client.Client object at 0x7e9cdf869af0>
+world = namespace(admin=<Account: Person 1 (admin)>, customer=<Account: Person 2 (customer)>, other=<Account: Person 3 (custom..., <Seat: A A05>, <Seat: A A06>], contact={'name': 'Order Contact', 'email': 'order@example.tw', 'phone': '0912345678'})
+
+    def test_switch_returns_to_current_page_and_persists_across_navigation(client,world):
+        next=f'/shows/{world.show.pk}/checkout/?seats={world.seats[0].pk}&seats={world.seats[1].pk}'
+        response=switch(client,'en',next)
+>       assert response.status_code==302 and response.url==next
+E       assert (404 == 302)
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+tests/test_i18n.py:28: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:293 Not Found: /i18n/setlang/
+_______________ test_language_choice_survives_sign_in_and_logout _______________
+
+client = <django.test.client.Client object at 0x7e9cdf8ea7b0>
+world = namespace(admin=<Account: Person 1 (admin)>, customer=<Account: Person 2 (customer)>, other=<Account: Person 3 (custom..., <Seat: A A05>, <Seat: A A06>], contact={'name': 'Order Contact', 'email': 'order@example.tw', 'phone': '0912345678'})
+
+    def test_language_choice_survives_sign_in_and_logout(client,world):
+        switch(client,'en')
+        assert login(client,world.customer).status_code==302
+>       assert client.get('/orders/')['Content-Language']=='en'
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_i18n.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.12/site-packages/django/http/response.py:204: in __getitem__
+    return self.headers[header]
+           ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = {'Content-Type': 'text/html; charset=utf-8', 'Vary': 'Cookie', 'Content-Length': '1796', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'same-origin', 'Cross-Origin-Opener-Policy': 'same-origin'}
+key = 'Content-Language'
+
+    def __getitem__(self, key):
+>       return self._store[key.lower()][1]
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'content-language'
+
+.venv/lib/python3.12/site-packages/django/utils/datastructures.py:308: KeyError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:293 Not Found: /i18n/setlang/
+__________ test_unsupported_cookie_uses_chinese_default[unsupported] ___________
+
+client = <django.test.client.Client object at 0x7e9cdf88deb0>
+world = namespace(admin=<Account: Person 1 (admin)>, customer=<Account: Person 2 (customer)>, other=<Account: Person 3 (custom..., <Seat: A A05>, <Seat: A A06>], contact={'name': 'Order Contact', 'email': 'order@example.tw', 'phone': '0912345678'})
+cookie = 'unsupported'
+
+    @pytest.mark.parametrize('cookie',['unsupported','../en','en-us'])
+    def test_unsupported_cookie_uses_chinese_default(client,world,cookie):
+        client.cookies['django_language']=cookie
+        response=client.get('/')
+>       assert response['Content-Language']=='zh-hant'
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_i18n.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.12/site-packages/django/http/response.py:204: in __getitem__
+    return self.headers[header]
+           ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = {'Content-Type': 'text/html; charset=utf-8', 'Content-Length': '3170', 'Vary': 'Cookie', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'same-origin', 'Cross-Origin-Opener-Policy': 'same-origin'}
+key = 'Content-Language'
+
+    def __getitem__(self, key):
+>       return self._store[key.lower()][1]
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'content-language'
+
+.venv/lib/python3.12/site-packages/django/utils/datastructures.py:308: KeyError
+_____________ test_unsupported_cookie_uses_chinese_default[../en] ______________
+
+client = <django.test.client.Client object at 0x7e9cdf8dfaa0>
+world = namespace(admin=<Account: Person 1 (admin)>, customer=<Account: Person 2 (customer)>, other=<Account: Person 3 (custom..., <Seat: A A05>, <Seat: A A06>], contact={'name': 'Order Contact', 'email': 'order@example.tw', 'phone': '0912345678'})
+cookie = '../en'
+
+    @pytest.mark.parametrize('cookie',['unsupported','../en','en-us'])
+    def test_unsupported_cookie_uses_chinese_default(client,world,cookie):
+        client.cookies['django_language']=cookie
+        response=client.get('/')
+>       assert response['Content-Language']=='zh-hant'
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_i18n.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.12/site-packages/django/http/response.py:204: in __getitem__
+    return self.headers[header]
+           ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = {'Content-Type': 'text/html; charset=utf-8', 'Content-Length': '3170', 'Vary': 'Cookie', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'same-origin', 'Cross-Origin-Opener-Policy': 'same-origin'}
+key = 'Content-Language'
+
+    def __getitem__(self, key):
+>       return self._store[key.lower()][1]
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'content-language'
+
+.venv/lib/python3.12/site-packages/django/utils/datastructures.py:308: KeyError
+_____________ test_unsupported_cookie_uses_chinese_default[en-us] ______________
+
+client = <django.test.client.Client object at 0x7e9cdf8b9250>
+world = namespace(admin=<Account: Person 1 (admin)>, customer=<Account: Person 2 (customer)>, other=<Account: Person 3 (custom..., <Seat: A A05>, <Seat: A A06>], contact={'name': 'Order Contact', 'email': 'order@example.tw', 'phone': '0912345678'})
+cookie = 'en-us'
+
+    @pytest.mark.parametrize('cookie',['unsupported','../en','en-us'])
+    def test_unsupported_cookie_uses_chinese_default(client,world,cookie):
+        client.cookies['django_language']=cookie
+        response=client.get('/')
+>       assert response['Content-Language']=='zh-hant'
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_i18n.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.12/site-packages/django/http/response.py:204: in __getitem__
+    return self.headers[header]
+           ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = {'Content-Type': 'text/html; charset=utf-8', 'Content-Length': '3170', 'Vary': 'Cookie', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'same-origin', 'Cross-Origin-Opener-Policy': 'same-origin'}
+key = 'Content-Language'
+
+    def __getitem__(self, key):
+>       return self._store[key.lower()][1]
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'content-language'
+
+.venv/lib/python3.12/site-packages/django/utils/datastructures.py:308: KeyError
+_ test_language_switch_does_not_allow_external_redirect_or_unsupported_language _
+
+client = <django.test.client.Client object at 0x7e9cdf8e8440>
+world = namespace(admin=<Account: Person 1 (admin)>, customer=<Account: Person 2 (customer)>, other=<Account: Person 3 (custom..., <Seat: A A05>, <Seat: A A06>], contact={'name': 'Order Contact', 'email': 'order@example.tw', 'phone': '0912345678'})
+
+    def test_language_switch_does_not_allow_external_redirect_or_unsupported_language(client,world):
+        response=switch(client,'en','https://example.org/phishing')
+>       assert response.status_code==302 and response.url=='/'
+E       assert (404 == 302)
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+tests/test_i18n.py:56: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:293 Not Found: /i18n/setlang/
+______________ test_switch_requires_csrf_and_never_mutates_orders ______________
+
+world = namespace(admin=<Account: Person 1 (admin)>, customer=<Account: Person 2 (customer)>, other=<Account: Person 3 (custom..., <Seat: A A05>, <Seat: A A06>], contact={'name': 'Order Contact', 'email': 'order@example.tw', 'phone': '0912345678'})
+
+    def test_switch_requires_csrf_and_never_mutates_orders(world):
+        client=Client(enforce_csrf_checks=True)
+>       assert client.post('/i18n/setlang/',{'language':'en','next':'/'}).status_code==403
+E       assert 404 == 403
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+E        +    where <HttpResponseNotFound status_code=404, "text/html; charset=utf-8"> = post('/i18n/setlang/', {'language': 'en', 'next': '/'})
+E        +      where post = <django.test.client.Client object at 0x7e9cdf8dfe00>.post
+
+tests/test_i18n.py:65: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:293 Not Found: /i18n/setlang/
+____________ test_chinese_forms_domain_errors_and_success_messages _____________
+
+client = <django.test.client.Client object at 0x7e9cdf897c80>
+world = namespace(admin=<Account: Person 1 (admin)>, customer=<Account: Person 2 (customer)>, other=<Account: Person 3 (custom..., <Seat: A A05>, <Seat: A A06>], contact={'name': 'Order Contact', 'email': 'order@example.tw', 'phone': '0912345678'})
+
+    def test_chinese_forms_domain_errors_and_success_messages(client,world):
+        page=client.get('/register/').content.decode()
+>       for label in ['姓名','電子郵件','電話','密碼','建立帳號']: assert label in page
+                                                     ^^^^^^^^^^^^^^^^^^^^
+E       assert '姓名' in '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initia...="/faq/">FAQ</a><a href="/login/admin/">Administrator</a><span>Asia/Taipei · TWD</span></div></footer></body></html>\n'
+
+tests/test_i18n.py:71: AssertionError
+___________ test_chinese_admin_navigation_forms_reports_and_statuses ___________
+
+client = <django.test.client.Client object at 0x7e9cdf8959a0>
+world = namespace(admin=<Account: Person 1 (admin)>, customer=<Account: Person 2 (customer)>, other=<Account: Person 3 (custom..., <Seat: A A05>, <Seat: A A06>], contact={'name': 'Order Contact', 'email': 'order@example.tw', 'phone': '0912345678'})
+
+    def test_chinese_admin_navigation_forms_reports_and_statuses(client,world):
+        order=book(world); s.pay(world.customer,order.pk)
+        login(client,world.admin)
+        for url,labels in [('/manage/',['管理總覽','主辦方','優惠碼','訂單','報表']),('/manage/promo/',['優惠碼管理','折扣類型','折扣值']),('/manage/reports/',['票券銷售','營收表現','票券狀態','場次表現','優惠碼使用','售出比例'])]:
+            page=client.get(url)
+            assert page.status_code==200
+>           for label in labels: assert label in page.content.decode()
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           assert '管理總覽' in '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initia...="/faq/">FAQ</a><a href="/login/admin/">Administrator</a><span>Asia/Taipei · TWD</span></div></footer></body></html>\n'
+E            +  where '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initia...="/faq/">FAQ</a><a href="/login/admin/">Administrator</a><span>Asia/Taipei · TWD</span></div></footer></body></html>\n' = <built-in method decode of bytes object at 0x3c0fc810>()
+E            +    where <built-in method decode of bytes object at 0x3c0fc810> = b'<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initi...">FAQ</a><a href="/login/admin/">Administrator</a><span>Asia/Taipei \xc2\xb7 TWD</span></div></footer></body></html>\n'.decode
+E            +      where b'<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initi...">FAQ</a><a href="/login/admin/">Administrator</a><span>Asia/Taipei \xc2\xb7 TWD</span></div></footer></body></html>\n' = <HttpResponse status_code=200, "text/html; charset=utf-8">.content
+
+tests/test_i18n.py:91: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_i18n.py::test_first_visit_defaults_to_traditional_chinese_even_with_english_browser
+FAILED tests/test_i18n.py::test_switch_returns_to_current_page_and_persists_across_navigation
+FAILED tests/test_i18n.py::test_language_choice_survives_sign_in_and_logout
+FAILED tests/test_i18n.py::test_unsupported_cookie_uses_chinese_default[unsupported]
+FAILED tests/test_i18n.py::test_unsupported_cookie_uses_chinese_default[../en]
+FAILED tests/test_i18n.py::test_unsupported_cookie_uses_chinese_default[en-us]
+FAILED tests/test_i18n.py::test_language_switch_does_not_allow_external_redirect_or_unsupported_language
+FAILED tests/test_i18n.py::test_switch_requires_csrf_and_never_mutates_orders
+FAILED tests/test_i18n.py::test_chinese_forms_domain_errors_and_success_messages
+FAILED tests/test_i18n.py::test_chinese_admin_navigation_forms_reports_and_statuses
+10 failed, 1 passed in 1.35s

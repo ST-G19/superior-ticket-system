@@ -1,0 +1,482 @@
+.FFFFFFFFFFFFFFFFFFF                                                     [100%]
+=================================== FAILURES ===================================
+________ test_challenge_parser_uses_element_boundary_not_tag_name[span] ________
+
+tag = 'span'
+
+    @pytest.mark.parametrize('tag', ['strong', 'span', 'div'])
+    def test_challenge_parser_uses_element_boundary_not_tag_name(tag):
+        from examples.http_client import FormHTML
+        html = f'<{tag} id="challenge-code">00<em>1234</em></{tag}><p>Unrelated text</p>'
+>       assert FormHTML(html).challenge == '001234'
+E       AssertionError: assert '001234Unrelated text' == '001234'
+E         
+E         - 001234
+E         + 001234Unrelated text
+
+tests/test_review_fixes.py:23: AssertionError
+________ test_challenge_parser_uses_element_boundary_not_tag_name[div] _________
+
+tag = 'div'
+
+    @pytest.mark.parametrize('tag', ['strong', 'span', 'div'])
+    def test_challenge_parser_uses_element_boundary_not_tag_name(tag):
+        from examples.http_client import FormHTML
+        html = f'<{tag} id="challenge-code">00<em>1234</em></{tag}><p>Unrelated text</p>'
+>       assert FormHTML(html).challenge == '001234'
+E       AssertionError: assert '001234Unrelated text' == '001234'
+E         
+E         - 001234
+E         + 001234Unrelated text
+
+tests/test_review_fixes.py:23: AssertionError
+_____ test_create_record_uses_exact_write_response_not_listing_difference ______
+
+    def test_create_record_uses_exact_write_response_not_listing_difference():
+        from examples.http_client import TicketClient, Page
+        client = TicketClient()
+>       with patch.object(client, 'submit', return_value=Page(302, '/manage/concert/', '',
+                          headers={'x-record-id': '42'})) as submit:
+E                         TypeError: Page.__init__() got an unexpected keyword argument 'headers'
+
+tests/test_review_fixes.py:29: TypeError
+______________ test_checkout_requires_explicit_valid_action[None] ______________
+
+client = <django.test.client.Client object at 0x799f9f27ddc0>
+world = namespace(owner=<Account: Person 1 (organizer)>, customer=<Account: Person 2 (customer)>, other=<Account: Person 3 (cu..., <Seat: A A05>, <Seat: A A06>], contact={'name': 'Order Contact', 'email': 'order@example.tw', 'phone': '0912345678'})
+action = None
+
+    @pytest.mark.parametrize('action', [None, '', 'cretae'])
+    def test_checkout_requires_explicit_valid_action(client, world, action):
+        login(client, world.customer)
+        data = {**world.contact, 'seats': [world.seats[0].pk],
+                f'holder_{world.seats[0].pk}': 'Guest'}
+        if action is not None:
+            data['action'] = action
+>       assert client.post(f'/shows/{world.show.pk}/checkout/', data).status_code == 400
+E       assert 302 == 400
+E        +  where 302 = <HttpResponseRedirect status_code=302, "text/html; charset=utf-8", url="/orders/53e67332-5112-4eb1-8153-c759dfc5b019/">.status_code
+E        +    where <HttpResponseRedirect status_code=302, "text/html; charset=utf-8", url="/orders/53e67332-5112-4eb1-8153-c759dfc5b019/"> = post('/shows/1/checkout/', {'name': 'Order Contact', 'email': 'order@example.tw', 'phone': '0912345678', 'seats': [1], ...})
+E        +      where post = <django.test.client.Client object at 0x799f9f27ddc0>.post
+
+tests/test_review_fixes.py:43: AssertionError
+________________ test_checkout_requires_explicit_valid_action[] ________________
+
+client = <django.test.client.Client object at 0x799f9f1f7da0>
+world = namespace(owner=<Account: Person 1 (organizer)>, customer=<Account: Person 2 (customer)>, other=<Account: Person 3 (cu..., <Seat: A A05>, <Seat: A A06>], contact={'name': 'Order Contact', 'email': 'order@example.tw', 'phone': '0912345678'})
+action = ''
+
+    @pytest.mark.parametrize('action', [None, '', 'cretae'])
+    def test_checkout_requires_explicit_valid_action(client, world, action):
+        login(client, world.customer)
+        data = {**world.contact, 'seats': [world.seats[0].pk],
+                f'holder_{world.seats[0].pk}': 'Guest'}
+        if action is not None:
+            data['action'] = action
+>       assert client.post(f'/shows/{world.show.pk}/checkout/', data).status_code == 400
+E       assert 302 == 400
+E        +  where 302 = <HttpResponseRedirect status_code=302, "text/html; charset=utf-8", url="/orders/0202644f-96ef-473c-8de6-f11f1eaee2f5/">.status_code
+E        +    where <HttpResponseRedirect status_code=302, "text/html; charset=utf-8", url="/orders/0202644f-96ef-473c-8de6-f11f1eaee2f5/"> = post('/shows/2/checkout/', {'name': 'Order Contact', 'email': 'order@example.tw', 'phone': '0912345678', 'seats': [7], ...})
+E        +      where post = <django.test.client.Client object at 0x799f9f1f7da0>.post
+
+tests/test_review_fixes.py:43: AssertionError
+_____________ test_checkout_requires_explicit_valid_action[cretae] _____________
+
+client = <django.test.client.Client object at 0x799f9f049520>
+world = namespace(owner=<Account: Person 1 (organizer)>, customer=<Account: Person 2 (customer)>, other=<Account: Person 3 (cu..., <Seat: A A05>, <Seat: A A06>], contact={'name': 'Order Contact', 'email': 'order@example.tw', 'phone': '0912345678'})
+action = 'cretae'
+
+    @pytest.mark.parametrize('action', [None, '', 'cretae'])
+    def test_checkout_requires_explicit_valid_action(client, world, action):
+        login(client, world.customer)
+        data = {**world.contact, 'seats': [world.seats[0].pk],
+                f'holder_{world.seats[0].pk}': 'Guest'}
+        if action is not None:
+            data['action'] = action
+>       assert client.post(f'/shows/{world.show.pk}/checkout/', data).status_code == 400
+E       assert 302 == 400
+E        +  where 302 = <HttpResponseRedirect status_code=302, "text/html; charset=utf-8", url="/orders/61cb44ae-78c4-4b6a-9a70-9fab120cff80/">.status_code
+E        +    where <HttpResponseRedirect status_code=302, "text/html; charset=utf-8", url="/orders/61cb44ae-78c4-4b6a-9a70-9fab120cff80/"> = post('/shows/3/checkout/', {'name': 'Order Contact', 'email': 'order@example.tw', 'phone': '0912345678', 'seats': [13], ...})
+E        +      where post = <django.test.client.Client object at 0x799f9f049520>.post
+
+tests/test_review_fixes.py:43: AssertionError
+_______ test_all_management_removals_need_positive_confirmation[concert] _______
+
+client = <django.test.client.Client object at 0x799f9f04b080>
+world = namespace(owner=<Account: Person 1 (organizer)>, customer=<Account: Person 2 (customer)>, other=<Account: Person 3 (cu..., <Seat: A A05>, <Seat: A A06>], contact={'name': 'Order Contact', 'email': 'order@example.tw', 'phone': '0912345678'})
+kind = 'concert'
+
+    @pytest.mark.parametrize('kind', ['concert', 'show', 'zone', 'seat', 'promo'])
+    def test_all_management_removals_need_positive_confirmation(client, world, kind):
+        objects = {'concert': world.concert, 'show': world.show,
+                   'zone': Zone.objects.create(show=world.show, name='Empty', price=0),
+                   'seat': world.seats[0],
+                   'promo': s.manage(world.owner, 'promo', {'code': 'REMOVE', 'kind': 'fixed', 'value': 1})}
+        obj = objects[kind]
+        login(client, world.owner)
+        path = f'/manage/{kind}/{obj.pk}/remove/'
+>       assert 'name="confirmed"' in client.get(path).content.decode()
+E       assert 'name="confirmed"' in '<!doctype html>\n<html lang="zh-hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,i...n/organizer/">主辦方登入</a><a href="/organizers/register/">主辦方註冊</a><span>台北時間 · 新臺幣</span></div></footer></body></html>\n'
+E        +  where '<!doctype html>\n<html lang="zh-hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,i...n/organizer/">主辦方登入</a><a href="/organizers/register/">主辦方註冊</a><span>台北時間 · 新臺幣</span></div></footer></body></html>\n' = <built-in method decode of bytes object at 0x2c268ba0>()
+E        +    where <built-in method decode of bytes object at 0x2c268ba0> = b'<!doctype html>\n<html lang="zh-hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,...e5\x8c\x97\xe6\x99\x82\xe9\x96\x93 \xc2\xb7 \xe6\x96\xb0\xe8\x87\xba\xe5\xb9\xa3</span></div></footer></body></html>\n'.decode
+E        +      where b'<!doctype html>\n<html lang="zh-hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,...e5\x8c\x97\xe6\x99\x82\xe9\x96\x93 \xc2\xb7 \xe6\x96\xb0\xe8\x87\xba\xe5\xb9\xa3</span></div></footer></body></html>\n' = <HttpResponse status_code=200, "text/html; charset=utf-8">.content
+E        +        where <HttpResponse status_code=200, "text/html; charset=utf-8"> = get('/manage/concert/4/remove/')
+E        +          where get = <django.test.client.Client object at 0x799f9f04b080>.get
+
+tests/test_review_fixes.py:56: AssertionError
+________ test_all_management_removals_need_positive_confirmation[show] _________
+
+client = <django.test.client.Client object at 0x799f9f105100>
+world = namespace(owner=<Account: Person 1 (organizer)>, customer=<Account: Person 2 (customer)>, other=<Account: Person 3 (cu..., <Seat: A A05>, <Seat: A A06>], contact={'name': 'Order Contact', 'email': 'order@example.tw', 'phone': '0912345678'})
+kind = 'show'
+
+    @pytest.mark.parametrize('kind', ['concert', 'show', 'zone', 'seat', 'promo'])
+    def test_all_management_removals_need_positive_confirmation(client, world, kind):
+        objects = {'concert': world.concert, 'show': world.show,
+                   'zone': Zone.objects.create(show=world.show, name='Empty', price=0),
+                   'seat': world.seats[0],
+                   'promo': s.manage(world.owner, 'promo', {'code': 'REMOVE', 'kind': 'fixed', 'value': 1})}
+        obj = objects[kind]
+        login(client, world.owner)
+        path = f'/manage/{kind}/{obj.pk}/remove/'
+>       assert 'name="confirmed"' in client.get(path).content.decode()
+E       assert 'name="confirmed"' in '<!doctype html>\n<html lang="zh-hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,i...n/organizer/">主辦方登入</a><a href="/organizers/register/">主辦方註冊</a><span>台北時間 · 新臺幣</span></div></footer></body></html>\n'
+E        +  where '<!doctype html>\n<html lang="zh-hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,i...n/organizer/">主辦方登入</a><a href="/organizers/register/">主辦方註冊</a><span>台北時間 · 新臺幣</span></div></footer></body></html>\n' = <built-in method decode of bytes object at 0x2c32acb0>()
+E        +    where <built-in method decode of bytes object at 0x2c32acb0> = b'<!doctype html>\n<html lang="zh-hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,...e5\x8c\x97\xe6\x99\x82\xe9\x96\x93 \xc2\xb7 \xe6\x96\xb0\xe8\x87\xba\xe5\xb9\xa3</span></div></footer></body></html>\n'.decode
+E        +      where b'<!doctype html>\n<html lang="zh-hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,...e5\x8c\x97\xe6\x99\x82\xe9\x96\x93 \xc2\xb7 \xe6\x96\xb0\xe8\x87\xba\xe5\xb9\xa3</span></div></footer></body></html>\n' = <HttpResponse status_code=200, "text/html; charset=utf-8">.content
+E        +        where <HttpResponse status_code=200, "text/html; charset=utf-8"> = get('/manage/show/5/remove/')
+E        +          where get = <django.test.client.Client object at 0x799f9f105100>.get
+
+tests/test_review_fixes.py:56: AssertionError
+________ test_all_management_removals_need_positive_confirmation[zone] _________
+
+client = <django.test.client.Client object at 0x799f9f04c3b0>
+world = namespace(owner=<Account: Person 1 (organizer)>, customer=<Account: Person 2 (customer)>, other=<Account: Person 3 (cu..., <Seat: A A05>, <Seat: A A06>], contact={'name': 'Order Contact', 'email': 'order@example.tw', 'phone': '0912345678'})
+kind = 'zone'
+
+    @pytest.mark.parametrize('kind', ['concert', 'show', 'zone', 'seat', 'promo'])
+    def test_all_management_removals_need_positive_confirmation(client, world, kind):
+        objects = {'concert': world.concert, 'show': world.show,
+                   'zone': Zone.objects.create(show=world.show, name='Empty', price=0),
+                   'seat': world.seats[0],
+                   'promo': s.manage(world.owner, 'promo', {'code': 'REMOVE', 'kind': 'fixed', 'value': 1})}
+        obj = objects[kind]
+        login(client, world.owner)
+        path = f'/manage/{kind}/{obj.pk}/remove/'
+>       assert 'name="confirmed"' in client.get(path).content.decode()
+E       assert 'name="confirmed"' in '<!doctype html>\n<html lang="zh-hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,i...n/organizer/">主辦方登入</a><a href="/organizers/register/">主辦方註冊</a><span>台北時間 · 新臺幣</span></div></footer></body></html>\n'
+E        +  where '<!doctype html>\n<html lang="zh-hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,i...n/organizer/">主辦方登入</a><a href="/organizers/register/">主辦方註冊</a><span>台北時間 · 新臺幣</span></div></footer></body></html>\n' = <built-in method decode of bytes object at 0x2c206930>()
+E        +    where <built-in method decode of bytes object at 0x2c206930> = b'<!doctype html>\n<html lang="zh-hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,...e5\x8c\x97\xe6\x99\x82\xe9\x96\x93 \xc2\xb7 \xe6\x96\xb0\xe8\x87\xba\xe5\xb9\xa3</span></div></footer></body></html>\n'.decode
+E        +      where b'<!doctype html>\n<html lang="zh-hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,...e5\x8c\x97\xe6\x99\x82\xe9\x96\x93 \xc2\xb7 \xe6\x96\xb0\xe8\x87\xba\xe5\xb9\xa3</span></div></footer></body></html>\n' = <HttpResponse status_code=200, "text/html; charset=utf-8">.content
+E        +        where <HttpResponse status_code=200, "text/html; charset=utf-8"> = get('/manage/zone/9/remove/')
+E        +          where get = <django.test.client.Client object at 0x799f9f04c3b0>.get
+
+tests/test_review_fixes.py:56: AssertionError
+________ test_all_management_removals_need_positive_confirmation[seat] _________
+
+client = <django.test.client.Client object at 0x799f9f033020>
+world = namespace(owner=<Account: Person 1 (organizer)>, customer=<Account: Person 2 (customer)>, other=<Account: Person 3 (cu..., <Seat: A A05>, <Seat: A A06>], contact={'name': 'Order Contact', 'email': 'order@example.tw', 'phone': '0912345678'})
+kind = 'seat'
+
+    @pytest.mark.parametrize('kind', ['concert', 'show', 'zone', 'seat', 'promo'])
+    def test_all_management_removals_need_positive_confirmation(client, world, kind):
+        objects = {'concert': world.concert, 'show': world.show,
+                   'zone': Zone.objects.create(show=world.show, name='Empty', price=0),
+                   'seat': world.seats[0],
+                   'promo': s.manage(world.owner, 'promo', {'code': 'REMOVE', 'kind': 'fixed', 'value': 1})}
+        obj = objects[kind]
+        login(client, world.owner)
+        path = f'/manage/{kind}/{obj.pk}/remove/'
+>       assert 'name="confirmed"' in client.get(path).content.decode()
+E       assert 'name="confirmed"' in '<!doctype html>\n<html lang="zh-hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,i...n/organizer/">主辦方登入</a><a href="/organizers/register/">主辦方註冊</a><span>台北時間 · 新臺幣</span></div></footer></body></html>\n'
+E        +  where '<!doctype html>\n<html lang="zh-hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,i...n/organizer/">主辦方登入</a><a href="/organizers/register/">主辦方註冊</a><span>台北時間 · 新臺幣</span></div></footer></body></html>\n' = <built-in method decode of bytes object at 0x2c307610>()
+E        +    where <built-in method decode of bytes object at 0x2c307610> = b'<!doctype html>\n<html lang="zh-hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,...e5\x8c\x97\xe6\x99\x82\xe9\x96\x93 \xc2\xb7 \xe6\x96\xb0\xe8\x87\xba\xe5\xb9\xa3</span></div></footer></body></html>\n'.decode
+E        +      where b'<!doctype html>\n<html lang="zh-hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,...e5\x8c\x97\xe6\x99\x82\xe9\x96\x93 \xc2\xb7 \xe6\x96\xb0\xe8\x87\xba\xe5\xb9\xa3</span></div></footer></body></html>\n' = <HttpResponse status_code=200, "text/html; charset=utf-8">.content
+E        +        where <HttpResponse status_code=200, "text/html; charset=utf-8"> = get('/manage/seat/37/remove/')
+E        +          where get = <django.test.client.Client object at 0x799f9f033020>.get
+
+tests/test_review_fixes.py:56: AssertionError
+________ test_all_management_removals_need_positive_confirmation[promo] ________
+
+client = <django.test.client.Client object at 0x799f9f0ce330>
+world = namespace(owner=<Account: Person 1 (organizer)>, customer=<Account: Person 2 (customer)>, other=<Account: Person 3 (cu..., <Seat: A A05>, <Seat: A A06>], contact={'name': 'Order Contact', 'email': 'order@example.tw', 'phone': '0912345678'})
+kind = 'promo'
+
+    @pytest.mark.parametrize('kind', ['concert', 'show', 'zone', 'seat', 'promo'])
+    def test_all_management_removals_need_positive_confirmation(client, world, kind):
+        objects = {'concert': world.concert, 'show': world.show,
+                   'zone': Zone.objects.create(show=world.show, name='Empty', price=0),
+                   'seat': world.seats[0],
+                   'promo': s.manage(world.owner, 'promo', {'code': 'REMOVE', 'kind': 'fixed', 'value': 1})}
+        obj = objects[kind]
+        login(client, world.owner)
+        path = f'/manage/{kind}/{obj.pk}/remove/'
+>       assert 'name="confirmed"' in client.get(path).content.decode()
+E       assert 'name="confirmed"' in '<!doctype html>\n<html lang="zh-hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,i...n/organizer/">主辦方登入</a><a href="/organizers/register/">主辦方註冊</a><span>台北時間 · 新臺幣</span></div></footer></body></html>\n'
+E        +  where '<!doctype html>\n<html lang="zh-hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,i...n/organizer/">主辦方登入</a><a href="/organizers/register/">主辦方註冊</a><span>台北時間 · 新臺幣</span></div></footer></body></html>\n' = <built-in method decode of bytes object at 0x2c3350b0>()
+E        +    where <built-in method decode of bytes object at 0x2c3350b0> = b'<!doctype html>\n<html lang="zh-hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,...e5\x8c\x97\xe6\x99\x82\xe9\x96\x93 \xc2\xb7 \xe6\x96\xb0\xe8\x87\xba\xe5\xb9\xa3</span></div></footer></body></html>\n'.decode
+E        +      where b'<!doctype html>\n<html lang="zh-hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,...e5\x8c\x97\xe6\x99\x82\xe9\x96\x93 \xc2\xb7 \xe6\x96\xb0\xe8\x87\xba\xe5\xb9\xa3</span></div></footer></body></html>\n' = <HttpResponse status_code=200, "text/html; charset=utf-8">.content
+E        +        where <HttpResponse status_code=200, "text/html; charset=utf-8"> = get('/manage/promo/5/remove/')
+E        +          where get = <django.test.client.Client object at 0x799f9f0ce330>.get
+
+tests/test_review_fixes.py:56: AssertionError
+__________ test_checkout_and_order_edit_share_seat_based_holder_keys ___________
+
+client = <django.test.client.Client object at 0x799f9f0cfa70>
+world = namespace(owner=<Account: Person 1 (organizer)>, customer=<Account: Person 2 (customer)>, other=<Account: Person 3 (cu..., <Seat: A A05>, <Seat: A A06>], contact={'name': 'Order Contact', 'email': 'order@example.tw', 'phone': '0912345678'})
+
+    def test_checkout_and_order_edit_share_seat_based_holder_keys(client, world):
+        order = book(world, world.seats[:1])
+        login(client, world.customer)
+        path = f'/orders/{order.pk}/edit/'
+        key = f'holder_{world.seats[0].pk}'
+>       assert f'name="{key}"' in client.get(path).content.decode()
+E       assert 'name="holder_49"' in '<!doctype html>\n<html lang="zh-hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,i...n/organizer/">主辦方登入</a><a href="/organizers/register/">主辦方註冊</a><span>台北時間 · 新臺幣</span></div></footer></body></html>\n'
+E        +  where '<!doctype html>\n<html lang="zh-hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,i...n/organizer/">主辦方登入</a><a href="/organizers/register/">主辦方註冊</a><span>台北時間 · 新臺幣</span></div></footer></body></html>\n' = <built-in method decode of bytes object at 0x2c307610>()
+E        +    where <built-in method decode of bytes object at 0x2c307610> = b'<!doctype html>\n<html lang="zh-hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,...e5\x8c\x97\xe6\x99\x82\xe9\x96\x93 \xc2\xb7 \xe6\x96\xb0\xe8\x87\xba\xe5\xb9\xa3</span></div></footer></body></html>\n'.decode
+E        +      where b'<!doctype html>\n<html lang="zh-hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,...e5\x8c\x97\xe6\x99\x82\xe9\x96\x93 \xc2\xb7 \xe6\x96\xb0\xe8\x87\xba\xe5\xb9\xa3</span></div></footer></body></html>\n' = <HttpResponse status_code=200, "text/html; charset=utf-8">.content
+E        +        where <HttpResponse status_code=200, "text/html; charset=utf-8"> = get('/orders/69fbb0f8-a5f4-4527-8900-5f6dea12f4b8/edit/')
+E        +          where get = <django.test.client.Client object at 0x799f9f0cfa70>.get
+
+tests/test_review_fixes.py:73: AssertionError
+______ test_gets_exclude_expired_claims_without_mutating_business_records ______
+
+client = <django.test.client.Client object at 0x799f9f04cc80>
+world = namespace(owner=<Account: Person 1 (organizer)>, customer=<Account: Person 2 (customer)>, other=<Account: Person 3 (cu..., <Seat: A A05>, <Seat: A A06>], contact={'name': 'Order Contact', 'email': 'order@example.tw', 'phone': '0912345678'})
+
+    def test_gets_exclude_expired_claims_without_mutating_business_records(client, world):
+        order = book(world)
+        before = list(Order.objects.values())
+        claims = list(Claim.objects.values())
+        login(client, world.owner)
+        with patch('tickets.services.clock', return_value=order.deadline):
+            for path in ['/', f'/concerts/{world.concert.pk}/', f'/shows/{world.show.pk}/',
+                         '/manage/', '/manage/orders/', '/manage/reports/']:
+                assert client.get(path).status_code == 200
+            response = client.get(f'/orders/{order.pk}/')
+>           assert response['X-Order-Status'] == 'cancelled'
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_review_fixes.py:91: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.12/site-packages/django/http/response.py:204: in __getitem__
+    return self.headers[header]
+           ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = {'Content-Type': 'text/html; charset=utf-8', 'Vary': 'Cookie, Accept-Language', 'Content-Length': '4025', 'Content-Lan...t', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'same-origin', 'Cross-Origin-Opener-Policy': 'same-origin'}
+key = 'X-Order-Status'
+
+    def __getitem__(self, key):
+>       return self._store[key.lower()][1]
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'x-order-status'
+
+.venv/lib/python3.12/site-packages/django/utils/datastructures.py:308: KeyError
+__________ test_expiry_worker_persists_cleanup_without_a_page_request __________
+
+command_name = 'expire_orders', args = ()
+options = {'stdout': <_io.StringIO object at 0x799f9f2565c0>}
+
+    def call_command(command_name, *args, **options):
+        """
+        Call the given command, with the given options and args/kwargs.
+    
+        This is the primary API you should use for calling specific commands.
+    
+        `command_name` may be a string or a command object. Using a string is
+        preferred unless the command object is required for further processing or
+        testing.
+    
+        Some examples:
+            call_command('migrate')
+            call_command('shell', plain=True)
+            call_command('sqlmigrate', 'myapp')
+    
+            from django.core.management.commands import flush
+            cmd = flush.Command()
+            call_command(cmd, verbosity=0, interactive=False)
+            # Do something with cmd ...
+        """
+        if isinstance(command_name, BaseCommand):
+            # Command object passed in.
+            command = command_name
+            command_name = command.__class__.__module__.split(".")[-1]
+        else:
+            # Load the command object by name.
+            try:
+>               app_name = get_commands()[command_name]
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               KeyError: 'expire_orders'
+
+.venv/lib/python3.12/site-packages/django/core/management/__init__.py:110: KeyError
+
+During handling of the above exception, another exception occurred:
+
+world = namespace(owner=<Account: Person 1 (organizer)>, customer=<Account: Person 2 (customer)>, other=<Account: Person 3 (cu..., <Seat: A A05>, <Seat: A A06>], contact={'name': 'Order Contact', 'email': 'order@example.tw', 'phone': '0912345678'})
+
+    def test_expiry_worker_persists_cleanup_without_a_page_request(world):
+        order = book(world)
+        with patch('tickets.services.clock', return_value=order.deadline):
+>           call_command('expire_orders', stdout=StringIO())
+
+tests/test_review_fixes.py:107: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+command_name = 'expire_orders', args = ()
+options = {'stdout': <_io.StringIO object at 0x799f9f2565c0>}
+
+    def call_command(command_name, *args, **options):
+        """
+        Call the given command, with the given options and args/kwargs.
+    
+        This is the primary API you should use for calling specific commands.
+    
+        `command_name` may be a string or a command object. Using a string is
+        preferred unless the command object is required for further processing or
+        testing.
+    
+        Some examples:
+            call_command('migrate')
+            call_command('shell', plain=True)
+            call_command('sqlmigrate', 'myapp')
+    
+            from django.core.management.commands import flush
+            cmd = flush.Command()
+            call_command(cmd, verbosity=0, interactive=False)
+            # Do something with cmd ...
+        """
+        if isinstance(command_name, BaseCommand):
+            # Command object passed in.
+            command = command_name
+            command_name = command.__class__.__module__.split(".")[-1]
+        else:
+            # Load the command object by name.
+            try:
+                app_name = get_commands()[command_name]
+            except KeyError:
+>               raise CommandError("Unknown command: %r" % command_name)
+E               django.core.management.base.CommandError: Unknown command: 'expire_orders'
+
+.venv/lib/python3.12/site-packages/django/core/management/__init__.py:112: CommandError
+__________ test_create_response_returns_exact_owned_record_identifier __________
+
+client = <django.test.client.Client object at 0x799f9f0df8c0>
+world = namespace(owner=<Account: Person 1 (organizer)>, customer=<Account: Person 2 (customer)>, other=<Account: Person 3 (cu..., <Seat: A A05>, <Seat: A A06>], contact={'name': 'Order Contact', 'email': 'order@example.tw', 'phone': '0912345678'})
+
+    def test_create_response_returns_exact_owned_record_identifier(client, world):
+        login(client, world.owner)
+        response = client.post('/manage/concert/', {'name': 'Machine identifiable'})
+        assert response.status_code == 302
+        created = Concert.objects.get(name='Machine identifiable')
+>       assert int(response['X-Record-ID']) == created.pk
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_review_fixes.py:118: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.12/site-packages/django/http/response.py:204: in __getitem__
+    return self.headers[header]
+           ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = {'Content-Type': 'text/html; charset=utf-8', 'Location': '/manage/concert/', 'Content-Length': '0', 'Vary': 'Accept-La...t', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'same-origin', 'Cross-Origin-Opener-Policy': 'same-origin'}
+key = 'X-Record-ID'
+
+    def __getitem__(self, key):
+>       return self._store[key.lower()][1]
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'x-record-id'
+
+.venv/lib/python3.12/site-packages/django/utils/datastructures.py:308: KeyError
+__ test_demo_cli_requires_write_opt_in_before_any_network_or_password_prompt ___
+
+    def test_demo_cli_requires_write_opt_in_before_any_network_or_password_prompt():
+        root = Path(__file__).resolve().parent.parent
+        result = subprocess.run([sys.executable, 'examples/http_client.py', '--base-url',
+                                 'http://127.0.0.1:1', 'organizer-demo'],
+                                cwd=root, text=True, capture_output=True, timeout=5)
+>       assert result.returncode == 2 and '--allow-write' in result.stderr
+E       assert (1 == 2)
+E        +  where 1 = CompletedProcess(args=['/home/ubuntu/workspace/superior_ticket system/.venv/bin/python', 'examples/http_client.py', '-...^^^^^^^^^^^^^^^^^^^\n  File "/usr/lib/python3.12/getpass.py", line 148, in _raw_input\n    raise EOFError\nEOFError\n').returncode
+
+tests/test_review_fixes.py:127: AssertionError
+________ test_demo_refuses_server_without_development_write_permission _________
+
+live_server = <LiveServer listening at http://localhost:47015>
+settings = <pytest_django.fixtures.Settings object at 0x799f9f0cef00>
+
+    @pytest.mark.django_db(transaction=True)
+    def test_demo_refuses_server_without_development_write_permission(live_server, settings):
+        from examples.http_client import TicketClient, organizer_demo, ExampleError
+        settings.ALLOW_DEMO_WRITES = False
+>       with pytest.raises(ExampleError, match='demo'):
+E       Failed: DID NOT RAISE ExampleError
+
+tests/test_review_fixes.py:134: Failed
+__________ test_demo_detects_business_failure_hidden_by_302[payment] ___________
+
+live_server = <LiveServer listening at http://localhost:47015>
+settings = <pytest_django.fixtures.Settings object at 0x799f9f058c80>
+rejected_operation = 'payment'
+
+    @pytest.mark.django_db(transaction=True)
+    @pytest.mark.parametrize('rejected_operation', ['payment', 'refund'])
+    def test_demo_detects_business_failure_hidden_by_302(live_server, settings, rejected_operation):
+        from examples.http_client import TicketClient, organizer_demo, customer_demo, ExampleError
+        settings.ALLOW_DEMO_WRITES = True
+        event = organizer_demo(TicketClient(live_server.url), password='password1')
+        target = 'tickets.views.s.pay' if rejected_operation == 'payment' else 'tickets.views.s.cancel'
+        def reject(actor, order_id, *args, **kwargs):
+            from tickets.rules import RuleError
+            raise RuleError('Deliberately rejected')
+        with patch(target, side_effect=reject):
+>           with pytest.raises(ExampleError, match='業務狀態'):
+E           Failed: DID NOT RAISE ExampleError
+
+tests/test_review_fixes.py:150: Failed
+___________ test_demo_detects_business_failure_hidden_by_302[refund] ___________
+
+live_server = <LiveServer listening at http://localhost:47015>
+settings = <pytest_django.fixtures.Settings object at 0x799f9ef935c0>
+rejected_operation = 'refund'
+
+    @pytest.mark.django_db(transaction=True)
+    @pytest.mark.parametrize('rejected_operation', ['payment', 'refund'])
+    def test_demo_detects_business_failure_hidden_by_302(live_server, settings, rejected_operation):
+        from examples.http_client import TicketClient, organizer_demo, customer_demo, ExampleError
+        settings.ALLOW_DEMO_WRITES = True
+        event = organizer_demo(TicketClient(live_server.url), password='password1')
+        target = 'tickets.views.s.pay' if rejected_operation == 'payment' else 'tickets.views.s.cancel'
+        def reject(actor, order_id, *args, **kwargs):
+            from tickets.rules import RuleError
+            raise RuleError('Deliberately rejected')
+        with patch(target, side_effect=reject):
+>           with pytest.raises(ExampleError, match='業務狀態'):
+E           AssertionError: Regex pattern did not match.
+E             Expected regex: '業務狀態'
+E             Actual message: '預期 HTTP 302，收到 400；請檢查欄位、帳密、權限與座位狀態。'
+
+tests/test_review_fixes.py:150: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:293 Bad Request: /orders/0a22315d-c14f-4c5a-93a1-db5ae6984501/cancel/
+=========================== short test summary info ============================
+FAILED tests/test_review_fixes.py::test_challenge_parser_uses_element_boundary_not_tag_name[span]
+FAILED tests/test_review_fixes.py::test_challenge_parser_uses_element_boundary_not_tag_name[div]
+FAILED tests/test_review_fixes.py::test_create_record_uses_exact_write_response_not_listing_difference
+FAILED tests/test_review_fixes.py::test_checkout_requires_explicit_valid_action[None]
+FAILED tests/test_review_fixes.py::test_checkout_requires_explicit_valid_action[]
+FAILED tests/test_review_fixes.py::test_checkout_requires_explicit_valid_action[cretae]
+FAILED tests/test_review_fixes.py::test_all_management_removals_need_positive_confirmation[concert]
+FAILED tests/test_review_fixes.py::test_all_management_removals_need_positive_confirmation[show]
+FAILED tests/test_review_fixes.py::test_all_management_removals_need_positive_confirmation[zone]
+FAILED tests/test_review_fixes.py::test_all_management_removals_need_positive_confirmation[seat]
+FAILED tests/test_review_fixes.py::test_all_management_removals_need_positive_confirmation[promo]
+FAILED tests/test_review_fixes.py::test_checkout_and_order_edit_share_seat_based_holder_keys
+FAILED tests/test_review_fixes.py::test_gets_exclude_expired_claims_without_mutating_business_records
+FAILED tests/test_review_fixes.py::test_expiry_worker_persists_cleanup_without_a_page_request
+FAILED tests/test_review_fixes.py::test_create_response_returns_exact_owned_record_identifier
+FAILED tests/test_review_fixes.py::test_demo_cli_requires_write_opt_in_before_any_network_or_password_prompt
+FAILED tests/test_review_fixes.py::test_demo_refuses_server_without_development_write_permission
+FAILED tests/test_review_fixes.py::test_demo_detects_business_failure_hidden_by_302[payment]
+FAILED tests/test_review_fixes.py::test_demo_detects_business_failure_hidden_by_302[refund]
+19 failed, 1 passed in 5.41s

@@ -1,0 +1,44 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_ test_chinese_duplicate_validation_uses_user_labels_not_database_names[email-\u96fb\u5b50\u90f5\u4ef6] _
+
+client = <django.test.client.Client object at 0x7b026faf9250>
+world = namespace(admin=<Account: Person 1 (admin)>, customer=<Account: Person 2 (customer)>, other=<Account: Person 3 (custom..., <Seat: A A05>, <Seat: A A06>], contact={'name': 'Order Contact', 'email': 'order@example.tw', 'phone': '0912345678'})
+field = 'email', label = '電子郵件'
+
+    @pytest.mark.parametrize('field,label',[('email','電子郵件'),('phone','電話')])
+    def test_chinese_duplicate_validation_uses_user_labels_not_database_names(client,world,field,label):
+        data={'name':'New fan','email':'fresh@example.tw','phone':'0987654321','password':'password1'}
+        data[field]=getattr(world.customer,field)
+        response=client.post('/register/',data)
+        assert response.status_code==400
+        html=response.content.decode()
+>       assert label in html and '已被使用' in html
+E       assert ('電子郵件' in '<!doctype html>\n<html lang="zh-hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,i...pan><div><a href="/faq/">常見問題</a><a href="/login/admin/">管理者</a><span>台北時間 · 新臺幣</span></div></footer></body></html>\n' and '已被使用' in '<!doctype html>\n<html lang="zh-hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,i...pan><div><a href="/faq/">常見問題</a><a href="/login/admin/">管理者</a><span>台北時間 · 新臺幣</span></div></footer></body></html>\n')
+
+tests/test_i18n.py:116: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:293 Bad Request: /register/
+_ test_chinese_duplicate_validation_uses_user_labels_not_database_names[phone-\u96fb\u8a71] _
+
+client = <django.test.client.Client object at 0x7b026fad35f0>
+world = namespace(admin=<Account: Person 1 (admin)>, customer=<Account: Person 2 (customer)>, other=<Account: Person 3 (custom..., <Seat: A A05>, <Seat: A A06>], contact={'name': 'Order Contact', 'email': 'order@example.tw', 'phone': '0912345678'})
+field = 'phone', label = '電話'
+
+    @pytest.mark.parametrize('field,label',[('email','電子郵件'),('phone','電話')])
+    def test_chinese_duplicate_validation_uses_user_labels_not_database_names(client,world,field,label):
+        data={'name':'New fan','email':'fresh@example.tw','phone':'0987654321','password':'password1'}
+        data[field]=getattr(world.customer,field)
+        response=client.post('/register/',data)
+        assert response.status_code==400
+        html=response.content.decode()
+>       assert label in html and '已被使用' in html
+E       assert ('電話' in '<!doctype html>\n<html lang="zh-hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,i...pan><div><a href="/faq/">常見問題</a><a href="/login/admin/">管理者</a><span>台北時間 · 新臺幣</span></div></footer></body></html>\n' and '已被使用' in '<!doctype html>\n<html lang="zh-hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,i...pan><div><a href="/faq/">常見問題</a><a href="/login/admin/">管理者</a><span>台北時間 · 新臺幣</span></div></footer></body></html>\n')
+
+tests/test_i18n.py:116: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:293 Bad Request: /register/
+=========================== short test summary info ============================
+FAILED tests/test_i18n.py::test_chinese_duplicate_validation_uses_user_labels_not_database_names[email-\u96fb\u5b50\u90f5\u4ef6]
+FAILED tests/test_i18n.py::test_chinese_duplicate_validation_uses_user_labels_not_database_names[phone-\u96fb\u8a71]
+2 failed, 11 deselected in 0.99s

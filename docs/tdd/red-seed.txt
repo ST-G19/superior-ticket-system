@@ -1,0 +1,87 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________ test_seed_has_real_dynamic_states_and_is_idempotent ______________
+
+command_name = 'seed_demo', args = ()
+options = {'stdout': <_io.StringIO object at 0x70cedfd42800>}
+
+    def call_command(command_name, *args, **options):
+        """
+        Call the given command, with the given options and args/kwargs.
+    
+        This is the primary API you should use for calling specific commands.
+    
+        `command_name` may be a string or a command object. Using a string is
+        preferred unless the command object is required for further processing or
+        testing.
+    
+        Some examples:
+            call_command('migrate')
+            call_command('shell', plain=True)
+            call_command('sqlmigrate', 'myapp')
+    
+            from django.core.management.commands import flush
+            cmd = flush.Command()
+            call_command(cmd, verbosity=0, interactive=False)
+            # Do something with cmd ...
+        """
+        if isinstance(command_name, BaseCommand):
+            # Command object passed in.
+            command = command_name
+            command_name = command.__class__.__module__.split(".")[-1]
+        else:
+            # Load the command object by name.
+            try:
+>               app_name = get_commands()[command_name]
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               KeyError: 'seed_demo'
+
+.venv/lib/python3.12/site-packages/django/core/management/__init__.py:110: KeyError
+
+During handling of the above exception, another exception occurred:
+
+    def test_seed_has_real_dynamic_states_and_is_idempotent():
+>       call_command('seed_demo',stdout=StringIO())
+
+tests/test_delivery.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+command_name = 'seed_demo', args = ()
+options = {'stdout': <_io.StringIO object at 0x70cedfd42800>}
+
+    def call_command(command_name, *args, **options):
+        """
+        Call the given command, with the given options and args/kwargs.
+    
+        This is the primary API you should use for calling specific commands.
+    
+        `command_name` may be a string or a command object. Using a string is
+        preferred unless the command object is required for further processing or
+        testing.
+    
+        Some examples:
+            call_command('migrate')
+            call_command('shell', plain=True)
+            call_command('sqlmigrate', 'myapp')
+    
+            from django.core.management.commands import flush
+            cmd = flush.Command()
+            call_command(cmd, verbosity=0, interactive=False)
+            # Do something with cmd ...
+        """
+        if isinstance(command_name, BaseCommand):
+            # Command object passed in.
+            command = command_name
+            command_name = command.__class__.__module__.split(".")[-1]
+        else:
+            # Load the command object by name.
+            try:
+                app_name = get_commands()[command_name]
+            except KeyError:
+>               raise CommandError("Unknown command: %r" % command_name)
+E               django.core.management.base.CommandError: Unknown command: 'seed_demo'
+
+.venv/lib/python3.12/site-packages/django/core/management/__init__.py:112: CommandError
+=========================== short test summary info ============================
+FAILED tests/test_delivery.py::test_seed_has_real_dynamic_states_and_is_idempotent
+1 failed in 0.73s

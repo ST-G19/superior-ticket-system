@@ -1,0 +1,25 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_____________________ test_documented_end_to_end_examples ______________________
+
+live_server = <LiveServer listening at http://localhost:59945>
+
+    def test_documented_end_to_end_examples(live_server):
+>       from examples.http_client import TicketClient, organizer_demo, customer_demo
+E       ModuleNotFoundError: No module named 'examples'
+
+tests/test_http_examples.py:9: ModuleNotFoundError
+________ test_example_client_preserves_redirects_and_rejects_bad_login _________
+
+live_server = <LiveServer listening at http://localhost:59945>
+world = namespace(owner=<Account: Person 1 (organizer)>, customer=<Account: Person 2 (customer)>, other=<Account: Person 3 (cu..., <Seat: A A05>, <Seat: A A06>], contact={'name': 'Order Contact', 'email': 'order@example.tw', 'phone': '0912345678'})
+
+    def test_example_client_preserves_redirects_and_rejects_bad_login(live_server, world):
+>       from examples.http_client import TicketClient, ExampleError
+E       ModuleNotFoundError: No module named 'examples'
+
+tests/test_http_examples.py:31: ModuleNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_http_examples.py::test_documented_end_to_end_examples - Mod...
+FAILED tests/test_http_examples.py::test_example_client_preserves_redirects_and_rejects_bad_login
+2 failed in 1.57s

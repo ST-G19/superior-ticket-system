@@ -1,0 +1,15 @@
+F.                                                                       [100%]
+=================================== FAILURES ===================================
+_________ test_local_configuration_ignores_unrelated_debug_environment _________
+
+    def test_local_configuration_ignores_unrelated_debug_environment():
+>       assert debug_setting()=='True'
+E       AssertionError: assert 'False' == 'True'
+E         
+E         - True
+E         + False
+
+tests/test_configuration.py:15: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_configuration.py::test_local_configuration_ignores_unrelated_debug_environment
+1 failed, 1 passed in 0.20s

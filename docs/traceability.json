@@ -1,0 +1,432 @@
+{
+  "FR-C-001": [
+    "tests/test_accounts.py::test_registration_normalization_and_scoped_identity"
+  ],
+  "FR-C-002": [
+    "tests/test_web.py::test_login_leading_zero_logout_and_old_challenge_replay"
+  ],
+  "FR-C-003": [
+    "tests/test_web.py::test_login_leading_zero_logout_and_old_challenge_replay"
+  ],
+  "FR-C-004": [
+    "tests/test_accounts.py::test_profile_update_validation_and_history_independence"
+  ],
+  "FR-C-005": [
+    "tests/test_accounts.py::test_password_change",
+    "tests/test_accounts.py::test_password_invalid_keeps_original"
+  ],
+  "FR-C-006": [
+    "tests/test_web.py::test_public_routes_and_contacts"
+  ],
+  "FR-C-007": [
+    "tests/test_catalog_promos_reports.py::test_catalog_status_aggregation_and_unconfigured_hidden"
+  ],
+  "FR-C-008": [
+    "tests/test_management.py::test_history_protects_targets_but_allows_price_and_contact_changes"
+  ],
+  "FR-C-009": [
+    "tests/test_browser.py::test_customer_browser_journey"
+  ],
+  "FR-C-010": [
+    "tests/test_catalog_promos_reports.py::test_catalog_status_aggregation_and_unconfigured_hidden",
+    "tests/test_catalog_promos_reports.py::test_concert_mixed_status_priority"
+  ],
+  "FR-C-011": [
+    "tests/test_booking.py::test_atomic_order_reserves_only_on_submit",
+    "tests/test_booking.py::test_invalid_seat_count_has_no_partial_order",
+    "tests/test_booking.py::test_cross_show_rejected"
+  ],
+  "FR-C-012": [
+    "tests/test_booking.py::test_failure_retry_success_replay_and_lock",
+    "tests/test_booking.py::test_deadline_min_and_equal_reject_persists_expiry"
+  ],
+  "FR-C-013": [
+    "tests/test_catalog_promos_reports.py::test_promo_snapshots_survive_changes_removal_and_payment",
+    "tests/test_catalog_promos_reports.py::test_invalid_promo_blocks_whole_order"
+  ],
+  "FR-C-014": [
+    "tests/test_contract_edges.py::test_upcoming_and_past_include_cancelled_history_and_empty_lists"
+  ],
+  "FR-C-015": [
+    "tests/test_contract_edges.py::test_upcoming_and_past_include_cancelled_history_and_empty_lists"
+  ],
+  "FR-C-016": [
+    "tests/test_booking.py::test_contact_edit_does_not_change_account_or_deadline",
+    "tests/test_booking.py::test_failure_retry_success_replay_and_lock"
+  ],
+  "FR-C-017": [
+    "tests/test_booking.py::test_confirmation_refund_and_repeat_cancel",
+    "tests/test_booking.py::test_customer_time_boundary_for_cancel_edit_and_purchase"
+  ],
+  "FR-C-018": [
+    "tests/test_web.py::test_public_routes_and_contacts"
+  ],
+  "FR-C-019": [
+    "tests/test_browser.py::test_customer_browser_journey",
+    "tests/test_browser.py::test_mobile_catalog_and_seats"
+  ],
+  "FR-C-020": [
+    "tests/test_booking.py::test_holders_must_match_tickets",
+    "tests/test_booking.py::test_failure_retry_success_replay_and_lock"
+  ],
+  "FR-C-021": [
+    "tests/test_web.py::test_public_routes_and_contacts"
+  ],
+  "FR-M-001": [
+    "tests/test_organizer_ownership.py::test_public_organizer_registration_is_atomic_and_scoped",
+    "tests/test_organizer_web.py::test_public_organizer_signup_and_legacy_admin_entries_removed"
+  ],
+  "FR-M-002": [
+    "tests/test_web.py::test_role_boundaries_and_every_organizer_page"
+  ],
+  "FR-M-003": [
+    "tests/test_web.py::test_organizer_logout_and_password"
+  ],
+  "FR-M-004": [
+    "tests/test_web.py::test_organizer_logout_and_password"
+  ],
+  "FR-M-005": [
+    "tests/test_management.py::test_owned_crud_and_profile",
+    "tests/test_management.py::test_management_requires_organizer",
+    "tests/test_management.py::test_history_protects_targets_but_allows_price_and_contact_changes"
+  ],
+  "FR-M-006": [
+    "tests/test_management.py::test_owned_crud_and_profile",
+    "tests/test_management.py::test_management_requires_organizer",
+    "tests/test_management.py::test_history_protects_targets_but_allows_price_and_contact_changes"
+  ],
+  "FR-M-007": [
+    "tests/test_management.py::test_owned_crud_and_profile",
+    "tests/test_management.py::test_management_requires_organizer",
+    "tests/test_management.py::test_history_protects_targets_but_allows_price_and_contact_changes"
+  ],
+  "FR-M-008": [
+    "tests/test_management.py::test_owned_crud_and_profile",
+    "tests/test_management.py::test_management_requires_organizer",
+    "tests/test_management.py::test_history_protects_targets_but_allows_price_and_contact_changes"
+  ],
+  "FR-M-009": [
+    "tests/test_management.py::test_owned_crud_and_profile",
+    "tests/test_management.py::test_management_requires_organizer",
+    "tests/test_management.py::test_history_protects_targets_but_allows_price_and_contact_changes"
+  ],
+  "FR-M-010": [
+    "tests/test_management.py::test_owned_crud_and_profile",
+    "tests/test_management.py::test_management_requires_organizer",
+    "tests/test_management.py::test_history_protects_targets_but_allows_price_and_contact_changes"
+  ],
+  "FR-M-011": [
+    "tests/test_management.py::test_owned_crud_and_profile",
+    "tests/test_management.py::test_management_requires_organizer",
+    "tests/test_management.py::test_history_protects_targets_but_allows_price_and_contact_changes"
+  ],
+  "FR-M-012": [
+    "tests/test_management.py::test_owned_crud_and_profile",
+    "tests/test_management.py::test_management_requires_organizer",
+    "tests/test_management.py::test_history_protects_targets_but_allows_price_and_contact_changes"
+  ],
+  "FR-M-013": [
+    "tests/test_management.py::test_owned_crud_and_profile",
+    "tests/test_management.py::test_management_requires_organizer",
+    "tests/test_management.py::test_history_protects_targets_but_allows_price_and_contact_changes"
+  ],
+  "FR-M-014": [
+    "tests/test_management.py::test_owned_crud_and_profile",
+    "tests/test_management.py::test_management_requires_organizer",
+    "tests/test_management.py::test_history_protects_targets_but_allows_price_and_contact_changes"
+  ],
+  "FR-M-015": [
+    "tests/test_management.py::test_owned_crud_and_profile",
+    "tests/test_management.py::test_management_requires_organizer",
+    "tests/test_management.py::test_history_protects_targets_but_allows_price_and_contact_changes"
+  ],
+  "FR-M-016": [
+    "tests/test_management.py::test_owned_crud_and_profile",
+    "tests/test_management.py::test_management_requires_organizer",
+    "tests/test_management.py::test_history_protects_targets_but_allows_price_and_contact_changes"
+  ],
+  "FR-M-017": [
+    "tests/test_organizer_ownership.py::test_public_organizer_registration_is_atomic_and_scoped",
+    "tests/test_organizer_web.py::test_public_organizer_signup_and_legacy_admin_entries_removed"
+  ],
+  "FR-M-018": [
+    "tests/test_organizer_ownership.py::test_organizer_profile_is_self_service_and_cannot_be_created_or_deleted_in_backend",
+    "tests/test_organizer_web.py::test_own_profile_is_edit_only_and_ownership_fields_cannot_be_forged"
+  ],
+  "FR-M-019": [
+    "tests/test_organizer_ownership.py::test_organizer_profile_is_self_service_and_cannot_be_created_or_deleted_in_backend",
+    "tests/test_organizer_web.py::test_own_profile_is_edit_only_and_ownership_fields_cannot_be_forged"
+  ],
+  "FR-M-020": [
+    "tests/test_management.py::test_owned_crud_and_profile",
+    "tests/test_management.py::test_management_requires_organizer",
+    "tests/test_management.py::test_configuration_uniqueness",
+    "tests/test_organizer_ownership.py::test_promo_identity_and_eligibility_are_per_organizer"
+  ],
+  "FR-M-021": [
+    "tests/test_management.py::test_owned_crud_and_profile",
+    "tests/test_management.py::test_management_requires_organizer",
+    "tests/test_management.py::test_configuration_uniqueness",
+    "tests/test_organizer_ownership.py::test_promo_identity_and_eligibility_are_per_organizer"
+  ],
+  "FR-M-022": [
+    "tests/test_management.py::test_owned_crud_and_profile",
+    "tests/test_management.py::test_management_requires_organizer",
+    "tests/test_management.py::test_configuration_uniqueness",
+    "tests/test_organizer_ownership.py::test_promo_identity_and_eligibility_are_per_organizer"
+  ],
+  "FR-M-023": [
+    "tests/test_web.py::test_complete_organizer_order_details",
+    "tests/test_web.py::test_unauthorized_direct_order_urls",
+    "tests/test_organizer_ownership.py::test_orders_and_reports_are_scoped_to_owned_concerts"
+  ],
+  "FR-M-024": [
+    "tests/test_booking.py::test_organizer_cannot_cancel_or_release_paid",
+    "tests/test_booking.py::test_organizer_release_pending_and_old_cleanup_cannot_release_resale"
+  ],
+  "FR-M-025": [
+    "tests/test_booking.py::test_organizer_cleanup_cancelled_residual_is_scoped",
+    "tests/test_booking.py::test_organizer_release_pending_and_old_cleanup_cannot_release_resale"
+  ],
+  "FR-M-026": [
+    "tests/test_booking.py::test_organizer_release_pending_and_old_cleanup_cannot_release_resale"
+  ],
+  "FR-M-027": [
+    "tests/test_catalog_promos_reports.py::test_reports_count_orders_tickets_history_and_removed_promos",
+    "tests/test_catalog_promos_reports.py::test_reports_zero_rows_and_empty_lists"
+  ],
+  "FR-M-028": [
+    "tests/test_catalog_promos_reports.py::test_reports_count_orders_tickets_history_and_removed_promos",
+    "tests/test_catalog_promos_reports.py::test_reports_zero_rows_and_empty_lists"
+  ],
+  "FR-M-029": [
+    "tests/test_catalog_promos_reports.py::test_reports_count_orders_tickets_history_and_removed_promos",
+    "tests/test_catalog_promos_reports.py::test_reports_zero_rows_and_empty_lists"
+  ],
+  "FR-M-030": [
+    "tests/test_catalog_promos_reports.py::test_reports_count_orders_tickets_history_and_removed_promos",
+    "tests/test_catalog_promos_reports.py::test_reports_zero_rows_and_empty_lists"
+  ],
+  "FR-M-031": [
+    "tests/test_catalog_promos_reports.py::test_reports_count_orders_tickets_history_and_removed_promos",
+    "tests/test_catalog_promos_reports.py::test_reports_zero_rows_and_empty_lists",
+    "tests/test_organizer_ownership.py::test_promo_identity_and_eligibility_are_per_organizer"
+  ],
+  "FR-S-001": [
+    "tests/test_web.py::test_failed_attempt_consumes_code_and_refresh_invalidates",
+    "tests/test_web.py::test_login_leading_zero_logout_and_old_challenge_replay",
+    "tests/test_web.py::test_challenge_bound_to_session_and_role",
+    "tests/test_web.py::test_wrong_or_missing_challenge_rejected",
+    "tests/test_review_fixes.py::test_challenge_parser_uses_element_boundary_not_tag_name"
+  ],
+  "FR-S-002": [
+    "tests/test_booking.py::test_duplicate_submission_rejected",
+    "tests/test_booking.py::test_invalid_seat_count_has_no_partial_order",
+    "tests/test_concurrency.py::test_two_customers_compete_for_same_seat"
+  ],
+  "BR-001": [
+    "tests/test_booking.py::test_limit_spans_orders_and_is_fixed_to_account",
+    "tests/test_concurrency.py::test_concurrent_same_customer_cannot_exceed_two"
+  ],
+  "BR-002": [
+    "tests/test_booking.py::test_customer_time_boundary_for_cancel_edit_and_purchase",
+    "tests/test_booking.py::test_deadline_min_and_equal_reject_persists_expiry"
+  ],
+  "BR-003": [
+    "tests/test_web.py::test_browser_post_flow_and_confirmation",
+    "tests/test_booking.py::test_confirmation_refund_and_repeat_cancel"
+  ],
+  "BR-004": [
+    "tests/test_booking.py::test_failure_retry_success_replay_and_lock",
+    "tests/test_booking.py::test_confirmation_refund_and_repeat_cancel"
+  ],
+  "DR-001": [
+    "tests/test_delivery.py::test_seed_has_real_dynamic_states_and_is_idempotent",
+    "tests/test_booking.py::test_atomic_order_reserves_only_on_submit",
+    "tests/test_review_fixes.py::test_demo_cli_requires_write_opt_in_before_any_network_or_password_prompt",
+    "tests/test_review_fixes.py::test_demo_refuses_server_without_development_write_permission"
+  ],
+  "DR-002": [
+    "tests/test_documentation.py::test_erd_matches_all_model_fields"
+  ],
+  "DR-003": [
+    "tests/test_delivery.py::test_seed_has_real_dynamic_states_and_is_idempotent",
+    "tests/test_contract_edges.py::test_initial_minimum_is_not_a_permanent_crud_restriction"
+  ],
+  "DR-004": [
+    "tests/test_delivery.py::test_seed_has_real_dynamic_states_and_is_idempotent",
+    "tests/test_contract_edges.py::test_initial_minimum_is_not_a_permanent_crud_restriction"
+  ],
+  "DR-005": [
+    "tests/test_booking.py::test_atomic_order_reserves_only_on_submit",
+    "tests/test_booking.py::test_contact_edit_does_not_change_account_or_deadline"
+  ],
+  "RR-01a": [
+    "tests/test_accounts.py::test_registration_normalization_and_scoped_identity",
+    "tests/test_accounts.py::test_profile_update_validation_and_history_independence"
+  ],
+  "RR-01b": [
+    "tests/test_organizer_ownership.py::test_public_organizer_registration_is_atomic_and_scoped",
+    "tests/test_organizer_web.py::test_public_organizer_signup_and_legacy_admin_entries_removed"
+  ],
+  "RR-01c": [
+    "tests/test_web.py::test_role_boundaries_and_every_organizer_page",
+    "tests/test_web.py::test_unauthorized_direct_order_urls",
+    "tests/test_web.py::test_organizer_logout_and_password",
+    "tests/test_accounts.py::test_password_invalid_keeps_original",
+    "tests/test_organizer_ownership.py::test_cross_organizer_read_update_remove_denied",
+    "tests/test_organizer_ownership.py::test_foreign_parent_injection_rejected_on_create_and_reparent",
+    "tests/test_organizer_ownership.py::test_actor_objects_cannot_forge_another_organization"
+  ],
+  "RR-02a": [
+    "tests/test_catalog_promos_reports.py::test_concert_mixed_status_priority",
+    "tests/test_catalog_promos_reports.py::test_catalog_status_aggregation_and_unconfigured_hidden"
+  ],
+  "RR-02b": [
+    "tests/test_delivery.py::test_seed_has_real_dynamic_states_and_is_idempotent"
+  ],
+  "RR-03a": [
+    "tests/test_rules.py::test_email_contract",
+    "tests/test_rules.py::test_phone_contract",
+    "tests/test_rules.py::test_name_rejects_invalid",
+    "tests/test_booking.py::test_contact_edit_does_not_change_account_or_deadline"
+  ],
+  "RR-03b": [
+    "tests/test_booking.py::test_atomic_order_reserves_only_on_submit",
+    "tests/test_booking.py::test_cross_show_rejected",
+    "tests/test_booking.py::test_invalid_seat_count_has_no_partial_order",
+    "tests/test_review_fixes.py::test_checkout_requires_explicit_valid_action"
+  ],
+  "RR-04a": [
+    "tests/test_booking.py::test_failure_retry_success_replay_and_lock",
+    "tests/test_booking.py::test_missing_reservation_cannot_pay"
+  ],
+  "RR-05a": [
+    "tests/test_catalog_promos_reports.py::test_invalid_promo_blocks_whole_order",
+    "tests/test_catalog_promos_reports.py::test_promo_inclusive_taipei_dates_and_zero_payment",
+    "tests/test_contract_edges.py::test_promo_taipei_date_uses_local_midnight",
+    "tests/test_organizer_ownership.py::test_promo_identity_and_eligibility_are_per_organizer"
+  ],
+  "RR-05b": [
+    "tests/test_rules.py::test_zero_price_and_exact_rounding",
+    "tests/test_contract_edges.py::test_discount_type_and_value_restrictions",
+    "tests/test_contract_edges.py::test_free_seat_still_needs_payment_and_refunds_zero"
+  ],
+  "RR-05c": [
+    "tests/test_catalog_promos_reports.py::test_promo_snapshots_survive_changes_removal_and_payment",
+    "tests/test_catalog_promos_reports.py::test_reports_count_orders_tickets_history_and_removed_promos",
+    "tests/test_organizer_ownership.py::test_promo_identity_and_eligibility_are_per_organizer"
+  ],
+  "RR-06a": [
+    "tests/test_booking.py::test_limit_spans_orders_and_is_fixed_to_account",
+    "tests/test_concurrency.py::test_concurrent_same_customer_cannot_exceed_two"
+  ],
+  "RR-07a": [
+    "tests/test_booking.py::test_duplicate_submission_rejected",
+    "tests/test_booking.py::test_invalid_seat_count_has_no_partial_order",
+    "tests/test_concurrency.py::test_two_customers_compete_for_same_seat"
+  ],
+  "RR-08a": [
+    "tests/test_booking.py::test_confirmation_refund_and_repeat_cancel",
+    "tests/test_booking.py::test_customer_time_boundary_for_cancel_edit_and_purchase",
+    "tests/test_booking.py::test_organizer_cannot_cancel_or_release_paid"
+  ],
+  "RR-08b": [
+    "tests/test_contract_edges.py::test_upcoming_and_past_include_cancelled_history_and_empty_lists",
+    "tests/test_web.py::test_unauthorized_direct_order_urls"
+  ],
+  "RR-08c": [
+    "tests/test_contract_edges.py::test_order_edit_validation_is_atomic_and_cannot_change_forbidden_fields",
+    "tests/test_booking.py::test_contact_edit_does_not_change_account_or_deadline",
+    "tests/test_review_fixes.py::test_checkout_and_order_edit_share_seat_based_holder_keys"
+  ],
+  "RR-09a": [
+    "tests/test_web.py::test_browser_post_flow_and_confirmation",
+    "tests/test_booking.py::test_confirmation_refund_and_repeat_cancel"
+  ],
+  "RR-10a": [
+    "tests/test_booking.py::test_atomic_order_reserves_only_on_submit",
+    "tests/test_booking.py::test_unavailable_seat_rejects_entire_order",
+    "tests/test_concurrency.py::test_concurrent_multi_seat_order_never_partially_reserves"
+  ],
+  "RR-10b": [
+    "tests/test_booking.py::test_organizer_cleanup_cancelled_residual_is_scoped",
+    "tests/test_booking.py::test_organizer_release_pending_and_old_cleanup_cannot_release_resale",
+    "tests/test_booking.py::test_confirmation_refund_and_repeat_cancel"
+  ],
+  "RR-10c": [
+    "tests/test_booking.py::test_deadline_min_and_equal_reject_persists_expiry",
+    "tests/test_booking.py::test_expiry_releases_limit_and_seats_on_reads",
+    "tests/test_booking.py::test_paid_order_never_expires",
+    "tests/test_catalog_promos_reports.py::test_reports_expire_before_snapshot_and_protect_organizer",
+    "tests/test_review_fixes.py::test_gets_exclude_expired_claims_without_mutating_business_records",
+    "tests/test_review_fixes.py::test_expiry_worker_persists_cleanup_without_a_page_request"
+  ],
+  "RR-11a": [
+    "tests/test_browser.py::test_customer_browser_journey",
+    "tests/test_concurrency.py::test_two_customers_compete_for_same_seat",
+    "tests/test_booking.py::test_unavailable_seat_rejects_entire_order"
+  ],
+  "RR-12a": [
+    "tests/test_booking.py::test_failure_retry_success_replay_and_lock",
+    "tests/test_booking.py::test_confirmation_refund_and_repeat_cancel",
+    "tests/test_booking.py::test_holders_must_match_tickets"
+  ],
+  "RR-13a": [
+    "tests/test_web.py::test_failed_attempt_consumes_code_and_refresh_invalidates",
+    "tests/test_web.py::test_login_leading_zero_logout_and_old_challenge_replay",
+    "tests/test_web.py::test_challenge_bound_to_session_and_role",
+    "tests/test_web.py::test_wrong_or_missing_challenge_rejected"
+  ],
+  "RR-14a": [
+    "tests/test_web.py::test_public_routes_and_contacts"
+  ],
+  "RR-14b": [
+    "tests/test_organizer_ownership.py::test_organizer_profile_is_self_service_and_cannot_be_created_or_deleted_in_backend",
+    "tests/test_organizer_web.py::test_own_profile_is_edit_only_and_ownership_fields_cannot_be_forged"
+  ],
+  "RR-15a": [
+    "tests/test_management.py::test_invalid_management_rejected",
+    "tests/test_management.py::test_configuration_uniqueness",
+    "tests/test_contract_edges.py::test_unconfigured_zero_seat_show_excluded_from_performance",
+    "tests/test_organizer_ownership.py::test_cross_organizer_read_update_remove_denied",
+    "tests/test_organizer_ownership.py::test_foreign_parent_injection_rejected_on_create_and_reparent",
+    "tests/test_organizer_ownership.py::test_actor_objects_cannot_forge_another_organization"
+  ],
+  "RR-15b": [
+    "tests/test_management.py::test_history_protects_targets_but_allows_price_and_contact_changes",
+    "tests/test_organizer_ownership.py::test_cross_organizer_read_update_remove_denied",
+    "tests/test_organizer_ownership.py::test_foreign_parent_injection_rejected_on_create_and_reparent",
+    "tests/test_organizer_ownership.py::test_actor_objects_cannot_forge_another_organization"
+  ],
+  "RR-15c": [
+    "tests/test_management.py::test_reference_deletions_and_no_history_cascade",
+    "tests/test_catalog_promos_reports.py::test_promo_snapshots_survive_changes_removal_and_payment",
+    "tests/test_organizer_ownership.py::test_cross_organizer_read_update_remove_denied",
+    "tests/test_organizer_ownership.py::test_foreign_parent_injection_rejected_on_create_and_reparent",
+    "tests/test_organizer_ownership.py::test_actor_objects_cannot_forge_another_organization",
+    "tests/test_review_fixes.py::test_all_management_removals_need_positive_confirmation"
+  ],
+  "RR-16a": [
+    "tests/test_web.py::test_complete_organizer_order_details",
+    "tests/test_web.py::test_unauthorized_direct_order_urls",
+    "tests/test_organizer_ownership.py::test_orders_and_reports_are_scoped_to_owned_concerts"
+  ],
+  "RR-16b": [
+    "tests/test_catalog_promos_reports.py::test_reports_count_orders_tickets_history_and_removed_promos",
+    "tests/test_catalog_promos_reports.py::test_reports_expire_before_snapshot_and_protect_organizer",
+    "tests/test_catalog_promos_reports.py::test_reports_zero_rows_and_empty_lists",
+    "tests/test_organizer_ownership.py::test_orders_and_reports_are_scoped_to_owned_concerts"
+  ],
+  "RR-17a": [
+    "tests/test_web.py::test_public_routes_and_contacts"
+  ],
+  "RR-18a": [
+    "tests/test_booking.py::test_customer_time_boundary_for_cancel_edit_and_purchase",
+    "tests/test_booking.py::test_deadline_min_and_equal_reject_persists_expiry"
+  ],
+  "RR-18b": [
+    "tests/test_catalog_promos_reports.py::test_sold_out_does_not_block_own_payment",
+    "tests/test_contract_edges.py::test_release_restores_availability_but_never_reopens_started_show"
+  ]
+}

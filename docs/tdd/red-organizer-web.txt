@@ -1,0 +1,254 @@
+FFFFFFFFF                                                                [100%]
+=================================== FAILURES ===================================
+________ test_public_organizer_signup_and_legacy_admin_entries_removed _________
+
+client = <django.test.client.Client object at 0x7b6aac762ff0>
+
+    def test_public_organizer_signup_and_legacy_admin_entries_removed(client):
+        client.cookies['django_language']='en'
+>       assert client.get('/organizers/register/').status_code==200
+E       assert 404 == 200
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+E        +    where <HttpResponseNotFound status_code=404, "text/html; charset=utf-8"> = get('/organizers/register/')
+E        +      where get = <django.test.client.Client object at 0x7b6aac762ff0>.get
+
+tests/test_organizer_web.py:12: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:293 Not Found: /organizers/register/
+_____ test_backend_pages_lists_forms_and_reports_hide_other_organizations ______
+
+client = <django.test.client.Client object at 0x7b6aac8896d0>
+tenants = namespace(a=namespace(actor=<Account: Owner1 (organizer)>, organizer=<Organizer: Studio1>, concert=<Concert: Private l...CAL10>), customer=<Account: Fan (customer)>, contact={'name': 'Fan', 'email': 'fan@example.tw', 'phone': '0912345678'})
+
+    def test_backend_pages_lists_forms_and_reports_hide_other_organizations(client,tenants):
+>       w=tenants;login(client,w.a.actor)
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_organizer_web.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_web.py:19: in login
+    challenge=client.session['challenge']
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <django.contrib.sessions.backends.db.SessionStore object at 0x7b6aac88bfe0>
+key = 'challenge'
+
+    def __getitem__(self, key):
+>       return self._session[key]
+               ^^^^^^^^^^^^^^^^^^
+E       KeyError: 'challenge'
+
+.venv/lib/python3.12/site-packages/django/contrib/sessions/backends/base.py:55: KeyError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:293 Not Found: /login/organizer/
+___ test_foreign_direct_record_urls_and_posts_do_not_disclose_data[concert] ____
+
+client = <django.test.client.Client object at 0x7b6aac8a6780>
+tenants = namespace(a=namespace(actor=<Account: Owner1 (organizer)>, organizer=<Organizer: Studio1>, concert=<Concert: Private l...CAL10>), customer=<Account: Fan (customer)>, contact={'name': 'Fan', 'email': 'fan@example.tw', 'phone': '0912345678'})
+kind = 'concert'
+
+    @pytest.mark.parametrize('kind',['concert','show','zone','seat','promo'])
+    def test_foreign_direct_record_urls_and_posts_do_not_disclose_data(client,tenants,kind):
+>       w=tenants;login(client,w.a.actor);foreign=getattr(w.b,kind)
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_organizer_web.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_web.py:19: in login
+    challenge=client.session['challenge']
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <django.contrib.sessions.backends.db.SessionStore object at 0x7b6aac8a5b50>
+key = 'challenge'
+
+    def __getitem__(self, key):
+>       return self._session[key]
+               ^^^^^^^^^^^^^^^^^^
+E       KeyError: 'challenge'
+
+.venv/lib/python3.12/site-packages/django/contrib/sessions/backends/base.py:55: KeyError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:293 Not Found: /login/organizer/
+_____ test_foreign_direct_record_urls_and_posts_do_not_disclose_data[show] _____
+
+client = <django.test.client.Client object at 0x7b6aac8a7680>
+tenants = namespace(a=namespace(actor=<Account: Owner1 (organizer)>, organizer=<Organizer: Studio1>, concert=<Concert: Private l...CAL10>), customer=<Account: Fan (customer)>, contact={'name': 'Fan', 'email': 'fan@example.tw', 'phone': '0912345678'})
+kind = 'show'
+
+    @pytest.mark.parametrize('kind',['concert','show','zone','seat','promo'])
+    def test_foreign_direct_record_urls_and_posts_do_not_disclose_data(client,tenants,kind):
+>       w=tenants;login(client,w.a.actor);foreign=getattr(w.b,kind)
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_organizer_web.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_web.py:19: in login
+    challenge=client.session['challenge']
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <django.contrib.sessions.backends.db.SessionStore object at 0x7b6aac8a5100>
+key = 'challenge'
+
+    def __getitem__(self, key):
+>       return self._session[key]
+               ^^^^^^^^^^^^^^^^^^
+E       KeyError: 'challenge'
+
+.venv/lib/python3.12/site-packages/django/contrib/sessions/backends/base.py:55: KeyError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:293 Not Found: /login/organizer/
+_____ test_foreign_direct_record_urls_and_posts_do_not_disclose_data[zone] _____
+
+client = <django.test.client.Client object at 0x7b6aac72ea20>
+tenants = namespace(a=namespace(actor=<Account: Owner1 (organizer)>, organizer=<Organizer: Studio1>, concert=<Concert: Private l...CAL10>), customer=<Account: Fan (customer)>, contact={'name': 'Fan', 'email': 'fan@example.tw', 'phone': '0912345678'})
+kind = 'zone'
+
+    @pytest.mark.parametrize('kind',['concert','show','zone','seat','promo'])
+    def test_foreign_direct_record_urls_and_posts_do_not_disclose_data(client,tenants,kind):
+>       w=tenants;login(client,w.a.actor);foreign=getattr(w.b,kind)
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_organizer_web.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_web.py:19: in login
+    challenge=client.session['challenge']
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <django.contrib.sessions.backends.db.SessionStore object at 0x7b6aac70ddf0>
+key = 'challenge'
+
+    def __getitem__(self, key):
+>       return self._session[key]
+               ^^^^^^^^^^^^^^^^^^
+E       KeyError: 'challenge'
+
+.venv/lib/python3.12/site-packages/django/contrib/sessions/backends/base.py:55: KeyError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:293 Not Found: /login/organizer/
+_____ test_foreign_direct_record_urls_and_posts_do_not_disclose_data[seat] _____
+
+client = <django.test.client.Client object at 0x7b6aac70f350>
+tenants = namespace(a=namespace(actor=<Account: Owner1 (organizer)>, organizer=<Organizer: Studio1>, concert=<Concert: Private l...CAL10>), customer=<Account: Fan (customer)>, contact={'name': 'Fan', 'email': 'fan@example.tw', 'phone': '0912345678'})
+kind = 'seat'
+
+    @pytest.mark.parametrize('kind',['concert','show','zone','seat','promo'])
+    def test_foreign_direct_record_urls_and_posts_do_not_disclose_data(client,tenants,kind):
+>       w=tenants;login(client,w.a.actor);foreign=getattr(w.b,kind)
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_organizer_web.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_web.py:19: in login
+    challenge=client.session['challenge']
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <django.contrib.sessions.backends.db.SessionStore object at 0x7b6aac8e5250>
+key = 'challenge'
+
+    def __getitem__(self, key):
+>       return self._session[key]
+               ^^^^^^^^^^^^^^^^^^
+E       KeyError: 'challenge'
+
+.venv/lib/python3.12/site-packages/django/contrib/sessions/backends/base.py:55: KeyError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:293 Not Found: /login/organizer/
+____ test_foreign_direct_record_urls_and_posts_do_not_disclose_data[promo] _____
+
+client = <django.test.client.Client object at 0x7b6aac70eae0>
+tenants = namespace(a=namespace(actor=<Account: Owner1 (organizer)>, organizer=<Organizer: Studio1>, concert=<Concert: Private l...CAL10>), customer=<Account: Fan (customer)>, contact={'name': 'Fan', 'email': 'fan@example.tw', 'phone': '0912345678'})
+kind = 'promo'
+
+    @pytest.mark.parametrize('kind',['concert','show','zone','seat','promo'])
+    def test_foreign_direct_record_urls_and_posts_do_not_disclose_data(client,tenants,kind):
+>       w=tenants;login(client,w.a.actor);foreign=getattr(w.b,kind)
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_organizer_web.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_web.py:19: in login
+    challenge=client.session['challenge']
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <django.contrib.sessions.backends.db.SessionStore object at 0x7b6aac888b90>
+key = 'challenge'
+
+    def __getitem__(self, key):
+>       return self._session[key]
+               ^^^^^^^^^^^^^^^^^^
+E       KeyError: 'challenge'
+
+.venv/lib/python3.12/site-packages/django/contrib/sessions/backends/base.py:55: KeyError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:293 Not Found: /login/organizer/
+_______________ test_foreign_order_get_cancel_release_are_denied _______________
+
+client = <django.test.client.Client object at 0x7b6aac8a6ae0>
+tenants = namespace(a=namespace(actor=<Account: Owner1 (organizer)>, organizer=<Organizer: Studio1>, concert=<Concert: Private l...CAL10>), customer=<Account: Fan (customer)>, contact={'name': 'Fan', 'email': 'fan@example.tw', 'phone': '0912345678'})
+
+    def test_foreign_order_get_cancel_release_are_denied(client,tenants):
+>       w=tenants;order=make_order(w,w.b);login(client,w.a.actor)
+                                          ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_organizer_web.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_web.py:19: in login
+    challenge=client.session['challenge']
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <django.contrib.sessions.backends.db.SessionStore object at 0x7b6aac8e7290>
+key = 'challenge'
+
+    def __getitem__(self, key):
+>       return self._session[key]
+               ^^^^^^^^^^^^^^^^^^
+E       KeyError: 'challenge'
+
+.venv/lib/python3.12/site-packages/django/contrib/sessions/backends/base.py:55: KeyError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:293 Not Found: /login/organizer/
+_____ test_own_profile_is_edit_only_and_ownership_fields_cannot_be_forged ______
+
+client = <django.test.client.Client object at 0x7b6aac8d30e0>
+tenants = namespace(a=namespace(actor=<Account: Owner1 (organizer)>, organizer=<Organizer: Studio1>, concert=<Concert: Private l...CAL10>), customer=<Account: Fan (customer)>, contact={'name': 'Fan', 'email': 'fan@example.tw', 'phone': '0912345678'})
+
+    def test_own_profile_is_edit_only_and_ownership_fields_cannot_be_forged(client,tenants):
+>       w=tenants;login(client,w.a.actor)
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_organizer_web.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_web.py:19: in login
+    challenge=client.session['challenge']
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <django.contrib.sessions.backends.db.SessionStore object at 0x7b6aac8d1760>
+key = 'challenge'
+
+    def __getitem__(self, key):
+>       return self._session[key]
+               ^^^^^^^^^^^^^^^^^^
+E       KeyError: 'challenge'
+
+.venv/lib/python3.12/site-packages/django/contrib/sessions/backends/base.py:55: KeyError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:293 Not Found: /login/organizer/
+=========================== short test summary info ============================
+FAILED tests/test_organizer_web.py::test_public_organizer_signup_and_legacy_admin_entries_removed
+FAILED tests/test_organizer_web.py::test_backend_pages_lists_forms_and_reports_hide_other_organizations
+FAILED tests/test_organizer_web.py::test_foreign_direct_record_urls_and_posts_do_not_disclose_data[concert]
+FAILED tests/test_organizer_web.py::test_foreign_direct_record_urls_and_posts_do_not_disclose_data[show]
+FAILED tests/test_organizer_web.py::test_foreign_direct_record_urls_and_posts_do_not_disclose_data[zone]
+FAILED tests/test_organizer_web.py::test_foreign_direct_record_urls_and_posts_do_not_disclose_data[seat]
+FAILED tests/test_organizer_web.py::test_foreign_direct_record_urls_and_posts_do_not_disclose_data[promo]
+FAILED tests/test_organizer_web.py::test_foreign_order_get_cancel_release_are_denied
+FAILED tests/test_organizer_web.py::test_own_profile_is_edit_only_and_ownership_fields_cannot_be_forged
+9 failed in 1.99s

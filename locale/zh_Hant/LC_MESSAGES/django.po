@@ -1,0 +1,1653 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Superior Ticket 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 23:22+0800\n"
+"PO-Revision-Date: 2026-11-30 14:00+0800\n"
+"Last-Translator: Superior Ticket project\n"
+"Language-Team: Traditional Chinese\n"
+"Language: zh_Hant\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: templates/tickets/base.html:2
+msgid "Discover concerts, choose your seats and book your next live experience."
+msgstr "探索演唱會、挑選座位，預約你的下一場現場演出。"
+
+#: templates/tickets/base.html:2
+msgid "Superior Ticket · Live starts here"
+msgstr "Superior Ticket · 精彩，從現場開始"
+
+#: templates/tickets/base.html:3
+msgid "Skip to content"
+msgstr "跳至主要內容"
+
+#: templates/tickets/base.html:3
+msgid "Superior Ticket home"
+msgstr "Superior Ticket 首頁"
+
+#: templates/tickets/base.html:3
+msgid "Main navigation"
+msgstr "主要導覽"
+
+#: templates/tickets/base.html:3
+msgid "Discover"
+msgstr "探索演唱會"
+
+#: templates/tickets/base.html:3
+msgid "Ticket guide"
+msgstr "購票指南"
+
+#: templates/tickets/base.html:3
+msgid "Management"
+msgstr "管理後台"
+
+#: templates/tickets/base.html:3 templates/tickets/orders.html:1
+msgid "My orders"
+msgstr "我的訂單"
+
+#: templates/tickets/base.html:3
+msgid "Profile"
+msgstr "個人資料"
+
+#: templates/tickets/base.html:3 tickets/forms.py:12 tickets/forms.py:17
+#: tickets/forms.py:33
+msgid "Password"
+msgstr "密碼"
+
+#: templates/tickets/base.html:3
+msgid "Sign out"
+msgstr "登出"
+
+#: templates/tickets/base.html:3
+msgid "Organizer portal"
+msgstr "主辦方入口"
+
+#: templates/tickets/base.html:3 templates/tickets/form.html:1
+#: templates/tickets/login.html:1
+msgid "Sign in"
+msgstr "登入"
+
+#: templates/tickets/base.html:3
+msgid "Interface language"
+msgstr "介面語言"
+
+#: templates/tickets/base.html:4
+msgid "Management navigation"
+msgstr "後台導覽"
+
+#: templates/tickets/base.html:4
+msgid "Overview"
+msgstr "管理總覽"
+
+#: templates/tickets/base.html:4 tickets/views.py:313
+msgid "Orders"
+msgstr "訂單"
+
+#: templates/tickets/base.html:4
+msgid "Reports"
+msgstr "報表"
+
+#: templates/tickets/base.html:4 tickets/views.py:290
+msgid "Organizer profile"
+msgstr "主辦方資料"
+
+#: templates/tickets/base.html:6
+msgid "Less scrolling. More singing."
+msgstr "少一點滑動，多一點合唱。"
+
+#: templates/tickets/base.html:6
+msgid "FAQ"
+msgstr "常見問題"
+
+#: templates/tickets/base.html:6
+msgid "Organizer sign in"
+msgstr "主辦方登入"
+
+#: templates/tickets/base.html:6
+msgid "Organizer signup"
+msgstr "主辦方註冊"
+
+#: templates/tickets/base.html:6
+msgid "Asia/Taipei · TWD"
+msgstr "台北時間 · 新臺幣"
+
+#: templates/tickets/checkout.html:1
+msgid "Choose different seats"
+msgstr "重新選擇座位"
+
+#: templates/tickets/checkout.html:1
+msgid "ALMOST THERE"
+msgstr "即將完成"
+
+#: templates/tickets/checkout.html:1
+msgid "Make it official."
+msgstr "把期待，變成一張票。"
+
+#: templates/tickets/checkout.html:1
+msgid "Confirm your contact information and each ticket holder’s real name."
+msgstr "請確認訂單聯絡資料，並填寫每張票的持票人實名。"
+
+#: templates/tickets/checkout.html:1 templates/tickets/order.html:1
+msgid "Order contact"
+msgstr "訂單聯絡人"
+
+#: templates/tickets/checkout.html:1
+msgid "Ticket holders"
+msgstr "持票人資料"
+
+#: templates/tickets/checkout.html:1
+msgid "· real name"
+msgstr "· 持票人實名"
+
+#: templates/tickets/checkout.html:1
+msgid "Real names can be edited while payment is pending. They lock permanently after successful payment."
+msgstr "待付款期間可更正實名；付款成功後，持票人實名將永久鎖定。"
+
+#: templates/tickets/checkout.html:1
+msgid "YOUR NIGHT, RESERVED NEXT"
+msgstr "下一步，保留你的現場位置"
+
+#: templates/tickets/checkout.html:1 templates/tickets/order.html:1
+msgid "Original price"
+msgstr "原價"
+
+#: templates/tickets/checkout.html:1 templates/tickets/order.html:1
+#: tickets/views.py:317
+msgid "Discount"
+msgstr "折扣"
+
+#: templates/tickets/checkout.html:1 templates/tickets/order.html:1
+msgid "− NT$"
+msgstr "− NT$"
+
+#: templates/tickets/checkout.html:1 templates/tickets/order.html:1
+msgid "Amount due"
+msgstr "應付金額"
+
+#: templates/tickets/checkout.html:1
+msgid "Check promo & total"
+msgstr "確認優惠與金額"
+
+#: templates/tickets/checkout.html:1
+msgid "Create order & reserve seats"
+msgstr "建立訂單並保留座位"
+
+#: templates/tickets/checkout.html:1
+msgid "Payment is simulated. Your deadline is 15 minutes after order creation or showtime, whichever comes first. Amounts are checked again when you submit."
+msgstr "本系統使用模擬付款。付款期限為下單後 15 分鐘或開演時間，以較早者為準。提交時會再次確認金額及購票資格。"
+
+#: templates/tickets/concert.html:1
+msgid "· Superior Ticket"
+msgstr "· Superior Ticket"
+
+#: templates/tickets/concert.html:1 templates/tickets/home.html:3
+msgid "All concerts"
+msgstr "所有演唱會"
+
+#: templates/tickets/concert.html:1
+msgid "ONE NIGHT. EVERY FEELING."
+msgstr "一個夜晚，滿滿感動。"
+
+#: templates/tickets/concert.html:1
+msgid "THE LIVE EXPERIENCE"
+msgstr "親臨現場，感受音樂"
+
+#: templates/tickets/concert.html:1 templates/tickets/home.html:3
+#: templates/tickets/home.html:4 templates/tickets/show.html:1
+#: tickets/templatetags/ticket_i18n.py:13
+msgid "Sold out"
+msgstr "已售罄"
+
+#: templates/tickets/concert.html:1
+msgid "PRESENTED BY"
+msgstr "活動主辦方"
+
+#: templates/tickets/concert.html:1
+msgid "Contact opens your email or phone app."
+msgstr "點選聯絡方式將開啟你的電子郵件或電話應用程式。"
+
+#: templates/tickets/concert.html:1
+msgid "Choose your night"
+msgstr "選擇你的演出日期"
+
+#: templates/tickets/concert.html:1
+msgid "All times Asia/Taipei"
+msgstr "所有時間皆為台北時間"
+
+#: templates/tickets/concert.html:1
+msgid "Choose seats"
+msgstr "選擇座位"
+
+#: templates/tickets/concert.html:1
+msgid "View seats"
+msgstr "查看座位"
+
+#: templates/tickets/confirm.html:1
+msgid "PLEASE REVIEW"
+msgstr "請先確認"
+
+#: templates/tickets/confirm.html:1
+msgid "Release seats"
+msgstr "釋放座位"
+
+#: templates/tickets/confirm.html:1 templates/tickets/order.html:1
+msgid "Cancel order"
+msgstr "取消訂單"
+
+#: templates/tickets/confirm.html:1 templates/tickets/order.html:1
+msgid "Order"
+msgstr "訂單"
+
+#: templates/tickets/confirm.html:1
+msgid "Status:"
+msgstr "狀態："
+
+#: templates/tickets/confirm.html:1
+msgid "This will cancel the entire order and release every reserved seat. No refund applies to an unpaid order."
+msgstr "此操作會取消整筆訂單，並釋放所有保留座位。未付款訂單不會產生退款。"
+
+#: templates/tickets/confirm.html:1
+msgid "Customer cancellation before showtime releases every seat and simulates a full refund of NT$"
+msgstr "顧客於開演前取消已付款訂單，將釋放全部座位，並模擬全額退款 NT$"
+
+#: templates/tickets/confirm.html:1
+msgid ". Organizers cannot cancel or release paid orders."
+msgstr "。主辦方不得取消已付款訂單或釋放其座位。"
+
+#: templates/tickets/confirm.html:1
+msgid "This order is already cancelled. Cleanup releases only any residual reservations still owned by this order."
+msgstr "此訂單已取消。清理操作僅會釋放仍屬於此訂單的殘留保留座位。"
+
+#: templates/tickets/confirm.html:1
+msgid "The order cannot be restored after cancellation. Ticket history and permanently locked real names are retained."
+msgstr "訂單取消後無法恢復。票券歷史與已永久鎖定的實名仍會保留。"
+
+#: templates/tickets/confirm.html:1
+msgid "I confirm the order identifier and consequences above."
+msgstr "我已確認上述訂單編號及操作後果。"
+
+#: templates/tickets/confirm.html:1
+msgid "Confirm"
+msgstr "確認"
+
+#: templates/tickets/confirm.html:1
+msgid "Keep current state"
+msgstr "維持目前狀態"
+
+#: templates/tickets/dashboard.html:1
+msgid "SUPERIOR / BACKSTAGE"
+msgstr "SUPERIOR / 管理後台"
+
+#: templates/tickets/dashboard.html:1
+msgid "Run a great show."
+msgstr "讓每場演出，都精彩。"
+
+#: templates/tickets/dashboard.html:1
+msgid "Manage the lineup, care for every order and see the bigger picture."
+msgstr "管理演出陣容、掌握每筆訂單，查看完整營運資訊。"
+
+#: templates/tickets/dashboard.html:1
+msgid "Manage records"
+msgstr "管理資料"
+
+#: templates/tickets/dashboard.html:1
+msgid "ORDER MONITOR"
+msgstr "訂單監看"
+
+#: templates/tickets/dashboard.html:1
+msgid "orders"
+msgstr "筆訂單"
+
+#: templates/tickets/dashboard.html:1
+msgid "Tickets, contacts, reservations and cancellations for your concerts."
+msgstr "查看自己活動的票券、聯絡資料、保留座位及取消紀錄。"
+
+#: templates/tickets/dashboard.html:1
+msgid "FIVE REPORTS. ONE VIEW."
+msgstr "五類報表，一次掌握。"
+
+#: templates/tickets/dashboard.html:1
+msgid "Know your audience."
+msgstr "看見每一份熱情。"
+
+#: templates/tickets/dashboard.html:1
+msgid "Sales, revenue, ticket status, show performance and promo usage."
+msgstr "票券銷售、營收、票券狀態、場次表現與優惠碼使用統計。"
+
+#: templates/tickets/edit_order.html:1
+msgid "Order details"
+msgstr "訂單詳情"
+
+#: templates/tickets/edit_order.html:1
+msgid "ORDER DETAILS"
+msgstr "訂單資料"
+
+#: templates/tickets/edit_order.html:1
+msgid "Edit your order"
+msgstr "編輯訂單"
+
+#: templates/tickets/edit_order.html:1
+msgid "Ticket real names"
+msgstr "持票人實名"
+
+#: templates/tickets/edit_order.html:1
+msgid "· holder"
+msgstr "· 持票人"
+
+#: templates/tickets/edit_order.html:1
+msgid "Permanently locked"
+msgstr "永久鎖定"
+
+#: templates/tickets/edit_order.html:1
+msgid "Seats, show, ticket count, promo and amounts stay fixed. Editing does not extend your payment deadline."
+msgstr "場次、座位、票數、優惠碼及金額不可變更。編輯資料不會延長付款期限。"
+
+#: templates/tickets/edit_order.html:1
+msgid "Save eligible details"
+msgstr "儲存可編輯資料"
+
+#: templates/tickets/faq.html:1
+msgid "THE TICKET GUIDE"
+msgstr "購票指南"
+
+#: templates/tickets/faq.html:1
+msgid "Know before you go."
+msgstr "購票常見問題"
+
+#: templates/tickets/faq.html:1
+msgid "A few things to make your next concert feel effortless."
+msgstr "先了解購票規則，輕鬆迎接下一場演出。"
+
+#: templates/tickets/faq.html:2
+msgid "How do I book and choose seats?"
+msgstr "如何購票與選位？"
+
+#: templates/tickets/faq.html:2
+msgid "Browse a concert, choose a show, then select individual available seats. Sign in as a customer and confirm your contact details and the real name for each ticket. Selecting seats does not reserve them; successful order creation reserves all selected seats together."
+msgstr "瀏覽演唱會並選擇場次後，即可手動挑選可用座位。請登入顧客帳號，確認聯絡資料及每張票的持票人實名。點選座位不會保留；成功建立訂單後，才會一次保留所有選定座位。"
+
+#: templates/tickets/faq.html:3
+msgid "How many tickets can I buy?"
+msgstr "每人可以買幾張票？"
+
+#: templates/tickets/faq.html:3
+msgid "Each customer account can hold at most two tickets per show, including valid pending reservations and paid tickets that have not been cancelled. You can place separate orders for different seats within that limit. Different shows have separate limits. Cancelled and expired reservations release the allowance."
+msgstr "每個顧客帳號每場最多兩張票，合計有效待付款保留及尚未取消的已付款票券。在上限內，可分次購買不同座位。不同場次分開計算；訂單取消或逾期後，會釋放購票額度。"
+
+#: templates/tickets/faq.html:4
+msgid "How does simulated payment work?"
+msgstr "如何進行模擬付款？"
+
+#: templates/tickets/faq.html:4
+msgid "Choose simulated success or failure on your order. Payment must succeed within 15 minutes after order creation, or before the show starts if sooner. The deadline is exclusive: payment at the deadline is too late. Even a zero-value order requires simulated successful payment."
+msgstr "在訂單中選擇模擬付款成功或失敗。必須於下單後 15 分鐘內成功付款；若場次更早開演，則以開演時間為截止。到達期限當下即無法付款。即使應付金額為零，仍需完成模擬付款。"
+
+#: templates/tickets/faq.html:5
+msgid "What happens if payment fails or expires?"
+msgstr "付款失敗或逾期會怎麼樣？"
+
+#: templates/tickets/faq.html:5
+msgid "A failed attempt keeps your reservation until its original deadline. You may retry before then. At the deadline an unpaid order is automatically cancelled and all seats and ticket allowance are released. Editing or retrying does not extend the deadline. A sold-out show still allows payment for your own valid reserved seats."
+msgstr "付款失敗後，座位仍保留至原付款期限，可在期限前重試。到期時，未付款訂單會自動取消，並釋放全部座位及購票額度。編輯或重試都不會延長期限。即使場次已售罄，仍可為自己有效保留的座位付款。"
+
+#: templates/tickets/faq.html:6
+msgid "How do promo codes work?"
+msgstr "優惠碼如何使用？"
+
+#: templates/tickets/faq.html:6
+#, python-format
+msgid "Enter one optional promo code at initial checkout. It must be enabled, present and within its valid dates in Asia/Taipei. English letters match regardless of case. An invalid nonempty code blocks the order until corrected or cleared. A percentage is the amount off: 10%% means 10%% off. The discount applies once to the entire order and cannot exceed its original price. Existing orders keep their original prices and discounts after promo or price changes."
+msgstr "首次結帳時可選填一組優惠碼。優惠碼必須存在、啟用且在台北時間的有效日期內，英文字母不分大小寫。非空白的無效優惠碼會阻止下單，須先更正或清除。百分比代表折抵比例，例如 10%% 為折抵 10%%，即九折。折扣以整單計算一次，最多折抵原價。下單後即固定價格及折扣，後續票價或優惠異動不影響既有訂單。"
+
+#: templates/tickets/faq.html:7
+msgid "Can I cancel and receive a refund?"
+msgstr "可以取消訂單並退款嗎？"
+
+#: templates/tickets/faq.html:7
+msgid "Before showtime you can confirm cancellation of your own entire pending or paid order. Paid cancellations receive a simulated full refund of the original paid amount, including zero-value payments. All seats are released together. Partial refunds are unavailable. After showtime customers cannot cancel. Organizers may cancel unpaid orders for their own concerts only."
+msgstr "開演前，顧客可確認取消自己的整筆待付款或已付款訂單。已付款訂單會模擬退還原實付全額，零元訂單亦適用。所有座位會同步釋放，不提供部分退票。開演後顧客不得取消；主辦方僅可取消自己活動的未付款訂單。"
+
+#: templates/tickets/faq.html:8
+msgid "Can I edit my order or change real names?"
+msgstr "可以編輯訂單或修改實名嗎？"
+
+#: templates/tickets/faq.html:8
+msgid "Before showtime, valid pending and paid orders allow contact name, email and phone edits. Pending orders also allow ticket real names to be corrected. Real names lock permanently after successful payment, including after a refund. Cancelled and expired orders cannot be edited. Shows, seats, ticket counts, promo codes and amounts cannot be changed; cancel and make a new order if eligible. The same seats are not guaranteed."
+msgstr "開演前，有效待付款及已付款訂單可修改聯絡姓名、電子郵件及電話；待付款訂單另可更正逐票實名。付款成功後，實名永久鎖定，退款後亦不解鎖。已取消或逾期訂單不可編輯。場次、座位、票數、優惠碼及金額不可變更；如需更換，須依資格取消並重新下單，且不保證能再次取得原座位。"
+
+#: templates/tickets/faq.html:9
+msgid "How do I contact the organizer?"
+msgstr "如何聯絡主辦方？"
+
+#: templates/tickets/faq.html:9
+msgid "Open the concert detail page for the organizer’s current email or phone. The links open your external mail or phone app. You may also copy the contact details. Superior Ticket does not send or track these messages. Contact information remains available for sold-out and ended concerts."
+msgstr "演唱會詳情頁提供主辦方目前的電子郵件或電話。點選連結會開啟外部郵件或電話應用程式，也可直接複製聯絡資料。Superior Ticket 不會代為寄送或追蹤訊息。售罄及已開演的公開活動仍可查看聯絡方式。"
+
+#: templates/tickets/form.html:1
+msgid "One account. A whole world of live moments."
+msgstr "一個帳號，連結每一個現場。"
+
+#: templates/tickets/form.html:1
+msgid "Already registered?"
+msgstr "已經有帳號？"
+
+#: templates/tickets/home.html:2
+msgid "FOR THE LOVE OF LIVE"
+msgstr "因為熱愛，所以在場"
+
+#: templates/tickets/home.html:2
+msgid "Be there."
+msgstr "親臨現場。"
+
+#: templates/tickets/home.html:2
+msgid "Feel everything."
+msgstr "感受每一刻。"
+
+#: templates/tickets/home.html:2
+msgid "The lights go down. The crowd comes alive."
+msgstr "燈光漸暗，人群的熱情正要亮起。"
+
+#: templates/tickets/home.html:2
+msgid "Find your next unforgettable night."
+msgstr "找到下一個難忘的夜晚。"
+
+#: templates/tickets/home.html:2 templates/tickets/orders.html:1
+msgid "Explore concerts"
+msgstr "探索演唱會"
+
+#: templates/tickets/home.html:2
+msgid "LIVE"
+msgstr "現場"
+
+#: templates/tickets/home.html:2
+msgid "TURN IT UP."
+msgstr "把音量開大。"
+
+#: templates/tickets/home.html:2
+msgid "TAKE IT ALL IN."
+msgstr "讓感動留下。"
+
+#: templates/tickets/home.html:2
+msgid "THE MOMENT IS YOURS"
+msgstr "這一刻，屬於你"
+
+#: templates/tickets/home.html:3
+msgid "FIND YOUR FREQUENCY"
+msgstr "找到你的音樂頻率"
+
+#: templates/tickets/home.html:3
+msgid "On the lineup"
+msgstr "演出陣容"
+
+#: templates/tickets/home.html:3
+msgid "Your next story starts here."
+msgstr "下一段故事，從這裡開始。"
+
+#: templates/tickets/home.html:3
+msgid "Concert status"
+msgstr "演唱會狀態"
+
+#: templates/tickets/home.html:3 templates/tickets/show.html:1
+#: tickets/templatetags/ticket_i18n.py:11
+msgid "Available"
+msgstr "開放購票"
+
+#: templates/tickets/home.html:3 tickets/templatetags/ticket_i18n.py:13
+msgid "Ended"
+msgstr "已開演"
+
+#: templates/tickets/home.html:4
+msgid "LIVE IN TAIWAN"
+msgstr "台灣現場演出"
+
+#: templates/tickets/home.html:4
+msgid "FEEL IT. LIVE IT. REMEMBER IT."
+msgstr "感受它。投入它。記住它。"
+
+#: templates/tickets/home.html:4
+msgid "live shows"
+msgstr "場演出"
+
+#: templates/tickets/home.html:4
+msgid "View lineup"
+msgstr "查看演出"
+
+#: templates/tickets/home.html:4
+msgid "No concerts in this category."
+msgstr "此分類目前沒有演唱會。"
+
+#: templates/tickets/home.html:4
+msgid "Check another category for the full lineup."
+msgstr "請切換其他分類，查看完整演出陣容。"
+
+#: templates/tickets/home.html:5
+msgid "Great nights start with a little planning."
+msgstr "精彩的夜晚，從準備開始。"
+
+#: templates/tickets/home.html:5
+msgid "Seat selection, payment, real names and refunds. Your ticket questions, answered."
+msgstr "選位、付款、實名及退款，購票問題一次了解。"
+
+#: templates/tickets/home.html:5 templates/tickets/show.html:1
+msgid "Read the ticket guide"
+msgstr "閱讀購票指南"
+
+#: templates/tickets/login.html:1
+msgid "BACKSTAGE ACCESS"
+msgstr "後台管理入口"
+
+#: templates/tickets/login.html:1
+msgid "WELCOME BACK"
+msgstr "歡迎回來"
+
+#: templates/tickets/login.html:1
+msgid "Run the show."
+msgstr "掌握每一場精彩。"
+
+#: templates/tickets/login.html:1
+msgid "Your next night"
+msgstr "你的下一個夜晚"
+
+#: templates/tickets/login.html:1
+msgid "starts here."
+msgstr "從這裡開始。"
+
+#: templates/tickets/login.html:1
+msgid "Sign in to manage your concerts, orders and reports."
+msgstr "登入以管理自己主辦的演唱會、訂單及報表。"
+
+#: templates/tickets/login.html:1
+msgid "Sign in, find your seats and feel it live."
+msgstr "登入、選好座位，準備感受現場。"
+
+#: templates/tickets/login.html:1 tickets/services.py:76
+#: tickets/templatetags/ticket_i18n.py:6
+msgid "Organizer"
+msgstr "主辦方"
+
+#: templates/tickets/login.html:1
+msgid "Customer"
+msgstr "顧客"
+
+#: templates/tickets/login.html:1
+msgid "sign in"
+msgstr "登入"
+
+#: templates/tickets/login.html:1
+msgid "YOUR VERIFICATION CODE"
+msgstr "本次登入驗證碼"
+
+#: templates/tickets/login.html:1
+msgid "Generate a new code"
+msgstr "重新產生驗證碼"
+
+#: templates/tickets/login.html:1
+msgid "New here?"
+msgstr "第一次來？"
+
+#: templates/tickets/login.html:1
+msgid "Create an account"
+msgstr "建立帳號"
+
+#: templates/tickets/login.html:1 tickets/views.py:278
+msgid "Create an organizer account"
+msgstr "建立主辦方帳號"
+
+#: templates/tickets/manage.html:1
+msgid "BACKSTAGE / CONFIGURATION"
+msgstr "管理後台 / 資料設定"
+
+#: templates/tickets/manage.html:1
+#, python-format
+msgid "%(record)s management"
+msgstr "%(record)s管理"
+
+#: templates/tickets/manage.html:1
+msgid "Changes are validated against references and complete transaction history."
+msgstr "新增、修改及移除資料時，會依參照關係及完整交易歷史檢查資格。"
+
+#: templates/tickets/manage.html:1
+msgid "Edit"
+msgstr "編輯"
+
+#: templates/tickets/manage.html:1
+msgid "Create"
+msgstr "建立"
+
+#: templates/tickets/manage.html:1
+msgid "Save changes"
+msgstr "儲存變更"
+
+#: templates/tickets/manage.html:1
+msgid "New record"
+msgstr "新增資料"
+
+#: templates/tickets/manage.html:1
+msgid "Current records"
+msgstr "現有資料"
+
+#: templates/tickets/manage.html:1
+msgid "enabled"
+msgstr "已啟用"
+
+#: templates/tickets/manage.html:1
+msgid "disabled"
+msgstr "已停用"
+
+#: templates/tickets/manage.html:1 templates/tickets/remove.html:1
+msgid "Remove"
+msgstr "移除"
+
+#: templates/tickets/manage.html:1
+msgid "No records yet. Create the first one here."
+msgstr "目前尚無資料，可在此建立第一筆。"
+
+#: templates/tickets/order.html:1
+msgid "Order list"
+msgstr "訂單列表"
+
+#: templates/tickets/order.html:1
+msgid "YOUR ORDER"
+msgstr "你的訂單"
+
+#: templates/tickets/order.html:1 templates/tickets/show.html:1
+msgid "· Asia/Taipei"
+msgstr "· 台北時間"
+
+#: templates/tickets/order.html:1 tickets/views.py:313
+msgid "Tickets"
+msgstr "票券"
+
+#: templates/tickets/order.html:1
+msgid "Real name locked"
+msgstr "實名已鎖定"
+
+#: templates/tickets/order.html:1
+msgid "· NT$"
+msgstr "· NT$"
+
+#: templates/tickets/order.html:1
+msgid "Ticket"
+msgstr "票券"
+
+#: templates/tickets/order.html:1
+msgid "Customer account #"
+msgstr "顧客帳號 #"
+
+#: templates/tickets/order.html:1
+msgid "Created"
+msgstr "建立時間"
+
+#: templates/tickets/order.html:1
+msgid "Payment summary"
+msgstr "付款摘要"
+
+#: templates/tickets/order.html:1 tickets/services.py:76
+msgid "Promo code"
+msgstr "優惠碼"
+
+#: templates/tickets/order.html:1
+msgid "No code"
+msgstr "未使用優惠碼"
+
+#: templates/tickets/order.html:1
+msgid "Payment"
+msgstr "付款狀態"
+
+#: templates/tickets/order.html:1
+msgid "Refunded"
+msgstr "已退款"
+
+#: templates/tickets/order.html:1
+msgid "Complete payment before"
+msgstr "請於下列時間前完成付款"
+
+#: templates/tickets/order.html:1
+msgid "Simulate successful payment"
+msgstr "模擬付款成功"
+
+#: templates/tickets/order.html:1
+msgid "Simulate failed payment"
+msgstr "模擬付款失敗"
+
+#: templates/tickets/order.html:1
+msgid "Cancelled:"
+msgstr "取消原因："
+
+#: templates/tickets/order.html:1
+msgid "The order is preserved as history."
+msgstr "此訂單將保留為歷史紀錄。"
+
+#: templates/tickets/order.html:1
+msgid "Edit eligible details"
+msgstr "編輯可修改資料"
+
+#: templates/tickets/order.html:1
+msgid "Cancel unpaid order"
+msgstr "取消未付款訂單"
+
+#: templates/tickets/order.html:1
+msgid "Release seats / clean up"
+msgstr "釋放座位／清理殘留保留"
+
+#: templates/tickets/orders.html:1
+msgid "BACKSTAGE / ORDER MONITOR"
+msgstr "管理後台 / 訂單監看"
+
+#: templates/tickets/orders.html:1
+msgid "YOUR LIVE MOMENTS"
+msgstr "你的現場回憶"
+
+#: templates/tickets/orders.html:1
+msgid "Your concert orders"
+msgstr "我的活動訂單"
+
+#: templates/tickets/orders.html:1
+msgid "Every reservation, every ticket, every unforgettable night."
+msgstr "每次保留、每張票券，都是一個值得期待的夜晚。"
+
+#: templates/tickets/orders.html:1
+msgid "Upcoming"
+msgstr "即將到來"
+
+#: templates/tickets/orders.html:1
+msgid "Past"
+msgstr "過往訂單"
+
+#: templates/tickets/orders.html:1
+msgid "ticket(s)"
+msgstr "張票"
+
+#: templates/tickets/orders.html:1
+msgid "Customer:"
+msgstr "顧客："
+
+#: templates/tickets/orders.html:1
+msgid "View order"
+msgstr "查看訂單"
+
+#: templates/tickets/orders.html:1
+msgid "No orders here yet."
+msgstr "這裡還沒有訂單。"
+
+#: templates/tickets/orders.html:1
+msgid "Your next live experience is waiting."
+msgstr "下一場值得期待的演出，正等著你。"
+
+#: templates/tickets/remove.html:1
+msgid "BACKSTAGE / REMOVE RECORD"
+msgstr "管理後台 / 移除資料"
+
+#: templates/tickets/remove.html:1
+msgid "Removal must meet the SRS history and reference rules. Promo removal preserves the original code and its statistics permanently."
+msgstr "移除操作會檢查交易歷史及參照關係。移除優惠碼後，仍會永久保留原碼身分及統計資料。"
+
+#: templates/tickets/remove.html:1 tickets/views.py:265
+msgid "Confirm removal before continuing."
+msgstr "請確認移除後再繼續。"
+
+#: templates/tickets/remove.html:1
+msgid "Remove record"
+msgstr "移除資料"
+
+#: templates/tickets/remove.html:1
+msgid "Return to records"
+msgstr "返回資料列表"
+
+#: templates/tickets/reports.html:1
+msgid "BACKSTAGE / ANALYTICS"
+msgstr "管理後台 / 統計分析"
+
+#: templates/tickets/reports.html:1
+msgid "Every ticket tells a story."
+msgstr "每張票，都是一段故事。"
+
+#: templates/tickets/reports.html:1
+msgid "One snapshot after expiry cleanup. Revenue and discounts use original order amounts. Currency: TWD."
+msgstr "先處理逾期保留，再以同一查詢時點計算。營收及折扣採用下單時的原始金額。幣別：新臺幣。"
+
+#: templates/tickets/reports.html:1
+msgid "No records. Total: 0."
+msgstr "目前沒有資料，合計為 0。"
+
+#: templates/tickets/show.html:1
+msgid "Concert details"
+msgstr "演唱會詳情"
+
+#: templates/tickets/show.html:1
+msgid "MAKE IT YOUR NIGHT"
+msgstr "把今晚，留給現場"
+
+#: templates/tickets/show.html:1
+msgid "Choose your seats"
+msgstr "選擇你的座位"
+
+#: templates/tickets/show.html:1 tickets/templatetags/ticket_i18n.py:11
+msgid "Selected"
+msgstr "已選取"
+
+#: templates/tickets/show.html:1 tickets/templatetags/ticket_i18n.py:12
+#: tickets/views.py:315
+msgid "Reserved"
+msgstr "保留中"
+
+#: templates/tickets/show.html:1 tickets/templatetags/ticket_i18n.py:12
+#: tickets/views.py:315
+msgid "Sold"
+msgstr "已售出"
+
+#: templates/tickets/show.html:1
+msgid "STAGE"
+msgstr "舞台"
+
+#: templates/tickets/show.html:1
+msgid "No seats configured in this zone."
+msgstr "此票區尚未配置座位。"
+
+#: templates/tickets/show.html:1
+msgid "0 seats selected"
+msgstr "已選擇 0 個座位"
+
+#: templates/tickets/show.html:1
+msgid "NT$ 0.00"
+msgstr "NT$ 0.00"
+
+#: templates/tickets/show.html:1
+msgid "Continue to checkout"
+msgstr "前往結帳"
+
+#: templates/tickets/show.html:1
+msgid "GOOD TO KNOW"
+msgstr "購票小提醒"
+
+#: templates/tickets/show.html:1
+msgid "Your spot."
+msgstr "你的座位。"
+
+#: templates/tickets/show.html:1
+msgid "Your moment."
+msgstr "你的精彩時刻。"
+
+#: templates/tickets/show.html:1
+msgid "Choose up to two tickets per account for this show."
+msgstr "每個顧客帳號每場最多購買兩張票。"
+
+#: templates/tickets/show.html:1
+msgid "Selecting seats does not reserve them. Your reservation begins when your order is created."
+msgstr "點選座位不會保留。成功建立訂單後，才會開始保留座位。"
+
+#: templates/tickets/show.html:1
+msgid "Complete simulated payment within 15 minutes, or before showtime if sooner."
+msgstr "請於下單後 15 分鐘內完成模擬付款；若更早開演，則以開演時間為截止。"
+
+#: templates/tickets/show.html:2
+msgid "Choose up to two seats per show."
+msgstr "每場最多選擇兩個座位。"
+
+#: templates/tickets/show.html:2
+msgid "Please select at least one available seat."
+msgstr "請至少選擇一個可用座位。"
+
+#: templates/tickets/show.html:2
+#, python-format
+msgid "%%(count)s seats selected"
+msgstr "已選擇 %%(count)s 個座位"
+
+#: tickets/forms.py:7 tickets/forms.py:15 tickets/services.py:78
+msgid "Name"
+msgstr "姓名"
+
+#: tickets/forms.py:8 tickets/forms.py:16 tickets/forms.py:32
+#: tickets/forms.py:48 tickets/services.py:75
+msgid "Email"
+msgstr "電子郵件"
+
+#: tickets/forms.py:9 tickets/forms.py:49 tickets/services.py:75
+#: tickets/services.py:88
+msgid "Phone"
+msgstr "電話"
+
+#: tickets/forms.py:19 tickets/forms.py:47
+#: tickets/templatetags/ticket_i18n.py:38
+msgid "Organizer name"
+msgstr "主辦方名稱"
+
+#: tickets/forms.py:20
+msgid "Public contact email"
+msgstr "公開聯絡電子郵件"
+
+#: tickets/forms.py:21
+msgid "Public contact phone"
+msgstr "公開聯絡電話"
+
+#: tickets/forms.py:34
+msgid "Six-digit verification code"
+msgstr "六位數登入驗證碼"
+
+#: tickets/forms.py:35
+msgid "Token"
+msgstr "驗證識別"
+
+#: tickets/forms.py:36
+msgid "Next"
+msgstr "返回頁面"
+
+#: tickets/forms.py:39
+msgid "Original password"
+msgstr "原密碼"
+
+#: tickets/forms.py:40
+msgid "New password"
+msgstr "新密碼"
+
+#: tickets/forms.py:41
+msgid "Confirm new password"
+msgstr "確認新密碼"
+
+#: tickets/forms.py:44
+msgid "Promo code (optional)"
+msgstr "優惠碼（選填）"
+
+#: tickets/forms.py:52 tickets/templatetags/ticket_i18n.py:38
+msgid "Concert name"
+msgstr "演唱會名稱"
+
+#: tickets/forms.py:53
+msgid "Description"
+msgstr "活動簡介"
+
+#: tickets/forms.py:56 tickets/services.py:76
+#: tickets/templatetags/ticket_i18n.py:6 tickets/views.py:313
+msgid "Concert"
+msgstr "演唱會"
+
+#: tickets/forms.py:57 tickets/services.py:77
+msgid "Show start · Asia/Taipei"
+msgstr "開演時間 · 台北時間"
+
+#: tickets/forms.py:58
+msgid "Location"
+msgstr "地點"
+
+#: tickets/forms.py:61 tickets/services.py:77
+#: tickets/templatetags/ticket_i18n.py:7 tickets/views.py:313
+msgid "Show"
+msgstr "場次"
+
+#: tickets/forms.py:62 tickets/templatetags/ticket_i18n.py:38
+msgid "Zone name"
+msgstr "票區名稱"
+
+#: tickets/forms.py:63
+msgid "Price · TWD"
+msgstr "票價 · 新臺幣"
+
+#: tickets/forms.py:66 tickets/services.py:78
+#: tickets/templatetags/ticket_i18n.py:7
+msgid "Zone"
+msgstr "票區"
+
+#: tickets/forms.py:67 tickets/services.py:78
+msgid "Seat number"
+msgstr "座位編號"
+
+#: tickets/forms.py:70 tickets/views.py:317
+msgid "Code"
+msgstr "代碼"
+
+#: tickets/forms.py:71 tickets/views.py:317
+msgid "Enabled"
+msgstr "啟用"
+
+#: tickets/forms.py:72
+msgid "Start date"
+msgstr "開始日期"
+
+#: tickets/forms.py:73
+msgid "End date"
+msgstr "結束日期"
+
+#: tickets/forms.py:74
+msgid "Fixed amount off · TWD"
+msgstr "固定金額折抵 · 新臺幣"
+
+#: tickets/forms.py:74
+msgid "Percentage off · 1–100"
+msgstr "百分比折抵 · 1–100"
+
+#: tickets/forms.py:74
+msgid "Discount type"
+msgstr "折扣類型"
+
+#: tickets/forms.py:75
+msgid "Discount value"
+msgstr "折扣值"
+
+#: tickets/rules.py:12
+#, python-format
+msgid "%(label)s is required and must be at most %(limit)s characters."
+msgstr "%(label)s為必填，且最多 %(limit)s 個字元。"
+
+#: tickets/rules.py:18
+msgid "Email must have one @ and no whitespace."
+msgstr "電子郵件必須包含一個 @，且不可有空白。"
+
+#: tickets/rules.py:21
+msgid "Email must have a nonempty local part and a dotted domain."
+msgstr "電子郵件必須有非空白帳號，以及包含句點的有效網域。"
+
+#: tickets/rules.py:27
+msgid "Phone must contain 7–15 digits with an optional leading +."
+msgstr "電話須為 7–15 位數字，可於開頭加上一個 +。"
+
+#: tickets/rules.py:32
+msgid "Password must contain 8–64 characters and cannot be all whitespace."
+msgstr "密碼須為 8–64 個字元，且不可全部為空白。"
+
+#: tickets/rules.py:42
+msgid "Amount must be nonnegative with at most two decimal places."
+msgstr "金額須大於或等於零，且最多兩位小數。"
+
+#: tickets/rules.py:47
+msgid "Fixed discount must be positive."
+msgstr "固定折抵金額必須大於零。"
+
+#: tickets/rules.py:54
+msgid "Percentage discount must be an integer from 1 to 100."
+msgstr "百分比折抵須為 1 至 100 的整數。"
+
+#: tickets/rules.py:56
+msgid "Choose exactly one discount type: fixed or percent."
+msgstr "請選擇一種折扣類型：固定金額或百分比。"
+
+#: tickets/rules.py:70
+msgid "Promo code cannot contain whitespace."
+msgstr "優惠碼不可包含空白。"
+
+#: tickets/services.py:47
+msgid "This change conflicts with existing records or protected transaction history."
+msgstr "此變更與既有資料或受保護的交易歷史衝突。"
+
+#: tickets/services.py:76
+msgid "Role"
+msgstr "角色"
+
+#: tickets/services.py:86 tickets/services.py:88
+#, python-format
+msgid "%(fields)s is already in use."
+msgstr "%(fields)s已被使用。"
+
+#: tickets/services.py:90
+msgid "These values conflict with existing records or references."
+msgstr "輸入資料與既有資料或參照關係衝突。"
+
+#: tickets/services.py:97 tickets/views.py:34
+msgid "You are not authorized for this operation."
+msgstr "你沒有權限執行此操作。"
+
+#: tickets/services.py:105 tickets/services.py:177 tickets/services.py:222
+msgid "Unknown management group."
+msgstr "無效的管理資料類型。"
+
+#: tickets/services.py:111
+msgid "This record is unavailable to your organization."
+msgstr "你的主辦方帳號無法存取此資料。"
+
+#: tickets/services.py:116
+#, python-format
+msgid "%(record)s was not found."
+msgstr "找不到指定的%(record)s。"
+
+#: tickets/services.py:125
+msgid "Unknown role."
+msgstr "無效的帳號角色。"
+
+#: tickets/services.py:143
+msgid "Provide at least one valid email or phone."
+msgstr "請至少提供一種有效的電子郵件或電話。"
+
+#: tickets/services.py:155
+msgid "Original password is incorrect."
+msgstr "原密碼不正確。"
+
+#: tickets/services.py:157
+msgid "New password confirmation does not match."
+msgstr "新密碼與確認值不一致。"
+
+#: tickets/services.py:158
+msgid "New password must differ from the original."
+msgstr "新密碼不可與原密碼相同。"
+
+#: tickets/services.py:166
+msgid "Enter a valid date."
+msgstr "請輸入有效日期。"
+
+#: tickets/services.py:172
+msgid "Enter a valid show date and start time."
+msgstr "請輸入有效的演出日期及開始時間。"
+
+#: tickets/services.py:181
+msgid "Organizer profiles are created during registration."
+msgstr "主辦方資料於註冊時建立，無法另行新增其他主辦方。"
+
+#: tickets/services.py:185
+msgid "Concert ownership cannot be transferred."
+msgstr "演唱會不可移轉至其他主辦方。"
+
+#: tickets/services.py:188
+msgid "Concert name is protected by order history."
+msgstr "演唱會已有訂單歷史，不可修改名稱。"
+
+#: tickets/services.py:194
+msgid "Show date, location and concert are protected by order history."
+msgstr "場次已有訂單歷史，不可修改日期、地點或所屬演唱會。"
+
+#: tickets/services.py:199
+msgid "Zone identity is protected by ticket history."
+msgstr "票區已有票券歷史，不可修改其識別資料。"
+
+#: tickets/services.py:204
+msgid "Seat identity is protected by ticket history."
+msgstr "座位已有票券歷史，不可修改其識別資料。"
+
+#: tickets/services.py:207
+msgid "Promo ownership cannot be transferred."
+msgstr "優惠碼不可移轉至其他主辦方。"
+
+#: tickets/services.py:209
+msgid "A removed promo cannot be edited or restored."
+msgstr "已移除的優惠碼不可編輯或恢復。"
+
+#: tickets/services.py:211
+msgid "The original promo code cannot be renamed."
+msgstr "原優惠碼不可更名。"
+
+#: tickets/services.py:214
+msgid "Start date must not follow end date."
+msgstr "開始日期不可晚於結束日期。"
+
+#: tickets/services.py:215
+msgid "Choose only one discount type."
+msgstr "請只設定一種折扣類型。"
+
+#: tickets/services.py:224
+msgid "Concert has order history."
+msgstr "此演唱會已有訂單歷史。"
+
+#: tickets/services.py:225
+msgid "Show has order history."
+msgstr "此場次已有訂單歷史。"
+
+#: tickets/services.py:226
+msgid "Zone has seat references or ticket history."
+msgstr "此票區仍有座位參照或票券歷史。"
+
+#: tickets/services.py:227
+msgid "Seat has ticket history or an active reservation."
+msgstr "此座位已有票券歷史或有效保留。"
+
+#: tickets/services.py:228
+msgid "Organizer profiles belong to accounts and cannot be deleted."
+msgstr "主辦方資料與帳號綁定，目前不提供移除或帳號刪除功能。"
+
+#: tickets/services.py:230
+msgid "Promo has already been removed."
+msgstr "此優惠碼已移除。"
+
+#: tickets/services.py:241
+msgid "Promo code does not exist or has been removed."
+msgstr "優惠碼不存在或已移除。"
+
+#: tickets/services.py:242
+msgid "Promo code is disabled."
+msgstr "此優惠碼已停用。"
+
+#: tickets/services.py:243
+msgid "Promo code is outside its valid dates."
+msgstr "此優惠碼尚未生效或已超過有效日期。"
+
+#: tickets/services.py:255
+msgid "This show has started. Ticket sales have ended."
+msgstr "此場次已開演，售票已截止。"
+
+#: tickets/services.py:257
+msgid "Invalid seat selection."
+msgstr "無效的座位選擇。"
+
+#: tickets/services.py:258
+msgid "Choose one or two seats for a single show."
+msgstr "請選擇同一場次的一至兩個座位。"
+
+#: tickets/services.py:259
+msgid "Duplicate seats are not allowed."
+msgstr "同一張訂單不可重複選擇座位。"
+
+#: tickets/services.py:261
+msgid "All seats must belong to this show."
+msgstr "所有座位必須屬於同一場次。"
+
+#: tickets/services.py:262
+msgid "A selected seat is reserved or sold. Please choose again."
+msgstr "所選座位已被保留或售出，請重新選位。"
+
+#: tickets/services.py:270
+msgid "Provide one real name for every ticket."
+msgstr "請填寫每張票的持票人實名。"
+
+#: tickets/services.py:273
+msgid "Each customer may hold at most two tickets per show."
+msgstr "每個顧客帳號每場最多持有兩張票。"
+
+#: tickets/services.py:285
+msgid "This order is unavailable to your organization."
+msgstr "此訂單不屬於你的主辦活動。"
+
+#: tickets/services.py:286
+msgid "This order does not belong to you."
+msgstr "此訂單不屬於你的帳號。"
+
+#: tickets/services.py:307
+msgid "Cancelled or expired orders cannot be paid."
+msgstr "已取消或逾期的訂單不可付款。"
+
+#: tickets/services.py:308
+msgid "Payment deadline has passed."
+msgstr "付款期限已過。"
+
+#: tickets/services.py:311
+msgid "The order no longer holds all reserved seats."
+msgstr "此訂單已未完整保留原選座位。"
+
+#: tickets/services.py:319
+msgid "Only order contact details may be changed."
+msgstr "僅可修改訂單聯絡資料。"
+
+#: tickets/services.py:320
+msgid "This order can no longer be edited."
+msgstr "此訂單已無法編輯。"
+
+#: tickets/services.py:324
+msgid "Ticket holder real names are permanently locked after payment."
+msgstr "付款後，持票人實名永久鎖定。"
+
+#: tickets/services.py:325
+msgid "Provide one real name per ticket."
+msgstr "請為每張票填寫一個持票人實名。"
+
+#: tickets/services.py:344
+msgid "Confirm the order identifier and cancellation consequences first."
+msgstr "請先確認訂單編號及取消後果。"
+
+#: tickets/services.py:347
+msgid "Organizers cannot cancel paid orders."
+msgstr "主辦方不可取消已付款訂單。"
+
+#: tickets/services.py:348
+msgid "Customers cannot cancel after the show starts."
+msgstr "開演後，顧客不可取消訂單。"
+
+#: tickets/services.py:354
+msgid "Valid paid seats cannot be released by an organizer."
+msgstr "主辦方不可釋放有效已付款座位。"
+
+#: tickets/services.py:357
+msgid "Releasing a pending order cancels it. Confirmation is required."
+msgstr "釋放待付款訂單的座位會同時取消整筆訂單，請先確認。"
+
+#: tickets/services.py:387
+msgid "This show is not yet publicly configured."
+msgstr "此場次尚未完成公開配置。"
+
+#: tickets/templatetags/ticket_i18n.py:8
+msgid "Seat"
+msgstr "座位"
+
+#: tickets/templatetags/ticket_i18n.py:8
+msgid "Promo"
+msgstr "優惠碼"
+
+#: tickets/templatetags/ticket_i18n.py:14
+msgid "Pending payment"
+msgstr "待付款"
+
+#: tickets/templatetags/ticket_i18n.py:14
+msgid "paid"
+msgstr "已付款"
+
+#: tickets/templatetags/ticket_i18n.py:15
+msgid "unpaid"
+msgstr "未付款"
+
+#: tickets/templatetags/ticket_i18n.py:15
+msgid "cancelled"
+msgstr "已取消"
+
+#: tickets/templatetags/ticket_i18n.py:16
+msgid "refunded"
+msgstr "已退款"
+
+#: tickets/templatetags/ticket_i18n.py:16
+msgid "expired"
+msgstr "付款逾期"
+
+#: tickets/templatetags/ticket_i18n.py:17
+msgid "customer"
+msgstr "顧客取消"
+
+#: tickets/templatetags/ticket_i18n.py:17
+msgid "organizer"
+msgstr "主辦方取消"
+
+#: tickets/templatetags/ticket_i18n.py:17
+msgid "admin"
+msgstr "舊版管理操作取消"
+
+#: tickets/templatetags/ticket_i18n.py:18
+msgid "fixed"
+msgstr "固定金額"
+
+#: tickets/templatetags/ticket_i18n.py:18
+msgid "percent"
+msgstr "百分比"
+
+#: tickets/templatetags/ticket_i18n.py:19
+msgid "not yet effective"
+msgstr "尚未生效"
+
+#: tickets/templatetags/ticket_i18n.py:19
+msgid "valid"
+msgstr "有效"
+
+#: tickets/templatetags/ticket_i18n.py:20
+msgid "cancel"
+msgstr "取消"
+
+#: tickets/templatetags/ticket_i18n.py:20
+msgid "release"
+msgstr "釋放"
+
+#: tickets/templatetags/ticket_i18n.py:25
+msgid "Yes"
+msgstr "是"
+
+#: tickets/templatetags/ticket_i18n.py:25
+msgid "No"
+msgstr "否"
+
+#: tickets/templatetags/ticket_i18n.py:37
+msgid "Paid"
+msgstr "已付款"
+
+#: tickets/templatetags/ticket_i18n.py:37
+msgid "Account"
+msgstr "帳號"
+
+#: tickets/templatetags/ticket_i18n.py:37
+msgid "Claim"
+msgstr "座位保留"
+
+#: tickets/templatetags/ticket_i18n.py:39
+msgid "Ticket holder real name"
+msgstr "持票人實名"
+
+#: tickets/templatetags/ticket_i18n.py:39
+msgid "This field is required."
+msgstr "此欄位為必填。"
+
+#: tickets/views.py:63
+msgid "Concert is not publicly configured."
+msgstr "此演唱會尚未完成公開配置。"
+
+#: tickets/views.py:78
+msgid "Account created. Sign in to book your next show."
+msgstr "帳號建立成功，請登入以購買下一場演出的票券。"
+
+#: tickets/views.py:81
+msgid "Create your account"
+msgstr "建立你的帳號"
+
+#: tickets/views.py:81
+msgid "Your next live experience"
+msgstr "下一場精彩，從這裡開始"
+
+#: tickets/views.py:81
+msgid "Create account"
+msgstr "建立帳號"
+
+#: tickets/views.py:97
+msgid "Sign-in failed. Check your credentials and enter the new verification code."
+msgstr "登入失敗，請確認帳號密碼，並輸入新產生的驗證碼。"
+
+#: tickets/views.py:125
+msgid "Profile updated. Existing order details stay independent."
+msgstr "個人資料已更新，既有訂單的聯絡資料不會連動變更。"
+
+#: tickets/views.py:127
+msgid "Your profile"
+msgstr "你的個人資料"
+
+#: tickets/views.py:127
+msgid "Save profile"
+msgstr "儲存個人資料"
+
+#: tickets/views.py:134
+msgid "Password changed."
+msgstr "密碼已變更。"
+
+#: tickets/views.py:136
+msgid "Change password"
+msgstr "變更密碼"
+
+#: tickets/views.py:136
+msgid "Update password"
+msgstr "更新密碼"
+
+#: tickets/views.py:141
+msgid "Choose preview or create explicitly."
+msgstr "請明確選擇試算或建立訂單。"
+
+#: tickets/views.py:146
+msgid "Invalid seats."
+msgstr "無效的座位資料。"
+
+#: tickets/views.py:158
+msgid "Seats reserved. Complete simulated payment before the deadline."
+msgstr "座位已保留，請於期限前完成模擬付款。"
+
+#: tickets/views.py:178
+msgid "This order is unavailable to your account."
+msgstr "你的帳號無法存取此訂單。"
+
+#: tickets/views.py:194
+msgid "Choose success or failure."
+msgstr "請選擇模擬付款成功或失敗。"
+
+#: tickets/views.py:197
+msgid "Payment successful. Your ticket real names are now locked."
+msgstr "付款成功，持票人實名已永久鎖定。"
+
+#: tickets/views.py:197
+msgid "Simulated payment failed. You can retry before the original deadline."
+msgstr "模擬付款失敗，可於原付款期限前重試。"
+
+#: tickets/views.py:210
+msgid "Paid ticket real names are permanently locked."
+msgstr "已付款票券的持票人實名永久鎖定。"
+
+#: tickets/views.py:212
+msgid "Only contact details and eligible real names may change."
+msgstr "僅可修改聯絡資料及符合資格的持票人實名。"
+
+#: tickets/views.py:214
+msgid "Order details updated."
+msgstr "訂單資料已更新。"
+
+#: tickets/views.py:226
+msgid "Order cancelled and seats released. Any paid amount was fully refunded in simulation."
+msgstr "訂單已取消並釋放座位；如曾付款，已模擬全額退款。"
+
+#: tickets/views.py:239
+msgid "Removed promo codes are retained in reports."
+msgstr "已移除的優惠碼仍保留於統計報表中。"
+
+#: tickets/views.py:243
+msgid "Ownership is assigned to your organization and cannot be changed."
+msgstr "資料將歸屬於目前登入的主辦方，不可指定或移轉至其他主辦方。"
+
+#: tickets/views.py:248
+#, python-format
+msgid "%(record)s saved."
+msgstr "%(record)s已儲存。"
+
+#: tickets/views.py:266
+#, python-format
+msgid "%(record)s removed."
+msgstr "%(record)s已移除。"
+
+#: tickets/views.py:275
+msgid "Organizer account created. Sign in to manage your concerts."
+msgstr "主辦方帳號已建立，請登入以管理自己的演唱會。"
+
+#: tickets/views.py:278
+msgid "Register organizer"
+msgstr "註冊主辦方"
+
+#: tickets/views.py:278
+msgid "Your stage. Your audience."
+msgstr "你的舞台，你的觀眾。"
+
+#: tickets/views.py:287
+msgid "Your public organizer profile has been updated."
+msgstr "主辦方公開聯絡資料已更新。"
+
+#: tickets/views.py:290
+msgid "Save organizer profile"
+msgstr "儲存主辦方資料"
+
+#: tickets/views.py:290
+msgid "Your public contact information"
+msgstr "活動頁面顯示的公開聯絡資訊"
+
+#: tickets/views.py:304
+#, python-format
+msgid "%(count)s seat(s) released."
+msgstr "已釋放 %(count)s 個座位。"
+
+#: tickets/views.py:304
+msgid "No seats remain to be released."
+msgstr "目前沒有待釋放的座位。"
+
+#: tickets/views.py:311
+msgid "Ticket sales"
+msgstr "票券銷售"
+
+#: tickets/views.py:311
+msgid "Revenue performance"
+msgstr "營收表現"
+
+#: tickets/views.py:311
+msgid "Ticket status"
+msgstr "票券狀態"
+
+#: tickets/views.py:311
+msgid "Show performance"
+msgstr "場次表現"
+
+#: tickets/views.py:311
+msgid "Promo code usage"
+msgstr "優惠碼使用"
+
+#: tickets/views.py:314
+msgid "Revenue"
+msgstr "營收"
+
+#: tickets/views.py:314
+msgid "Pending"
+msgstr "待付款"
+
+#: tickets/views.py:314
+msgid "Valid"
+msgstr "有效"
+
+#: tickets/views.py:314
+msgid "Cancelled"
+msgstr "已取消"
+
+#: tickets/views.py:315
+msgid "Total"
+msgstr "總數"
+
+#: tickets/views.py:315
+msgid "Capacity"
+msgstr "座位總數"
+
+#: tickets/views.py:316
+msgid "Remaining"
+msgstr "剩餘座位"
+
+#: tickets/views.py:316
+msgid "Sold percent"
+msgstr "售出比例"
+
+#: tickets/views.py:316
+msgid "Status"
+msgstr "狀態"
+
+#: tickets/views.py:317
+msgid "Removed"
+msgstr "已移除"
+
+#: tickets/views.py:317
+msgid "Uses"
+msgstr "使用次數"
+
+#: tickets/views.py:321
+msgid "All shows"
+msgstr "所有場次"
+
+#~ msgid "Add admin"
+#~ msgstr "新增管理者"
+
+#~ msgid "Administrator"
+#~ msgstr "管理者"
+
+#~ msgid ". Administrators cannot cancel or release paid orders."
+#~ msgstr "。管理者不得取消已付款訂單或釋放其座位。"
+
+#~ msgid "All tickets, contacts, reservations and cancellations."
+#~ msgstr "查閱所有票券、聯絡資料、保留座位及取消紀錄。"
+
+#~ msgid "Before showtime you can confirm cancellation of your own entire pending or paid order. Paid cancellations receive a simulated full refund of the original paid amount, including zero-value payments. All seats are released together. Partial refunds are unavailable. After showtime customers cannot cancel. Administrators may cancel unpaid orders only."
+#~ msgstr "開演前，顧客可確認取消自己的整筆待付款或已付款訂單。已付款訂單會模擬退還原實付全額，零元訂單亦適用。所有座位會同步釋放，不提供部分退票。開演後顧客不得取消；管理者僅可取消未付款訂單。"
+
+#~ msgid "Sign in to manage concerts, orders and reports."
+#~ msgstr "登入以管理演唱會、訂單及報表。"
+
+#~ msgid "All orders"
+#~ msgstr "所有訂單"
+
+#~ msgid "Organizer is referenced by a concert."
+#~ msgstr "此主辦方仍被演唱會引用。"
+
+#~ msgid "Administrators cannot cancel paid orders."
+#~ msgstr "管理者不可取消已付款訂單。"
+
+#~ msgid "Valid paid seats cannot be released by an administrator."
+#~ msgstr "管理者不可釋放有效已付款座位。"
+
+#~ msgid "Administrator account created."
+#~ msgstr "管理者帳號已建立。"
+
+#~ msgid "Add administrator"
+#~ msgstr "新增管理者"
+
+#~ msgid "Create administrator"
+#~ msgstr "建立管理者帳號"
