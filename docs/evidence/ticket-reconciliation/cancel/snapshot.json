@@ -1,0 +1,56 @@
+{
+  "run_id": "5a1bc819d6dd46daaf72a37fa2bd5f7f",
+  "captured_at": "2026-12-10T13:07:04.171731+00:00",
+  "shows": [
+    {
+      "id": 199,
+      "starts_at": "2026-12-15T13:07:03.427872+00:00",
+      "seats": [
+        {
+          "id": 953
+        }
+      ]
+    }
+  ],
+  "orders": [
+    {
+      "id": "8ce98ec6-a213-4d99-a387-28cb58042e1a",
+      "customer_id": 503,
+      "show_id": 199,
+      "status": "cancelled",
+      "deadline": "2026-12-10T13:22:03.653858+00:00",
+      "paid_at": "2026-12-10T13:07:03.744371+00:00",
+      "refunded_at": "2026-12-10T13:07:03.852795+00:00",
+      "refund_amount": "100.00"
+    },
+    {
+      "id": "cce7582c-7c0c-425a-8439-cd7bdab6473e",
+      "customer_id": 504,
+      "show_id": 199,
+      "status": "paid",
+      "deadline": "2026-12-10T13:22:04.052729+00:00",
+      "paid_at": "2026-12-10T13:07:04.144592+00:00",
+      "refunded_at": null,
+      "refund_amount": null
+    }
+  ],
+  "tickets": [
+    {
+      "id": "c08274cb-0a95-4afc-a483-3d7c0f81e751",
+      "order_id": "8ce98ec6-a213-4d99-a387-28cb58042e1a",
+      "seat_id": 953
+    },
+    {
+      "id": "80f8e865-65dd-40c6-8adf-640beaf1da00",
+      "order_id": "cce7582c-7c0c-425a-8439-cd7bdab6473e",
+      "seat_id": 953
+    }
+  ],
+  "claims": [
+    {
+      "ticket_id": "80f8e865-65dd-40c6-8adf-640beaf1da00",
+      "order_id": "cce7582c-7c0c-425a-8439-cd7bdab6473e",
+      "seat_id": 953
+    }
+  ]
+}

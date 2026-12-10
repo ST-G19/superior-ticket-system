@@ -185,14 +185,18 @@ def main():
         else:
             import os
             import django
+            from django.db import DatabaseError
             os.environ.setdefault("DJANGO_SETTINGS_MODULE", "superior.test_environment_settings")
             django.setup()
-            snapshot = database_snapshot(manifest)
+            try:
+                snapshot = database_snapshot(manifest)
+            except DatabaseError as exc:
+                raise ValueError("Database snapshot unavailable; check test database connection") from exc
             args.requests.with_suffix(".snapshot.json").write_text(json.dumps(snapshot, ensure_ascii=False, indent=2), encoding="utf-8")
         if not requests:
             raise ValueError("No request evidence provided")
         report = reconcile(manifest, requests, snapshot)
-    except (ValueError, KeyError, TypeError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, AttributeError, OSError) as exc:
         report = {"status": "INCONCLUSIVE", "findings": [{"reason": str(exc)}]}
     output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"{report['status']} {output}")

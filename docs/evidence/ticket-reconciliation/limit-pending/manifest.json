@@ -1,0 +1,43 @@
+{
+  "run_id": "a5f278dcc7274f6086742b7ddb7b904e",
+  "git_commit": "pytest-working-tree",
+  "api_base_url": "http://127.0.0.1:60675/api/v1",
+  "initial_orders": [],
+  "shows": [
+    {
+      "id": 197,
+      "starts_at": "2026-12-15T13:07:01.790540+00:00",
+      "seats": [
+        {
+          "id": 941,
+          "name": "A01",
+          "status": "available"
+        },
+        {
+          "id": 942,
+          "name": "A02",
+          "status": "available"
+        },
+        {
+          "id": 943,
+          "name": "A03",
+          "status": "available"
+        }
+      ]
+    }
+  ],
+  "customers": [
+    {
+      "id": 497,
+      "name": "Person 2",
+      "email": "2@example.tw",
+      "phone": "0912345602"
+    },
+    {
+      "id": 498,
+      "name": "Person 3",
+      "email": "3@example.tw",
+      "phone": "0912345603"
+    }
+  ]
+}

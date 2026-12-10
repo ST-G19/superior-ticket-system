@@ -1,5 +1,7 @@
 # Superior Ticket
 
+票務自動化測試與第 4 位組員的紀錄格式見 [第 3 位測試說明](docs/TICKET_RECONCILIATION.md)，實際輸出見 [測試證據](docs/evidence/ticket-reconciliation/README.md)。
+
 A concert booking system built from `SRS.md` with Django, PostgreSQL and test-driven development. Customer and organizer interfaces cover accounts, public concert browsing, manual individual-seat selection, real-name ordering, promotions, simulated payment/refunds, order management, five owned configuration CRUD groups plus a self-service organizer profile and five reports.
 
 ## 介面語言：繁體中文 / English
