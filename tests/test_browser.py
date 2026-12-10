@@ -9,8 +9,8 @@ pytestmark=[pytest.mark.django_db(transaction=True),pytest.mark.browser]
 ARTIFACTS=Path('artifacts')
 
 @pytest.fixture(autouse=True)
-def english_browser(context):
-    context.add_cookies([{'name':'django_language','value':'en','domain':'localhost','path':'/'}])
+def english_browser(context, live_server):
+    context.add_cookies([{'name':'django_language','value':'en','url':live_server.url + '/'}])
 
 
 def sign_in(page,base,role,email):

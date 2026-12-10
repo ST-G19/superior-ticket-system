@@ -16,7 +16,8 @@ def test_legacy_identity_and_order_snapshots_survive_ownership_migration(organiz
     database='superior_migration_'+uuid.uuid4().hex[:12]
     config=settings.DATABASES['default']
     connect={'dbname':'postgres','user':config['USER'],'password':config['PASSWORD'],'host':config['HOST'],'port':config['PORT']}
-    env=dict(os.environ,PGDATABASE=database,PGUSER=config['USER'],PGPASSWORD=config['PASSWORD'],PGHOST=config['HOST'],PGPORT=str(config['PORT']))
+    # The subprocess must read PGDATABASE to target the new disposable database.
+    env=dict(os.environ,DJANGO_SETTINGS_MODULE='superior.settings',PGDATABASE=database,PGUSER=config['USER'],PGPASSWORD=config['PASSWORD'],PGHOST=config['HOST'],PGPORT=str(config['PORT']))
     with psycopg.connect(**connect,autocommit=True) as maintenance:
         maintenance.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(database)))
         try:
