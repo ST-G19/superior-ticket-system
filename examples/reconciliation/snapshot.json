@@ -1,0 +1,38 @@
+{
+  "run_id": "demo",
+  "captured_at": "2030-01-01T00:00:02+00:00",
+  "shows": [
+    {
+      "id": 1,
+      "starts_at": "2030-01-02T00:00:00+00:00",
+      "seats": [
+        {
+          "id": 1
+        }
+      ]
+    }
+  ],
+  "orders": [
+    {
+      "id": "one",
+      "customer_id": 1,
+      "show_id": 1,
+      "status": "pending",
+      "deadline": "2030-01-01T00:15:00+00:00"
+    }
+  ],
+  "tickets": [
+    {
+      "id": "t1",
+      "order_id": "one",
+      "seat_id": 1
+    }
+  ],
+  "claims": [
+    {
+      "ticket_id": "t1",
+      "order_id": "one",
+      "seat_id": 1
+    }
+  ]
+}
