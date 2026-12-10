@@ -1,0 +1,11 @@
+{
+  "run_id": "a5f278dcc7274f6086742b7ddb7b904e",
+  "status": "PASS",
+  "findings": [],
+  "counts": {
+    "orders": 2,
+    "effective_tickets": 2,
+    "available_seats": 1
+  },
+  "scenario": "limit-pending"
+}

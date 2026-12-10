@@ -1,0 +1,45 @@
+name: superior-ticket-experiment
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: superior_ticket_experiment
+      POSTGRES_USER: superior_experiment
+      POSTGRES_PASSWORD: experiment-compose-local
+    volumes:
+      - experiment_data:/var/lib/postgresql/data
+      - ./scripts/mark_test_database.sql:/docker-entrypoint-initdb.d/10-mark.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "superior_experiment", "-d", "postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.test
+    environment:
+      DJANGO_SETTINGS_MODULE: superior.test_environment_settings
+      SUPERIOR_TEST_DB_HOST: db
+      SUPERIOR_TEST_DB_PORT: "5432"
+      SUPERIOR_TEST_HTTP_PORT: "${SUPERIOR_TEST_HTTP_PORT:-18080}"
+      SUPERIOR_TEST_GIT_COMMIT: "${SUPERIOR_TEST_GIT_COMMIT:-}"
+      SUPERIOR_TEST_GIT_DIRTY: "${SUPERIOR_TEST_GIT_DIRTY:-}"
+    user: "${SUPERIOR_TEST_UID:-0}:${SUPERIOR_TEST_GID:-0}"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./artifacts:/app/artifacts
+    ports:
+      - "127.0.0.1:${SUPERIOR_TEST_HTTP_PORT:-18080}:8000"
+    command: ["python", "manage.py", "runserver", "0.0.0.0:8000", "--noreload"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/concerts', timeout=2).close()"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+    stop_grace_period: 30s
+    init: true
+volumes:
+  experiment_data:

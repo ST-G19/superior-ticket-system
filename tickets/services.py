@@ -18,6 +18,7 @@ from .models import Account, Organizer, Concert, Show, Zone, Seat, Promo, Order,
 from .rules import RuleError, text, email, phone, password, money, discount, totals, promo_key, contact
 
 clock = timezone.now
+TRANSACTION_LOCK = 73140211
 MODELS = {'organizer':Organizer,'concert':Concert,'show':Show,'zone':Zone,'seat':Seat,'promo':Promo}
 
 def _expire(now):
@@ -34,7 +35,7 @@ def serialized(fn=None, *, read_only=False):
         failure=None
         with transaction.atomic():
             with connection.cursor() as cursor:
-                cursor.execute('SELECT pg_advisory_xact_lock(%s)',[73140211])
+                cursor.execute('SELECT pg_advisory_xact_lock(%s)',[TRANSACTION_LOCK])
             now=clock()  # sample time after acquiring the lock
             if not read_only:
                 _expire(now)

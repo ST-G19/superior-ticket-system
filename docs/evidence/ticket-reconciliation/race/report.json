@@ -1,0 +1,11 @@
+{
+  "run_id": "b375a78f83054b058c4cd13725aed94b",
+  "status": "PASS",
+  "findings": [],
+  "counts": {
+    "orders": 1,
+    "effective_tickets": 1,
+    "available_seats": 0
+  },
+  "scenario": "race"
+}

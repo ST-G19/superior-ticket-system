@@ -1,0 +1,30 @@
+{
+  "run_id": "demo",
+  "status": "FAIL",
+  "findings": [
+    {
+      "level": "FAIL",
+      "reason": "Successful response has no matching order",
+      "run_id": "demo",
+      "request_id": "b",
+      "operation": "checkout",
+      "customer_id": 2,
+      "show_id": 1,
+      "seat_ids": [
+        1
+      ],
+      "started_at": "2030-01-01T00:00:00+00:00",
+      "finished_at": "2030-01-01T00:00:01+00:00",
+      "http_status": 201,
+      "order_id": "missing",
+      "body": {
+        "id": "missing"
+      }
+    }
+  ],
+  "counts": {
+    "orders": 1,
+    "effective_tickets": 1,
+    "available_seats": 0
+  }
+}

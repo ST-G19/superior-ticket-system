@@ -1,5 +1,7 @@
 # Superior Ticket
 
+票務自動化測試與第 4 位組員的紀錄格式見 [第 3 位測試說明](docs/TICKET_RECONCILIATION.md)，實際輸出見 [測試證據](docs/evidence/ticket-reconciliation/README.md)。
+
 A concert booking system built from `SRS.md` with Django, PostgreSQL and test-driven development. Customer and organizer interfaces cover accounts, public concert browsing, manual individual-seat selection, real-name ordering, promotions, simulated payment/refunds, order management, five owned configuration CRUD groups plus a self-service organizer profile and five reports.
 
 ## 介面語言：繁體中文 / English
@@ -82,6 +84,7 @@ On a Linux machine missing Chromium system libraries, use `playwright install --
 
 ## Project documents
 
+- [售票實驗環境與重置](docs/TEST_ENVIRONMENT.md) 提供獨立 PostgreSQL、情境資料、輪次 JSON、操作指令和查詢範例。
 - [API 文件與範例](docs/API.md)：既有 HTML／表單 HTTP 介面，以及 `/api/v1/` JSON REST API、Bearer Token、Swagger UI、curl 與[可執行 Python 流程](examples/http_client.py)。
 - [API Quickstart](docs/API_QUICKSTART.md)：測試人員安裝、隔離資料、Bearer Token 與顧客／主辦方完整 JSON 呼叫流程。
 - [API 驗證報告](docs/API_VERIFICATION.md)與[匯出 OpenAPI](docs/openapi.json)：本次交接結果及機器可讀合約快照。

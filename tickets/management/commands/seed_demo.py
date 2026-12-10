@@ -12,7 +12,7 @@ class Command(BaseCommand):
     help='Create idempotent local demonstration accounts and three dynamically classified concerts.'
     @transaction.atomic
     def handle(self,*args,**options):
-        with s.connection.cursor() as cursor: cursor.execute('SELECT pg_advisory_xact_lock(%s)',[73140211])
+        with s.connection.cursor() as cursor: cursor.execute('SELECT pg_advisory_xact_lock(%s)',[s.TRANSACTION_LOCK])
         owner=Account.objects.filter(role='organizer',email_key__in=['organizer@superior.local','admin@superior.local']).order_by('pk').first()
         if owner is None:
             owner=s.register({'name':'Superior Organizer','email':'organizer@superior.local','password':os.environ.get('DEMO_ORGANIZER_PASSWORD','OrganizerLive2026!'),'organization_name':'Superior Live Productions','contact_email':'hello@superior.live','contact_phone':'+886223456789'},role='organizer')

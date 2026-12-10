@@ -1,0 +1,23 @@
+{
+  "run_id": "demo",
+  "shows": [
+    {
+      "id": 1,
+      "starts_at": "2030-01-02T00:00:00+00:00",
+      "seats": [
+        {
+          "id": 1
+        }
+      ]
+    }
+  ],
+  "customers": [
+    {
+      "id": 1
+    },
+    {
+      "id": 2
+    }
+  ],
+  "initial_orders": []
+}

@@ -1,0 +1,2 @@
+{"run_id": "demo", "request_id": "a", "operation": "checkout", "customer_id": 1, "show_id": 1, "seat_ids": [1], "started_at": "2030-01-01T00:00:00+00:00", "finished_at": "2030-01-01T00:00:01+00:00", "http_status": 201, "order_id": "one", "body": {"id": "one"}}
+{"run_id": "demo", "request_id": "b", "operation": "checkout", "customer_id": 2, "show_id": 1, "seat_ids": [1], "started_at": "2030-01-01T00:00:00+00:00", "finished_at": "2030-01-01T00:00:01+00:00", "http_status": 201, "order_id": "missing", "body": {"id": "missing"}}
