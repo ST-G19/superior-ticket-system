@@ -1,0 +1,4 @@
+# Keep generated reports and raw experiment output local for each run.
+*.pdf
+evidence/
+runs/

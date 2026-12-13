@@ -1,0 +1,50 @@
+# Dedicated lab only. Never inherit the regular deployment's environment or volumes.
+name: st26lab
+x-runtime: &runtime
+  image: ${LOAD_IMAGE:-st26lab-runtime:local}
+  user: ${LOAD_UID:-1000:1000}
+  working_dir: /app
+  environment:
+    DJANGO_SETTINGS_MODULE: perf.run_01.load_settings
+    SUPERIOR_TEST_DB_HOST: db
+    SUPERIOR_TEST_DB_PORT: "5432"
+    SUPERIOR_TEST_GIT_COMMIT: ${LOAD_REVISION:-}
+    SUPERIOR_TEST_GIT_DIRTY: "1"
+    PYTHONDONTWRITEBYTECODE: "1"
+  volumes:
+    - ../__init__.py:/app/perf/__init__.py:ro
+    - .:/app/perf/run_01:ro
+    - ../../scripts:/app/scripts:ro
+    - ../../tickets:/app/tickets:ro
+    - ../../superior:/app/superior:ro
+    - ../../tests:/app/tests:ro
+    - ${LOAD_OUT:?Set LOAD_OUT to an empty lab directory}:/app/artifacts
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: superior_ticket_experiment
+      POSTGRES_USER: superior_experiment
+      POSTGRES_PASSWORD: experiment-compose-local
+    volumes:
+      - run_01_data:/var/lib/postgresql/data
+      - ../../scripts/mark_test_database.sql:/docker-entrypoint-initdb.d/10-mark.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "superior_experiment", "-d", "postgres"]
+      interval: 1s
+      timeout: 2s
+      retries: 20
+  driver:
+    <<: *runtime
+    command: ["sleep","infinity"]
+  app:
+    <<: *runtime
+    command: ["gunicorn","perf.run_01.load_wsgi:application","--bind","0.0.0.0:8000","--workers","2","--threads","2","--timeout","60"]
+  worker:
+    <<: *runtime
+    command: ["python","manage.py","expire_orders","--loop","--interval","5"]
+networks:
+  default:
+    internal: true
+volumes:
+  run_01_data:
