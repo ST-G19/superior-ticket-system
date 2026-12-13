@@ -43,23 +43,45 @@ Open http://127.0.0.1:8000. The script migrates and seeds idempotently; existing
 
 Every HTML/form login requires the six-digit code displayed on that login form; leading zeros matter. JSON API login is separate and uses email, password, role, and the returned Bearer Token without this code. The initial promo codes are `LIVE10` (10% off) and `FIRST200` (TWD 200 off). The demo customer already has one ticket to the first available show; its remaining allowance is one ticket for that show. Other shows have independent limits. You can also register a new customer.
 
-## Set up on another computer
+## Run with Docker Compose (Production)
 
-Requires Python 3.12+, PostgreSQL 16+ and optionally Docker Compose. Use a PostgreSQL user with permission to create a test database when running pytest.
+`compose.yaml` runs the full production stack: PostgreSQL (`db`, internal only — not published to host ports), one-shot migration runner (`migrate`), Gunicorn + WhiteNoise web server (`app`), and the background reservation-expiry worker (`worker`).
+
+```bash
+cp .env.example .env
+# Edit .env: set a unique SUPERIOR_SECRET_KEY, strong PGPASSWORD, BIND_ADDRESS,
+# SUPERIOR_ALLOWED_HOSTS, and any HTTPS/cookie/Django settings you need.
+docker compose up -d --build --wait
+```
+
+- **Bind address**: Set `BIND_ADDRESS` in `.env` (default `127.0.0.1:8000`, e.g. `0.0.0.0:8080` or `[::1]:8000`).
+- **Django settings from `.env`**: `compose.yaml` loads `.env` automatically into `migrate`, `app`, and `worker` (while routing container DB connections to `db:5432`). Most Django settings can be overridden via `SUPERIOR_*` variables documented in `.env.example`. For standalone commands without shell sourcing, you can also pass `SUPERIOR_ENV_FILE=.env`.
+- **Optional demo data**: Demo seeding is off by default in production (`SUPERIOR_SEED_DEMO=0`). Set `SUPERIOR_SEED_DEMO=1` if you want `migrate` to run idempotent `seed_demo`.
+- **Logs and shutdown**:
+
+```bash
+docker compose ps
+docker compose logs -f app worker
+docker compose down
+```
+
+## Set up on another computer (Local Development)
+
+Requires Python 3.12+ and PostgreSQL 16+. Use a PostgreSQL user with permission to create a test database when running pytest.
 
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 cp .env.example .env
-# Edit .env for your database and local account passwords.
-docker compose up -d --wait db
+# Edit .env for your local PostgreSQL instance (PGDATABASE/PGUSER/PGPASSWORD/PGHOST/PGPORT)
+# and set SUPERIOR_DEBUG=1 for local development.
 set -a
 . ./.env
 set +a
 ./scripts/dev.sh
 ```
 
-If using an existing PostgreSQL installation, skip Docker and configure `PGDATABASE`, `PGUSER`, `PGPASSWORD`, `PGHOST` and `PGPORT` instead. Without overrides, this workspace uses database `superior_ticket`, user `ubuntu`, a local Unix socket and peer authentication. Avoid starting a second database on an occupied port.
+Without overrides, this workspace uses database `superior_ticket`, user `ubuntu`, a local Unix socket and peer authentication. Avoid starting a second database on an occupied port.
 
 Demo password overrides apply only when creating new accounts. Seeding never resets existing passwords. It creates three concerts, two distinct dates each and real paid occupancy for sold-out shows. Public status derives from time and occupancy, so the initial distribution can naturally change over time.
 

@@ -1,3 +1,21 @@
+x-django-service: &django-service
+  image: ${SUPERIOR_IMAGE:-superior-ticket:latest}
+  build:
+    context: .
+    dockerfile: Dockerfile
+  env_file:
+    - path: ${ENV_FILE:-.env}
+      required: false
+  environment:
+    PGHOST: ${COMPOSE_PGHOST:-db}
+    PGPORT: ${COMPOSE_PGPORT:-5432}
+    PGDATABASE: ${PGDATABASE:-superior_ticket}
+    PGUSER: ${PGUSER:-superior}
+    PGPASSWORD: ${PGPASSWORD:-superior_local_dev}
+    SUPERIOR_DEBUG: ${SUPERIOR_DEBUG:-0}
+    SUPERIOR_DB_CONN_MAX_AGE: ${SUPERIOR_DB_CONN_MAX_AGE:-60}
+  init: true
+
 services:
   db:
     image: postgres:16-alpine
@@ -5,8 +23,6 @@ services:
       POSTGRES_DB: ${PGDATABASE:-superior_ticket}
       POSTGRES_USER: ${PGUSER:-superior}
       POSTGRES_PASSWORD: ${PGPASSWORD:-superior_local_dev}
-    ports:
-      - "127.0.0.1:${PGPORT:-5432}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -14,5 +30,79 @@ services:
       interval: 3s
       timeout: 3s
       retries: 15
+    restart: unless-stopped
+
+  migrate:
+    <<: *django-service
+    depends_on:
+      db:
+        condition: service_healthy
+    command:
+      - sh
+      - -c
+      - |
+        set -eu
+        python manage.py migrate --noinput
+        if [ "$${SUPERIOR_SEED_DEMO:-0}" = "1" ]; then
+          python manage.py seed_demo
+        fi
+    restart: "no"
+
+  app:
+    <<: *django-service
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1:8000}:${APP_PORT:-8000}"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - |
+          import os, urllib.error, urllib.request
+          port = os.environ.get('APP_PORT', '8000')
+          hosts = [h.strip() for h in os.environ.get('SUPERIOR_ALLOWED_HOSTS', 'localhost').split(',') if h.strip()]
+          host = next((h.lstrip('.') for h in hosts if h != '*'), 'localhost')
+          headers = {'Host': host}
+          proxy_hdr = os.environ.get('SUPERIOR_SECURE_PROXY_SSL_HEADER', '')
+          if ',' in proxy_hdr:
+              hdr_name, hdr_val = [p.strip() for p in proxy_hdr.split(',', 1)]
+              if hdr_name.startswith('HTTP_'):
+                  headers[hdr_name[5:].replace('_', '-')] = hdr_val
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          opener = urllib.request.build_opener(NoRedirect)
+          req = urllib.request.Request(f'http://127.0.0.1:{port}/api/v1/concerts', headers=headers)
+          try:
+              with opener.open(req, timeout=3) as resp:
+                  assert 200 <= resp.status < 400
+          except urllib.error.HTTPError as exc:
+              assert 300 <= exc.code < 400
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+    stop_grace_period: 30s
+    restart: unless-stopped
+
+  worker:
+    <<: *django-service
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    command:
+      - sh
+      - -c
+      - exec python manage.py expire_orders --loop --interval "$${SUPERIOR_EXPIRE_INTERVAL:-5}"
+    stop_grace_period: 15s
+    restart: unless-stopped
+
 volumes:
   postgres_data:
