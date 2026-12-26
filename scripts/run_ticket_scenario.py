@@ -15,6 +15,7 @@ from scripts.reconcile_tickets import database_snapshot, moment, reconcile
 
 def run_scenario(manifest, password, scenario, directory):
     directory.mkdir(parents=True, exist_ok=False)
+    manifest = dict(manifest, scenario=scenario)
     records = []
     manifest_path = directory / "manifest.json"
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")

@@ -1,0 +1,14 @@
+{% extends 'tickets/base.html' %}
+{% load i18n %}
+{% block content %}
+<section class="panel">
+  {% if CURRENT_LANGUAGE == 'zh-hant' %}
+  <h1>尚未查到這次訂單</h1>
+  <p>系統可能仍在處理。請稍後重新整理本頁，或查看我的訂單。</p>
+  {% else %}
+  <h1>No matching reservation yet</h1>
+  <p>The request may still be processing. Refresh this page later or check your orders.</p>
+  {% endif %}
+  <a href="/orders/">{% translate "My orders" %}</a>
+</section>
+{% endblock %}

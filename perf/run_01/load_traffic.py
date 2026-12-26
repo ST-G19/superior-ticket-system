@@ -120,12 +120,18 @@ def run(manifest, scenario, rate, seconds, seed, emit, t0):
     if scenario == "normal":
         count = round(rate * seconds)
         buyers = round(count * 0.20)
-        cancellations = round(count * 0.05)
         browse = ("catalog", "detail", "show")
         buy = browse + ("preview", "checkout", "pay", "query")
         cancel = buy + ("cancel", "query")
-        mix = [browse] * (count - buyers) + [buy] * (buyers - cancellations) + [cancel] * cancellations
-        rng.shuffle(mix)
+        def segment(n):
+            purchases, refunds = round(n * 0.2), round(n * 0.05)
+            items = [browse] * (n - purchases) + [buy] * (purchases - refunds) + [cancel] * refunds
+            rng.shuffle(items)
+            return items
+
+        # Preserve the workload mix in each portion of the extended normal schedule.
+        split = round(rate * 60) if seconds == 240 and rate in (1, 4) else 0
+        mix = segment(split) + segment(count - split)
         inventory = [[seat["id"] for seat in show["seats"]] for show in shows]
         for seats in inventory:
             rng.shuffle(seats)

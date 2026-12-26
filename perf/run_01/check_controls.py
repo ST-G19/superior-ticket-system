@@ -34,7 +34,7 @@ def main(root):
     check("Remove checkout acknowledgement", broken, snapshot, ("INCONCLUSIVE", "INCONCLUSIVE"))
     broken = deepcopy(records)
     broken[-1].update(http_status=400, body={"detail": "Unknown error"})
-    check("Replace valid query with generic 400", broken, snapshot, ("PASS", "FAIL"))
+    check("Replace valid query with generic 400", broken, snapshot, ("FAIL", "FAIL"))
 
 
 if __name__ == "__main__":

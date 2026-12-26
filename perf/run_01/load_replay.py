@@ -2,11 +2,11 @@
 from collections import Counter
 import json
 from pathlib import Path
-import sys
+import argparse
 
 from perf.run_01.load_audit import audit
 from perf.run_01.load_summary import percentile, summarize
-from scripts.reconcile_tickets import moment, reconcile
+from scripts.reconcile_tickets import matches_write, moment, reconcile
 
 
 def recovery(traffic, events):
@@ -42,6 +42,9 @@ def replay(folder):
     plan, manifest, snapshot = map(read, ['plan.json', 'manifest.json', 'snapshot.json'])
     events = read('events.json')
     scenario = plan['scenario']
+    if manifest.get('scenario', scenario) != scenario or snapshot['run_id'] != manifest['run_id']:
+        raise ValueError('Scenario or snapshot does not belong to this run')
+    manifest['scenario'] = scenario
     traffic, requests, trace = map(lines, ['traffic.jsonl', 'requests.jsonl', 'server.jsonl'])
     client = [r for r in traffic if r['operation'] != 'checkpoint']
     checks = [r for r in traffic if r['operation'] == 'checkpoint']
@@ -49,7 +52,11 @@ def replay(folder):
     server = {r['request_id']: r for r in trace}
     if not client or len(by_id) != len(client) or len(server) != len(trace) or not server.keys() <= by_id.keys():
         raise ValueError('Missing traffic or inconsistent request IDs')
-    if events['wall_seconds'] > 180 or any(r['run_id'] != manifest['run_id'] for r in traffic):
+    warmup = plan.get('warmup', 0)
+    if warmup and (scenario != 'normal' or warmup != 60 or plan['seconds'] != 180):
+        raise ValueError('Invalid warmup window')
+    cap = 360 if warmup else 180
+    if not 0 < events['wall_seconds'] <= cap or any(r['run_id'] != manifest['run_id'] for r in traffic):
         raise ValueError('Time cap or evidence association failed')
     if requests != [r for r in client if r['operation'] in ('checkout', 'pay', 'cancel', 'query')]:
         raise ValueError('Incomplete order log')
@@ -61,7 +68,7 @@ def replay(folder):
     # half the users can otherwise appear to improve server response time.
     durations = plan['seconds']
     expected_starts = {
-        'normal': round(plan['rate'] * durations),
+        'normal': round(plan['rate'] * (durations + warmup)),
         'show': round(plan['rate'] * durations),
         'hot': 5 * plan['targets'] + durations + 6,
         'flash': 5 * plan['targets'] + durations + 6,
@@ -70,6 +77,8 @@ def replay(folder):
         'app': 2 * durations + durations // 2,
         'db': 2 * durations + durations // 2,
     }
+    if scenario not in {*expected_starts, 'races', 'expiry', 'worker'}:
+        raise ValueError('Unknown scenario')
     if scenario in expected_starts:
         starts = [r['journey'] for r in client if r['lag_ms'] is not None]
         if len(starts) != expected_starts[scenario] or len(set(starts)) != len(starts):
@@ -91,22 +100,53 @@ def replay(folder):
         result.update(server_checkout_status=Counter(server.get(r['request_id'], {}).get('status') for r in contest),
                       last_allocation_s=round((max(created)-start).total_seconds(), 3) if created else None)
     # Link an uncertain write only by its original buyer, show and complete seat set.
-    tickets = snapshot['tickets']
+    seats = {}
+    for ticket in snapshot['tickets']:
+        seats.setdefault(str(ticket['order_id']), []).append(ticket['seat_id'])
+    initial = {str(o['id']) for o in manifest.get('initial_orders', [])}
     outcomes = Counter()
+    candidates = Counter()
     for row in requests:
         if row['operation'] == 'query' or (row['http_status'] and row['http_status'] < 500):
             continue
-        candidates = [o for o in snapshot['orders'] if o['customer_id'] == row['customer_id']
-                      and o['show_id'] == row['show_id'] and (not row['order_id'] or row['order_id'] == o['id'])
-                      and sorted(t['seat_id'] for t in tickets if t['order_id'] == o['id']) == sorted(row['seat_ids'])]
-        field = {'checkout': 'created_at', 'pay': 'paid_at', 'cancel': 'cancelled_at'}[row['operation']]
-        changed = [o for o in candidates if o[field]]
-        outcomes['recorded' if len(changed) == 1 else 'ambiguous' if changed else 'absent'] += 1
+        if snapshot.get('unsettled_request_ids'):
+            outcomes['ambiguous'] += 1
+            continue
+        changed = [o['id'] for o in snapshot['orders']
+                   if matches_write(row, o, seats.get(str(o['id']), []), snapshot['captured_at'], initial)]
+        if len(changed) == 1:
+            candidates[row['operation'], changed[0]] += 1
+        else:
+            outcomes['ambiguous' if changed else 'absent'] += 1
+    for count in candidates.values():
+        outcomes['recorded' if count == 1 else 'ambiguous'] += count
     result['missing_ack_writes'] = outcomes
     return result
 
 
+def run_folders(root):
+    if not root.is_dir():
+        raise ValueError(f'Run directory missing: {root}')
+    folders = sorted(p for p in root.iterdir() if p.is_dir())
+    if not folders:
+        raise ValueError(f'No run directories in {root}')
+    for folder in folders:
+        if not (folder / 'events.json').is_file():
+            raise ValueError(f'Incomplete run: {folder.name} is missing events.json')
+    return folders
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('root', type=Path)
+    args = parser.parse_args()
+    try:
+        results = [replay(folder) for folder in run_folders(args.root)]
+    except (ValueError, KeyError, OSError, TypeError) as exc:
+        parser.error(str(exc))
+    for result in results:
+        print(json.dumps(result))
+
+
 if __name__ == '__main__':
-    root = Path(sys.argv[1])
-    for path in sorted(root.glob('*/events.json')):
-        print(json.dumps(replay(path.parent)))
+    main()

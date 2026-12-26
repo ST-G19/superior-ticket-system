@@ -109,6 +109,10 @@ SECRET_KEY = _env_str(
     'local-development-only-superior-ticket-change-for-production',
 )
 DEBUG = _env_bool('SUPERIOR_DEBUG', True)
+BATCH_SEAT_LOOKUP = _env_bool('SUPERIOR_BATCH_SEAT_LOOKUP', False)
+CHECKOUT_IN_FLIGHT = _env_int('SUPERIOR_CHECKOUT_IN_FLIGHT', 0)
+if CHECKOUT_IN_FLIGHT < 0:
+    raise ValueError('SUPERIOR_CHECKOUT_IN_FLIGHT must be non-negative')
 ALLOW_DEMO_WRITES = DEBUG and _env_bool('SUPERIOR_ALLOW_DEMOS', False)
 ALLOWED_HOSTS = _env_list('SUPERIOR_ALLOWED_HOSTS', ['localhost', '127.0.0.1', 'testserver'])
 CSRF_TRUSTED_ORIGINS = _env_list('SUPERIOR_CSRF_TRUSTED_ORIGINS', [])
@@ -125,6 +129,7 @@ MIDDLEWARE = [
     'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'tickets.locale.PreferredLocaleMiddleware',
+    'tickets.admission.CheckoutAdmission',
     'tickets.views.LoginFlowMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',

@@ -76,6 +76,8 @@ erDiagram
         bigint show_id FK
         bigint promo_id FK "nullable"
         timestamptz created_at
+        uuid checkout_key "optional; unique per customer"
+        string checkout_fingerprint "original checkout payload digest"
         timestamptz deadline
         string name
         string email

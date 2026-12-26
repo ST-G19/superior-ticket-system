@@ -12,6 +12,8 @@ import math
 from pathlib import Path
 from statistics import fmean
 
+from scripts.reconcile_tickets import expected_rejection, matches_write
+
 READ = ("catalog", "detail", "show", "query", "preview")
 WRITE = ("checkout", "pay", "cancel")
 FIELDS = ("sql_count", "sql_ms", "lock_ms", "hold_ms", "app_ms")
@@ -24,17 +26,7 @@ def percentile(samples, p):
 
 
 def expected_error(row, scenario):
-    if row["http_status"] != 400:
-        return False
-    detail = row["body"].get("detail")
-    if scenario == "races" and row["operation"] == "checkout":
-        return detail in {"Each customer may hold at most two tickets per show.",
-                          "A selected seat is reserved or sold. Please choose again."}
-    if scenario in {"flash", "hot"} and row["operation"] == "checkout":
-        return detail == "A selected seat is reserved or sold. Please choose again."
-    return (scenario == "expiry" and row["operation"] == "pay" and detail in {
-        "Cancelled or expired orders cannot be paid.", "Payment deadline has passed.",
-    })
+    return row["http_status"] == 400 and expected_rejection(row, scenario)
 
 
 def success(row):
@@ -64,7 +56,7 @@ def complete(rows):
     )
 
 
-def late_commits(missing, server, snapshot):
+def late_commits(missing, server, snapshot, initial=()):
     """Require a server success after a client timeout and durable SQL evidence.
 
     These workloads use a distinct buyer for each purchase. The response may
@@ -74,20 +66,17 @@ def late_commits(missing, server, snapshot):
     seats = defaultdict(list)
     for ticket in snapshot["tickets"]:
         seats[str(ticket["order_id"])].append(ticket["seat_id"])
-    keys = Counter((o["customer_id"], o["show_id"], tuple(sorted(seats[key])))
-                   for key, o in orders.items())
-    matched = 0
+    matched = Counter()
     for row in missing:
         op = row["operation"]
         trace = server.get(row["request_id"], {})
         if op not in WRITE or trace.get("status") != (201 if op == "checkout" else 200):
             continue
-        if op == "checkout":
-            matched += keys[row["customer_id"], row["show_id"], tuple(sorted(row["seat_ids"]))] == 1
-        else:
-            order = orders.get(str(row["order_id"]), {})
-            matched += bool(order.get("paid_at" if op == "pay" else "cancelled_at"))
-    return matched
+        candidates = [key for key, order in orders.items()
+                      if matches_write(row, order, seats[key], snapshot["captured_at"], initial)]
+        if len(candidates) == 1:
+            matched[op, candidates[0]] += 1
+    return sum(n == 1 for n in matched.values())
 
 
 def summarize(folder):
@@ -107,6 +96,11 @@ def summarize(folder):
     scenario = plan["scenario"]
     snapshot = read("snapshot.json")
     rows = [r for r in records("traffic.jsonl") if r["operation"] != "checkpoint"]
+    warmup = plan.get("warmup", 0)
+    if warmup:
+        # Include the entire journey by scheduled start, even when a step crosses the boundary.
+        cutoff = round(warmup * plan["rate"])
+        rows = [r for r in rows if int(r["journey"].removeprefix("normal-")) >= cutoff]
     server = {r["request_id"]: r for r in records("server.jsonl") if r.get("request_id")}
     statuses = Counter(r["http_status"] for r in rows)
     timeouts = [r for r in rows if r["http_status"] is None and
@@ -115,7 +109,7 @@ def summarize(folder):
     unexpected = len(rows) - expected - sum(map(success, rows))
     out = {"run": folder.name, **{k: plan.get(k) for k in ("scenario", "rate", "seconds", "seed", "seats", "variant")}}
     out.update(
-        n=len(rows), http_200=statuses[200], http_201=statuses[201], http_400=statuses[400],
+        warmup_s=warmup, n=len(rows), http_200=statuses[200], http_201=statuses[201], http_400=statuses[400],
         http_5xx=sum(v for s, v in statuses.items() if s and 500 <= s < 600),
         other_http=sum(v for s, v in statuses.items() if s and s not in (200, 201, 400) and not 500 <= s < 600),
         timeouts=len(timeouts), unavailable=statuses[None] - len(timeouts),
@@ -135,8 +129,10 @@ def summarize(folder):
     if scenario == "normal":
         out.update(scheduled=round(plan["rate"] * plan["seconds"]), started=len(journeys),
                    completed=sum(complete(group) for group in journeys.values()))
+        finish = max((r["at"] + r["elapsed_ms"] / 1000 for r in rows), default=0)
+        out["completed_per_second"] = round(out["completed"] / max(plan["seconds"], finish - warmup), 4)
     else:
-        out.update(scheduled=None, started=None, completed=None)
+        out.update(scheduled=None, started=None, completed=None, completed_per_second=None)
     for category, routes in (("read", READ), ("write", WRITE)):
         for op in routes:
             out[f"{op}_p95_ms"] = percentile([r["elapsed_ms"] for r in by_route[op]], 95)
@@ -144,7 +140,9 @@ def summarize(folder):
         out[f"worst_{category}_p95_ms"], out[f"worst_{category}_route"] = worst
     out["server_matched"] = sum(r["request_id"] in server for r in rows)
     out["late_201"] = sum(server.get(r["request_id"], {}).get("status") == 201 for r in timeouts)
-    out["late_commits"] = late_commits(timeouts, server, snapshot) if snapshot else None
+    initial = {str(o["id"]) for o in read("manifest.json").get("initial_orders", [])}
+    out["late_commits"] = (None if not snapshot or snapshot.get("unsettled_request_ids")
+                           else late_commits(timeouts, server, snapshot, initial))
     for op in ("checkout", "show"):
         traces = [server[r["request_id"]] for r in by_route[op] if r["request_id"] in server]
         out[f"{op}_n"] = len(by_route[op])

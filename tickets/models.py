@@ -70,6 +70,8 @@ class Order(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     customer = models.ForeignKey(Account, on_delete=models.PROTECT, related_name='orders')
     show = models.ForeignKey(Show, on_delete=models.PROTECT, related_name='orders')
+    checkout_key = models.UUIDField(null=True, blank=True, editable=False)
+    checkout_fingerprint = models.CharField(max_length=64, blank=True, default='', editable=False)
     created_at = models.DateTimeField()
     deadline = models.DateTimeField()
     name = models.CharField(max_length=100)
@@ -88,7 +90,10 @@ class Order(models.Model):
     refund_amount = models.DecimalField(max_digits=20, decimal_places=2, null=True, blank=True)
     class Meta:
         ordering = ['-created_at']
-        constraints = [models.CheckConstraint(condition=Q(total__gte=0, subtotal__gte=0, discount__gte=0), name='order_nonnegative')]
+        constraints = [
+            models.CheckConstraint(condition=Q(total__gte=0, subtotal__gte=0, discount__gte=0), name='order_nonnegative'),
+            models.UniqueConstraint(fields=['customer', 'checkout_key'], name='unique_customer_checkout_key'),
+        ]
     @property
     def payment_state(self):
         return 'refunded' if self.refunded_at else ('paid' if self.paid_at else 'unpaid')

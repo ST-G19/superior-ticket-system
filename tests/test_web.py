@@ -74,6 +74,35 @@ def test_role_boundaries_and_every_organizer_page(client,world):
         assert client.get(url).status_code==200
     assert client.post(f'/shows/{world.show.pk}/checkout/',{}).status_code==403
 
+def test_automatic_icon_request_does_not_leave_login_page(client):
+    client.get('/login/customer/')
+    challenge = client.session['challenge']
+    client.get('/favicon.ico')
+    assert client.session['challenge'] == challenge
+    client.get('/faq/')
+    assert 'challenge' not in client.session
+
+
+def test_checkout_form_can_recover_order_after_lost_redirect(client, world):
+    login(client, world.customer)
+    seat = world.seats[0].pk
+    path = f'/shows/{world.show.pk}/checkout/'
+    page = client.get(path, {'seats': [seat]})
+    key = str(page.context['checkout_key'])
+    lookup = f'/checkouts/{key}/'
+    assert lookup in page.content.decode()
+    assert client.get(lookup).status_code == 404
+    payload = dict(world.contact, seats=[seat], action='create', checkout_key=key)
+    payload[f'holder_{seat}'] = 'Alice'
+    created = client.post(path, payload)
+    assert created.status_code == 302
+    assert client.get(lookup).url == client.post(path, payload).url == created.url
+    assert Order.objects.count() == 1
+    client.post('/logout/')
+    login(client, world.other)
+    assert client.get(lookup).status_code == 404
+
+
 def test_browser_post_flow_and_confirmation(client,world):
     login(client,world.customer)
     response=client.post(f'/shows/{world.show.pk}/checkout/',{'seats':[world.seats[0].pk,world.seats[1].pk], 'action':'create','name':'Contact','email':'c@example.tw','phone':'0912345678',f'holder_{world.seats[0].pk}':'甲',f'holder_{world.seats[1].pk}':'乙'})

@@ -2,9 +2,9 @@
 
 [Read the pilot report](LOAD_TEST_REPORT.md) or review the [experiment plan](LOAD_TEST_PLAN.md). The PDF and the contents of `evidence/` stay local to this run.
 
-Run the commands below from the repository root. The lab has its own Compose stack, Django settings, Gunicorn entry point, SQL snapshot and explicit test suite. It imports the existing application and reconciliation helpers. The regular server and default pytest suite do not load the experiment.
+Run the commands below from the repository root. The lab has its own Compose stack, Django settings, Gunicorn entry point, SQL snapshot and explicit test suite. It imports the existing application and reconciliation helpers. The default pytest suite includes offline checks and isolated database tests. Running pytest never launches a load campaign.
 
-The `baseline` variant runs the existing booking services with timing instrumentation. The `batch` variant substitutes a single show-level claim query only inside the lab's Gunicorn process. Restarting the normal server never selects this variant.
+The lab selects the baseline or batch mode of the same service on startup. Baseline is the default for ordinary deployments. See [the reliability guide](../../docs/RELIABILITY.md) for opt-in staging settings, longer trials and evidence bundles.
 
 This pilot applies a three-minute wall-clock limit to each experiment in [the longer design](LOAD_TEST_PLAN.md). Each invocation starts timing before reset. The host stops admission and shuts down the lab at 158 s if the driver is still running. New traffic, response timeouts, queue drain and snapshots all count. A scenario argument in seconds controls the offer window or trial budget. `events.json` contains the measured total. Expiry uses accelerated fixture ages. Long-duration reliability, real customer arrival rates and sustainable capacity remain open questions.
 
@@ -18,7 +18,7 @@ This pilot applies a three-minute wall-clock limit to each experiment in [the lo
 - Recovery milestones use attempts started after the restoration command. Record first successful probe completion and first verified purchase. As a short diagnostic, also record the first three consecutive verified purchases whose intervening read probes all succeed within 500 ms. Require at least eight probes. This exploratory check is sensitive to noise even on a healthy control. It cannot establish the original 90-second stability criterion.
 - With the worker offline, create three real reservations. Move their creation and deadline timestamps together in the isolated SQL fixture to place the 15-minute boundary four seconds away. Compare the API projection and physical claims before and after expiry. In one run start only the worker. In the other, observe cleanup by a rejected late payment, then retry the other late payments and resell to new customers.
 - For targeted races repeat three rounds with fresh customers and seats. Verify overlapping calls, full seat sets, pending and paid limits, duplicated payments and cancellations, refunds and resale. Capture intermediate seat-map observations. These tests use no background load.
-- The only candidate intervention is [batched seat state retrieval](load_candidate.py). The lab entry point swaps the show-details implementation at worker startup and leaves the shared lock, authoritative seat validation, write path and deployed code unchanged.
+- The pilot used [a lab-only candidate](load_candidate.py). Current runs select the integrated lookup mode in tickets/services.py, preserving the shared lock and seat validation.
 
 ## Reproduce the campaign
 

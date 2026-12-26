@@ -40,11 +40,12 @@ class Trace:
 
 
 def bootstrap():
+    from django.conf import settings
     from superior.wsgi import application
-    if Path('/app/artifacts/variant').read_text().strip() == 'batch':
-        from tickets import services
-        from perf.run_01.load_candidate import show_details
-        services.show_details = show_details
+    variant = Path('/app/artifacts/variant').read_text().strip()
+    if variant not in {'batch', 'baseline'}:
+        raise ValueError('Unknown seat lookup variant')
+    settings.BATCH_SEAT_LOOKUP = variant == 'batch'
     return application
 
 

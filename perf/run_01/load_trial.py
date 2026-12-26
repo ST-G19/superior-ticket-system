@@ -24,6 +24,7 @@ def run(folder, source):
     plan = json.loads((folder/'plan.json').read_text())
     scenario = plan['scenario']
     manifest = json.loads(source.read_text())
+    manifest['scenario'] = scenario
     manifest['contest_seats'] = plan['targets']
     if manifest['initial_orders'] or database_snapshot(manifest)['orders']:
         raise RuntimeError('Expected fresh inventory')
@@ -55,21 +56,28 @@ def run(folder, source):
         driver = load_traffic if scenario in ('flash', 'hot', 'normal', 'show') else load_recovery
         if scenario == 'races':
             from perf.run_01 import load_races as driver
-        driver.run(manifest, scenario, plan['rate'], plan['seconds'], plan['seed'], emit, t0)
+        driver.run(manifest, scenario, plan['rate'], plan['seconds'] + plan.get('warmup', 0),
+                   plan['seed'], emit, t0)
     # HTTP timeouts can leave queued writes running after the clients exit.
     trace = ROOT/'server.jsonl'
     expected = {r['request_id'] for r in rows if r['operation'] != 'checkpoint' and r.get('request_id') and
                 r['body'].get('detail') not in {'ConnectionRefusedError','gaierror'}}
-    while time.monotonic() - t0 < 135:
+    seen = set()
+    # A quiet log does not imply that queued writes finished.
+    while time.monotonic() - t0 < plan.get('drain_deadline_s', 135):
         if trace.exists():
             seen = {json.loads(x)['request_id'] for x in trace.read_text().splitlines() if x.endswith('}')}
             if expected <= seen:
                 break
-            if time.time() - trace.stat().st_mtime > 6:
-                break
         time.sleep(.25)
-    shutil.copyfile(trace, folder/'server.jsonl')
+    if trace.exists():
+        shutil.copyfile(trace, folder/'server.jsonl')
+    else:
+        (folder/'server.jsonl').touch()
     data = database_snapshot(manifest)
+    pending = sorted(expected - seen)
+    if pending:
+        data['unsettled_request_ids'] = pending
     order_rows = [r for r in rows if r['operation'] in ('checkout', 'pay', 'cancel', 'query')]
     (folder/'requests.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in order_rows))
     for key, value in (('snapshot', data), ('ledger', reconcile(manifest, order_rows, data)),

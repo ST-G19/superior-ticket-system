@@ -1,4 +1,4 @@
-"""Validate lab-only batching against the unmodified application."""
+"""Compare both runtime modes using the same PostgreSQL fixtures."""
 from decimal import Decimal
 
 import pytest
@@ -6,7 +6,7 @@ from django.db import connection
 from django.test.utils import CaptureQueriesContext
 from django.utils import timezone
 
-from perf.run_01.load_candidate import show_details as batch
+from django.test import override_settings
 from tickets import services
 from tickets.models import Seat, Zone
 
@@ -30,8 +30,10 @@ def test_batch_matches_occupancy_order_expiry_and_sale(world, monkeypatch):
     services.pay(world.other, paid.pk)
 
     def check():
-        original = services.show_details(world.show.pk)
-        candidate = batch(world.show.pk)
+        with override_settings(BATCH_SEAT_LOOKUP=False):
+            original = services.show_details(world.show.pk)
+        with override_settings(BATCH_SEAT_LOOKUP=True):
+            candidate = services.show_details(world.show.pk)
         assert shape(original) == shape(candidate)
         return candidate
 
@@ -46,10 +48,11 @@ def test_batch_matches_occupancy_order_expiry_and_sale(world, monkeypatch):
 
 
 @pytest.mark.django_db
-def test_batch_has_constant_sql_count_for_fixed_zones(world):
+def test_batch_has_constant_sql_count_for_fixed_zones(world, settings):
+    settings.BATCH_SEAT_LOOKUP = True
     def queries():
         with CaptureQueriesContext(connection) as captured:
-            batch(world.show.pk)
+            services.show_details(world.show.pk)
         return len(captured)
 
     count = queries()

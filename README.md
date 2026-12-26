@@ -67,6 +67,8 @@ docker compose down
 
 ## Set up on another computer (Local Development)
 
+See [ticket reliability and replay](docs/RELIABILITY.md) for checkout recovery, the batch switch and repeatable load tests.
+
 Requires Python 3.12+ and PostgreSQL 16+. Use a PostgreSQL user with permission to create a test database when running pytest.
 
 ```bash

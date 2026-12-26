@@ -3,12 +3,13 @@ import hashlib
 import secrets
 from decimal import Decimal
 from typing import Literal
+from uuid import UUID
 
 from django.conf import settings
 from django.contrib.auth.hashers import check_password
 from django.core import signing
 from django.utils import timezone
-from ninja import NinjaAPI, Query, Status
+from ninja import Header, NinjaAPI, Query, Status
 from ninja.errors import HttpError, ValidationError as NinjaValidationError
 from ninja.security import HttpBearer
 
@@ -379,17 +380,31 @@ def checkout_preview(request, show_id: int, payload: PreviewIn):
             'total': _amount(total)}
 
 
-@api.post('/shows/{show_id}/checkout', response={201: OrderOut, 400: DetailOut},
+@api.post('/shows/{show_id}/checkout', response={201: OrderOut, 200: OrderOut, 400: DetailOut, 409: DetailOut, 429: DetailOut},
           tags=['Customer'])
-def checkout(request, show_id: int, payload: CheckoutIn):
+def checkout(request, show_id: int, payload: CheckoutIn,
+             checkout_key: UUID | None = Header(None, alias='Idempotency-Key')):
+    """Use a fresh UUID per purchase. Identical retries return the existing order (200)."""
     _public_show(show_id)
-    order = service.create_order(
-        _actor(request, 'customer'), show_id, payload.seats,
-        _holder_names(payload.holders, payload.seats),
-        {'name': payload.name, 'email': payload.email, 'phone': payload.phone},
-        payload.promo_code,
-    )
-    return Status(201, _order_data(order))
+    try:
+        order = service.create_order(
+            _actor(request, 'customer'), show_id, payload.seats,
+            _holder_names(payload.holders, payload.seats),
+            {'name': payload.name, 'email': payload.email, 'phone': payload.phone},
+            payload.promo_code, checkout_key=checkout_key,
+        )
+    except service.CheckoutConflict as exc:
+        raise HttpError(409, str(exc)) from exc
+    return Status(200 if getattr(order, 'checkout_replayed', False) else 201, _order_data(order))
+
+
+@api.get('/checkouts/{key}', response={200: OrderOut, 404: DetailOut}, tags=['Customer'])
+def checkout_status(request, key: UUID):
+    """A 404 is provisional while the first request may still be queued."""
+    order = service.checkout_status(_actor(request, 'customer'), key)
+    if order is None:
+        raise HttpError(404, 'No order found for this checkout key.')
+    return _order_data(order)
 
 
 @api.get('/orders', response=list[OrderOut], tags=['Customer'])

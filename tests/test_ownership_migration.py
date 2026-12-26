@@ -53,6 +53,8 @@ for n in range(ORGANIZATIONS):
     Claim.objects.create(order=order,ticket=ticket,seat=seat)
     expected.append((owner.pk,profile.pk,order.pk,ticket.pk,order.paid_at,owner.password_hash))
 call_command('migrate','tickets','0002_organizer_ownership',verbosity=0)
+# Upgrade through the current schema before reading with today's ORM models.
+call_command('migrate','tickets',verbosity=0)
 from tickets.models import Account,Promo,Order,Ticket,Claim
 assert not Account.objects.filter(role='admin').exists()
 assert Promo.objects.count()==ORGANIZATIONS
@@ -60,6 +62,7 @@ for owner_id,profile_id,order_id,ticket_id,paid_at,raw_hash in expected:
     owner=Account.objects.get(pk=owner_id)
     order=Order.objects.get(pk=order_id)
     ticket=Ticket.objects.get(pk=ticket_id)
+    assert order.checkout_key is None and order.checkout_fingerprint == ''
     assert owner.role=='organizer' and owner.organizer_id==profile_id
     assert owner.password_hash==raw_hash and check_password('owner-pass',owner.password_hash)
     assert order.show.concert.organizer_id==profile_id and order.promo.organizer_id==profile_id

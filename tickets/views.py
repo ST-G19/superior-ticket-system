@@ -1,5 +1,6 @@
 from django.utils.translation import gettext as _
 import secrets
+from uuid import UUID, uuid4
 from functools import wraps
 from urllib.parse import urlencode
 from django.contrib import messages
@@ -41,7 +42,8 @@ class LoginFlowMiddleware:
     def __call__(self,request):
         # The stateless JSON API must not touch an unrelated HTML login session,
         # especially on GET requests. HTML navigation keeps its original rule.
-        if (not request.path.startswith('/api/v1/') and
+        # Browsers can fetch the site icon immediately after the login page.
+        if (request.path != '/favicon.ico' and not request.path.startswith('/api/v1/') and
                 not request.path.startswith('/login/') and request.path!='/challenge/leave/'):
             request.session.pop('challenge',None)
         return self.get_response(request)
@@ -139,7 +141,19 @@ def password_view(request):
     return render(request,'tickets/form.html',{'form':form,'title':_('Change password'),'submit':_('Update password')},status=400 if request.method=='POST' else 200)
 
 @access('customer')
+def checkout_result(request, key):
+    order = s.checkout_status(request.account, key)
+    if order:
+        return redirect(f'/orders/{order.pk}/')
+    return render(request, 'tickets/checkout_result.html', status=404)
+
+
+@access('customer')
 def checkout(request,pk):
+    try:
+        checkout_key = UUID(request.POST['checkout_key']) if 'checkout_key' in request.POST else uuid4()
+    except ValueError:
+        return HttpResponse(_('Invalid order.'), status=400)
     if request.method=='POST' and request.POST.get('action') not in ['preview','create']:
         return HttpResponse(_('Choose preview or create explicitly.'), status=400)
     try: show=s.show_details(pk)
@@ -157,13 +171,15 @@ def checkout(request,pk):
             if request.POST.get('action')=='preview': amount=s.quote(request.account,pk,ids,form.cleaned_data['promo_code'])
             else:
                 names=[request.POST.get(f'holder_{i}','') for i in ids]
-                order=s.create_order(request.account,pk,ids,names,{k:form.cleaned_data[k] for k in ['name','email','phone']},form.cleaned_data['promo_code'])
+                order=s.create_order(request.account,pk,ids,names,{k:form.cleaned_data[k] for k in ['name','email','phone']},form.cleaned_data['promo_code'],checkout_key=checkout_key)
+                if getattr(order, 'checkout_replayed', False):
+                    return redirect(f'/orders/{order.pk}/')
                 messages.success(request,_('Seats reserved. Complete simulated payment before the deadline.')); return redirect(f'/orders/{order.pk}/')
         except RuleError as exc: form.add_error(None,str(exc))
     elif request.method=='GET':
         try: amount=s.quote(request.account,pk,ids)
         except RuleError as exc: form.add_error(None,str(exc))
-    return render(request,'tickets/checkout.html',{'show':show,'form':form,'holders':holders,'seat_ids':ids,'amount':amount},status=400 if form.errors else 200)
+    return render(request,'tickets/checkout.html',{'checkout_key':checkout_key,'show':show,'form':form,'holders':holders,'seat_ids':ids,'amount':amount},status=400 if form.errors else 200)
 
 @access('customer')
 def orders(request):

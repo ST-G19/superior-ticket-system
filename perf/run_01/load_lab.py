@@ -6,28 +6,41 @@ from pathlib import Path
 import subprocess as sp
 import time
 
+
+def host_sample():
+    # Linux host counters, including unrelated processes. Compute CPU use from successive deltas.
+    fields = Path('/proc/stat').read_text().splitlines()[0].split()[1:9]
+    cpu = list(map(int, fields))
+    memory = dict(line.split(':', 1) for line in Path('/proc/meminfo').read_text().splitlines())
+    return dict(cpu_total=sum(cpu), cpu_idle=cpu[3]+cpu[4],
+                available_kib=int(memory['MemAvailable'].split()[0]))
+
 DC = ['docker', 'compose', '--env-file', '/dev/null', '-p', 'st26lab', '-f', str(Path(__file__).with_name('compose.load.yaml'))]
-ROOT = Path(os.environ['LOAD_OUT']).resolve()
+
 
 
 def compose(*args):
     return sp.check_output([*DC, *args], text=True, timeout=15, stderr=sp.STDOUT).strip()
 
 
-def trial(name, scenario, seconds, rate, variant, seats, targets, seed):
-    if not name.isidentifier() or not 1 <= seconds <= 110 or not 0 < rate <= 50:
+def trial(name, scenario, seconds, rate, variant, seats, targets, seed, warmup=0):
+    root = Path(os.environ['LOAD_OUT']).resolve()
+    if warmup and (scenario != 'normal' or warmup != 60 or seconds != 180 or rate not in (1, 4)):
+        raise ValueError('Extended normal runs require 60 s warmup, 180 s measurement, 1 or 4 starts/s')
+    if not name.isidentifier() or not 1 <= seconds <= (180 if warmup else 110) or not 0 < rate <= 50:
         raise ValueError('Check name, rate and duration')
     begin = time.monotonic()
-    folder = ROOT/'runs'/name
+    folder = root/'runs'/name
     folder.mkdir(parents=True)
     plan = dict(scenario=scenario, seconds=seconds, rate=rate, variant=variant,
-                seats=seats, targets=targets, seed=seed)
+                seats=seats, targets=targets, seed=seed, warmup=warmup,
+                wall_limit_s=360 if warmup else 180, drain_deadline_s=300 if warmup else 135)
     (folder/'plan.json').write_text(json.dumps(plan))
     print(name, plan, flush=True)
     compose('stop', '-t', '3', 'app', 'worker')
-    (ROOT/'server.jsonl').write_text('')
-    (ROOT/'variant').write_text(variant)
-    marker = ROOT/'restore-worker'
+    (root/'server.jsonl').write_text('')
+    (root/'variant').write_text(variant)
+    marker = root/'restore-worker'
     marker.unlink(missing_ok=True)
     reset = compose('exec', '-T', 'driver', 'python', 'manage.py', 'reset_test_data',
                     '--users', '500', '--shows', '3', '--seats', str(seats), '--load-stopped')
@@ -37,12 +50,19 @@ def trial(name, scenario, seconds, rate, variant, seats, targets, seed):
                      'artifacts/runs/'+name, source])
     events = {}
     restore = None
+    samples = []
     try:
         while proc.poll() is None:
-            if time.monotonic() - begin > 158:
+            if time.monotonic() - begin > plan['wall_limit_s'] - 22:
                 compose('stop', '-t', '2', 'app', 'driver', 'worker')
                 raise TimeoutError(name)
             time.sleep(.05)
+            elapsed = time.monotonic() - begin
+            if not samples or elapsed - samples[-1]['s'] >= 1:
+                try:
+                    samples.append(dict(s=elapsed, **host_sample()))
+                except (KeyError, ValueError, IndexError, OSError):
+                    samples.append(dict(s=elapsed, unavailable=True))
             start = folder/'start'
             if not start.exists() or not start.stat().st_size:
                 continue
@@ -67,6 +87,7 @@ def trial(name, scenario, seconds, rate, variant, seats, targets, seed):
             compose('start', restore)
         events['wall_seconds'] = time.monotonic() - begin
         (folder/'events.json').write_text(json.dumps(events, indent=2))
+        (folder/'resources.json').write_text(json.dumps(samples))
         print(events, flush=True)
 
 
@@ -80,4 +101,5 @@ if __name__ == '__main__':
     parser.add_argument('--seats', type=int, default=100)
     parser.add_argument('--targets', type=int, default=20)
     parser.add_argument('--seed', type=int, default=26)
+    parser.add_argument('--warmup', type=int, default=0)
     trial(**vars(parser.parse_args()))

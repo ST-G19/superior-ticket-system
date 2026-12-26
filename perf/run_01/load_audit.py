@@ -7,7 +7,7 @@ from collections import Counter, defaultdict
 from datetime import timedelta
 from decimal import Decimal, InvalidOperation
 
-from scripts.reconcile_tickets import moment
+from scripts.reconcile_tickets import expected_rejection, moment
 
 
 def _money(value):
@@ -206,6 +206,8 @@ def audit(manifest, rows, snapshot, scenario):
             examples[level].append(dict(level=level, reason=reason, **ids))
 
     try:
+        if snapshot.get("unsettled_request_ids"):
+            finding("INCONCLUSIVE", "Snapshot may precede pending writes")
         rows = list(rows)
         checkpoints = [r for r in rows if r.get("operation") == "checkpoint"]
         rows = [r for r in rows if r.get("operation") in {"checkout", "pay", "cancel", "query"}]
@@ -252,7 +254,7 @@ def audit(manifest, rows, snapshot, scenario):
                       and order["cancellation_reason"] == "expired" and not order["paid_at"]
                       and moment(order["deadline"]) <= moment(row["finished_at"])):
                     counts["expired_payments_rejected"] += 1
-                elif scenario == "races" and detail:
+                elif scenario == "races" and expected_rejection(row, scenario):
                     counts["race_rejections_for_review"] += 1
                 else:
                     finding("FAIL", "Unexpected business rejection", request_id=rid)

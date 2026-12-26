@@ -4,6 +4,9 @@ A PostgreSQL transaction advisory lock serializes the small teaching system's
 writes and coherent read snapshots. A savepoint isolates rejected operations
 from independent expiry cleanup. Never hold this lock across user interaction.
 """
+import hashlib
+import json
+from django.conf import settings
 from django.utils.translation import gettext as _
 from datetime import date, datetime, timedelta
 from decimal import Decimal, ROUND_HALF_UP
@@ -263,9 +266,32 @@ def _selections(show,seat_ids,now):
     if active_claims(now).filter(seat_id__in=ids).exists(): raise RuleError(_('A selected seat is reserved or sold. Please choose again.'))
     return sorted(seats,key=lambda seat:ids.index(seat.pk))
 
+class CheckoutConflict(RuleError):
+    """An existing checkout key was reused for another purchase."""
+
+
+@serialized(read_only=True)
+def checkout_status(actor, key, *, _now):
+    actor = require(actor, 'customer')
+    order = Order.objects.filter(customer=actor, checkout_key=key).first()
+    return effective_order(order, _now) if order else None
+
+
 @serialized
-def create_order(actor,show_id,seat_ids,holders,contact_data,promo_code='',*,_now):
-    actor=require(actor,'customer'); show=get(Show,show_id)
+def create_order(actor,show_id,seat_ids,holders,contact_data,promo_code='',*,checkout_key=None,_now):
+    actor = require(actor, 'customer')
+    fingerprint = ''
+    if checkout_key is not None:
+        # Look up the original intent under the same transaction lock as seat validation.
+        payload = [show_id, seat_ids, holders, contact_data, promo_code]
+        fingerprint = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
+        existing = Order.objects.filter(customer=actor, checkout_key=checkout_key).first()
+        if existing:
+            if existing.checkout_fingerprint != fingerprint:
+                raise CheckoutConflict('This checkout key was already used for a different purchase.')
+            existing.checkout_replayed = True
+            return existing
+    show=get(Show,show_id)
     values=contact(contact_data)
     seats=_selections(show,seat_ids,_now)
     if not isinstance(holders,list) or len(holders)!=len(seats): raise RuleError(_('Provide one real name for every ticket.'))
@@ -274,7 +300,8 @@ def create_order(actor,show_id,seat_ids,holders,contact_data,promo_code='',*,_no
     if used+len(seats)>2: raise RuleError(_('Each customer may hold at most two tickets per show.'))
     promo=_promo(promo_code,_now,show.concert.organizer_id)
     subtotal,reduction,total=totals([seat.zone.price for seat in seats],promo.kind if promo else None,promo.value if promo else None)
-    order=Order.objects.create(customer=actor,show=show,created_at=_now,deadline=min(_now+timedelta(minutes=15),show.starts_at),subtotal=subtotal,discount=reduction,total=total,promo=promo,promo_code=promo.code if promo else '',**values)
+    order=Order.objects.create(customer=actor,show=show,checkout_key=checkout_key,
+                               checkout_fingerprint=fingerprint,created_at=_now,deadline=min(_now+timedelta(minutes=15),show.starts_at),subtotal=subtotal,discount=reduction,total=total,promo=promo,promo_code=promo.code if promo else '',**values)
     for seat,holder in zip(seats,names):
         ticket=Ticket.objects.create(order=order,seat=seat,holder=holder,unit_price=seat.zone.price)
         Claim.objects.create(seat=seat,order=order,ticket=ticket)
@@ -386,12 +413,20 @@ def catalog(*,_now):
 def show_details(show_id,*,_now):
     show=get(Show,show_id); show.public_status=_show_status(show,_now)
     if not show.public_status: raise RuleError(_('This show is not yet publicly configured.'))
+    states = None
+    if settings.BATCH_SEAT_LOOKUP:
+        states = dict(active_claims(_now).filter(seat__zone__show=show)
+                      .values_list('seat_id', 'order__status'))
     rows=[]
     for zone in show.zones.order_by('id'):
         seats=list(zone.seats.order_by('number'))
         for seat in seats:
-            claim=active_claims(_now).filter(seat=seat).select_related('order').first()
-            seat.public_status=('reserved' if claim.order.status=='pending' else 'sold') if claim else 'available'
+            if states is None:
+                claim = active_claims(_now).filter(seat=seat).select_related('order').first()
+                state = claim.order.status if claim else None
+            else:
+                state = states.get(seat.pk)
+            seat.public_status = {'pending': 'reserved', 'paid': 'sold'}.get(state, 'available')
         rows.append((zone,seats))
     show.seat_rows=rows
     return show

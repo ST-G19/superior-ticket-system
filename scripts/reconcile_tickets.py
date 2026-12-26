@@ -13,6 +13,51 @@ def moment(value):
     return parsed
 
 
+SEAT_TAKEN = "A selected seat is reserved or sold. Please choose again."
+LIMIT = "Each customer may hold at most two tickets per show."
+EXPIRED = {"Cancelled or expired orders cannot be paid.", "Payment deadline has passed."}
+
+
+def expected_rejection(row, scenario):
+    """The lab and scenario runner consistently request English error messages."""
+    reason = row.get("body", {}).get("detail")
+    if row["operation"] == "pay":
+        return scenario == "expiry" and reason in EXPIRED
+    if row["operation"] != "checkout":
+        return False
+    if scenario == "races":
+        journey = row.get("journey", "")
+        if journey.startswith("races-pair-"):
+            return reason == SEAT_TAKEN
+        return journey.startswith(("races-limit-paid-", "races-limit-pending-")) and reason == LIMIT
+    if scenario in {"race", "flash", "hot"}:
+        return reason == SEAT_TAKEN
+    if scenario in {"limit", "limit-held", "limit-paid", "limit-pending"}:
+        return reason == LIMIT
+    # Pre-scenario evidence has no label. Still reject unknown 400s.
+    return scenario is None and reason in {SEAT_TAKEN, LIMIT}
+
+
+def matches_write(row, order, seats, captured_at, initial=()):
+    """Match operation history, not just an order that happens to own these seats."""
+    op = row["operation"]
+    if op not in {"checkout", "pay", "cancel"}:
+        return False
+    key = str(order["id"])
+    if op == "checkout" and key in initial:
+        return False
+    if (op != "checkout" or row.get("order_id") is not None) and str(row.get("order_id")) != key:
+        return False
+    if (order["customer_id"] != row["customer_id"] or order["show_id"] != row["show_id"]
+            or sorted(seats) != sorted(row["seat_ids"])):
+        return False
+    when = order.get({"checkout": "created_at", "pay": "paid_at", "cancel": "cancelled_at"}[op])
+    # Old generic snapshots lack created_at. They can only suggest a candidate.
+    if not when:
+        return op == "checkout" and "created_at" not in order
+    return moment(row["started_at"]) <= moment(when) <= moment(captured_at)
+
+
 def reconcile(manifest, requests, snapshot):
     findings = []
 
@@ -22,6 +67,10 @@ def reconcile(manifest, requests, snapshot):
     run_id = manifest["run_id"]
     if snapshot["run_id"] != run_id or any(r["run_id"] != run_id for r in requests):
         return {"run_id": run_id, "status": "INCONCLUSIVE", "findings": [{"level": "INCONCLUSIVE", "reason": "Run IDs differ"}]}
+    scenario = manifest.get("scenario")
+    if snapshot.get("unsettled_request_ids"):
+        finding("INCONCLUSIVE", "Snapshot may precede pending writes",
+                {"request_ids": snapshot["unsettled_request_ids"]})
     now = moment(snapshot["captured_at"])
     starts = {s["id"]: moment(s["starts_at"]) for s in snapshot["shows"]}
     expected_seats = {seat["id"]: show["id"] for show in manifest["shows"] for seat in show["seats"]}
@@ -90,7 +139,11 @@ def reconcile(manifest, requests, snapshot):
             continue
         status = row.get("http_status")
         if status is None:
-            candidates = [key for key, o in orders.items() if key not in initial and o["customer_id"] == row["customer_id"] and o["show_id"] == row["show_id"] and sorted(order_seats[key]) == sorted(row["seat_ids"])]
+            candidates = []
+            if operation == "checkout":
+                candidates = sorted(key for key, order in orders.items() if key not in promised
+                                    and matches_write(row, order, order_seats[key],
+                                                      snapshot["captured_at"], initial))
             traced.update(candidates)
             finding("INCONCLUSIVE", "No HTTP response; possible database orders require investigation", {**row, "candidate_order_ids": candidates})
             continue
@@ -100,6 +153,8 @@ def reconcile(manifest, requests, snapshot):
         if status == 400:
             if not row.get("body", {}).get("detail"):
                 finding("INCONCLUSIVE", "Business rejection has no recorded reason", row)
+            elif not expected_rejection(row, scenario):
+                finding("FAIL", "Unexpected rejection for this operation or scenario", row)
             continue
         expected = 201 if operation == "checkout" else 200
         if status != expected:
@@ -157,9 +212,9 @@ def database_snapshot(manifest):
         for show in shows:
             show["starts_at"] = show["starts_at"].isoformat()
             show["seats"] = [{"id": s["id"]} for s in seats if s["show_id"] == show["id"]]
-        orders = rows("SELECT id::text, customer_id, show_id, status, deadline, paid_at, refunded_at, refund_amount FROM tickets_order WHERE show_id = ANY(%s)")
+        orders = rows("SELECT id::text, customer_id, show_id, status, created_at, deadline, paid_at, cancelled_at, refunded_at, refund_amount FROM tickets_order WHERE show_id = ANY(%s)")
         for order in orders:
-            for field in ("deadline", "paid_at", "refunded_at"):
+            for field in ("created_at", "deadline", "paid_at", "cancelled_at", "refunded_at"):
                 if order[field] is not None:
                     order[field] = order[field].isoformat()
             if order["refund_amount"] is not None:
