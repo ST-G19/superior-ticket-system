@@ -43,6 +43,11 @@ def database_snapshot(manifest):
                    cancellation_reason
             FROM tickets_order WHERE show_id = ANY(%s)
         """)
+        if manifest.get('keyed'):
+            keys = rows("SELECT id::text, checkout_key::text FROM tickets_order WHERE show_id = ANY(%s)")
+            lookup = {r['id']: r['checkout_key'] for r in keys}
+            for order in orders:
+                order['checkout_key'] = lookup[order['id']]
         tickets = rows("""
             SELECT t.id::text, t.order_id::text, t.seat_id, t.unit_price
             FROM tickets_ticket t JOIN tickets_order o ON t.order_id = o.id

@@ -44,6 +44,8 @@ def matches_write(row, order, seats, captured_at, initial=()):
     if op not in {"checkout", "pay", "cancel"}:
         return False
     key = str(order["id"])
+    if op == "checkout" and row.get("checkout_key") and row["checkout_key"] != order.get("checkout_key"):
+        return False
     if op == "checkout" and key in initial:
         return False
     if (op != "checkout" or row.get("order_id") is not None) and str(row.get("order_id")) != key:
@@ -149,6 +151,8 @@ def reconcile(manifest, requests, snapshot):
             continue
         if status >= 500 or status in {401, 403, 404, 422}:
             finding("FAIL", "Unexpected HTTP error for prepared experiment", row)
+            continue
+        if status == 429 and operation == "checkout" and manifest.get("cap"):
             continue
         if status == 400:
             if not row.get("body", {}).get("detail"):

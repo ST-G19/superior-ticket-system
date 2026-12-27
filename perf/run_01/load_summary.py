@@ -106,12 +106,14 @@ def summarize(folder):
     timeouts = [r for r in rows if r["http_status"] is None and
                 r["body"].get("detail") in {"TimeoutError", "timeout", "socket.timeout"}]
     expected = sum(expected_error(r, scenario) for r in rows)
-    unexpected = len(rows) - expected - sum(map(success, rows))
+    busy = sum(r['http_status'] == 429 and r['operation'] == 'checkout' for r in rows)
+    unexpected = len(rows) - expected - sum(map(success, rows)) - (busy if plan.get('cap') else 0)
     out = {"run": folder.name, **{k: plan.get(k) for k in ("scenario", "rate", "seconds", "seed", "seats", "variant")}}
     out.update(
+        http_429=busy, cap=plan.get('cap', 0), revision=plan.get('revision'), keyed=plan.get('keyed', False),
         warmup_s=warmup, n=len(rows), http_200=statuses[200], http_201=statuses[201], http_400=statuses[400],
         http_5xx=sum(v for s, v in statuses.items() if s and 500 <= s < 600),
-        other_http=sum(v for s, v in statuses.items() if s and s not in (200, 201, 400) and not 500 <= s < 600),
+        other_http=sum(v for s, v in statuses.items() if s and s not in (200, 201, 400, 429) and not 500 <= s < 600),
         timeouts=len(timeouts), unavailable=statuses[None] - len(timeouts),
         expected_400=expected, unexpected=unexpected,
         unexpected_pct=round(100 * unexpected / len(rows), 3) if rows else None,

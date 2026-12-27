@@ -25,6 +25,8 @@ def run(folder, source):
     scenario = plan['scenario']
     manifest = json.loads(source.read_text())
     manifest['scenario'] = scenario
+    manifest['keyed'] = plan.get('keyed', False)
+    manifest['cap'] = plan.get('cap', 0)
     manifest['contest_seats'] = plan['targets']
     if manifest['initial_orders'] or database_snapshot(manifest)['orders']:
         raise RuntimeError('Expected fresh inventory')

@@ -45,6 +45,11 @@ def bootstrap():
     variant = Path('/app/artifacts/variant').read_text().strip()
     if variant not in {'batch', 'baseline'}:
         raise ValueError('Unknown seat lookup variant')
+    import os
+    if os.getenv('LAB_LEGACY') == '1' and variant == 'batch':
+        from tickets import services
+        from perf.run_01 import load_candidate
+        services.show_details = load_candidate.show_details
     settings.BATCH_SEAT_LOOKUP = variant == 'batch'
     return application
 

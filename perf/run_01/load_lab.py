@@ -9,13 +9,26 @@ import time
 
 def host_sample():
     # Linux host counters, including unrelated processes. Compute CPU use from successive deltas.
+    if os.name == 'nt':
+        import ctypes
+        from ctypes import wintypes
+        idle, kernel, user = (wintypes.FILETIME() for _ in range(3))
+        if not ctypes.windll.kernel32.GetSystemTimes(*map(ctypes.byref, (idle, kernel, user))):
+            raise OSError('GetSystemTimes failed')
+        def ticks(x):
+            return (x.dwHighDateTime << 32) + x.dwLowDateTime
+        stats = (ctypes.c_ulonglong * 8)()
+        stats[0] = ctypes.sizeof(stats)
+        if not ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(stats)):
+            raise OSError('GlobalMemoryStatusEx failed')
+        return dict(cpu_total=ticks(kernel)+ticks(user), cpu_idle=ticks(idle), available_kib=stats[2]//1024)
     fields = Path('/proc/stat').read_text().splitlines()[0].split()[1:9]
     cpu = list(map(int, fields))
     memory = dict(line.split(':', 1) for line in Path('/proc/meminfo').read_text().splitlines())
     return dict(cpu_total=sum(cpu), cpu_idle=cpu[3]+cpu[4],
                 available_kib=int(memory['MemAvailable'].split()[0]))
 
-DC = ['docker', 'compose', '--env-file', '/dev/null', '-p', 'st26lab', '-f', str(Path(__file__).with_name('compose.load.yaml'))]
+DC = ['docker', 'compose', '--env-file', os.devnull, '-p', 'st26lab', '-f', str(Path(__file__).with_name('compose.load.yaml'))]
 
 
 
@@ -34,6 +47,8 @@ def trial(name, scenario, seconds, rate, variant, seats, targets, seed, warmup=0
     folder.mkdir(parents=True)
     plan = dict(scenario=scenario, seconds=seconds, rate=rate, variant=variant,
                 seats=seats, targets=targets, seed=seed, warmup=warmup,
+                threads=int(os.getenv('LOAD_THREADS','2')), revision=os.getenv('LOAD_REVISION'), cap=int(os.getenv('LOAD_CAP', '0')),
+                keyed=os.getenv('LOAD_LEGACY', '0') != '1',
                 wall_limit_s=360 if warmup else 180, drain_deadline_s=300 if warmup else 135)
     (folder/'plan.json').write_text(json.dumps(plan))
     print(name, plan, flush=True)

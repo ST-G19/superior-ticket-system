@@ -5,6 +5,8 @@ x-runtime: &runtime
   user: ${LOAD_UID:-1000:1000}
   working_dir: /app
   environment:
+    SUPERIOR_CHECKOUT_IN_FLIGHT: ${LOAD_CAP:-0}
+    LAB_LEGACY: ${LOAD_LEGACY:-0}
     DJANGO_SETTINGS_MODULE: perf.run_01.load_settings
     SUPERIOR_TEST_DB_HOST: db
     SUPERIOR_TEST_DB_PORT: "5432"
@@ -15,8 +17,8 @@ x-runtime: &runtime
     - ../__init__.py:/app/perf/__init__.py:ro
     - .:/app/perf/run_01:ro
     - ../../scripts:/app/scripts:ro
-    - ../../tickets:/app/tickets:ro
-    - ../../superior:/app/superior:ro
+    - ${LOAD_SOURCE:-../..}/tickets:/app/tickets:ro
+    - ${LOAD_SOURCE:-../..}/superior:/app/superior:ro
     - ../../tests:/app/tests:ro
     - ${LOAD_OUT:?Set LOAD_OUT to an empty lab directory}:/app/artifacts
 services:
@@ -39,7 +41,7 @@ services:
     command: ["sleep","infinity"]
   app:
     <<: *runtime
-    command: ["gunicorn","perf.run_01.load_wsgi:application","--bind","0.0.0.0:8000","--workers","2","--threads","2","--timeout","60"]
+    command: ["gunicorn","perf.run_01.load_wsgi:application","--bind","0.0.0.0:8000","--workers","2","--threads","${LOAD_THREADS:-2}","--timeout","60"]
   worker:
     <<: *runtime
     command: ["python","manage.py","expire_orders","--loop","--interval","5"]

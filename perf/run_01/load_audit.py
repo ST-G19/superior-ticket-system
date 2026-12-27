@@ -238,6 +238,13 @@ def audit(manifest, rows, snapshot, scenario):
             status, op = row["http_status"], row["operation"]
             order = orders.get(str(row["order_id"]))
             rid = row["request_id"]
+            if op == 'checkout' and manifest.get('keyed'):
+                key = row.get('checkout_key')
+                if not key or (status == 201 and (not order or order.get('checkout_key') != key)):
+                    finding("FAIL", "Missing or inconsistent checkout key", request_id=rid)
+            if status == 429 and op == 'checkout' and manifest.get('cap'):
+                counts["admission_rejections"] += 1
+                continue
             if status is None or status >= 500:
                 counts["missing_success_response"] += 1
                 if op != "query":

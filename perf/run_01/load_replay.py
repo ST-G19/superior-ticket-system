@@ -44,6 +44,8 @@ def replay(folder):
     scenario = plan['scenario']
     if manifest.get('scenario', scenario) != scenario or snapshot['run_id'] != manifest['run_id']:
         raise ValueError('Scenario or snapshot does not belong to this run')
+    if any(manifest.get(k, default) != plan.get(k, default) for k, default in [('cap', 0), ('keyed', False)]):
+        raise ValueError('Mismatched admission or checkout mode')
     manifest['scenario'] = scenario
     traffic, requests, trace = map(lines, ['traffic.jsonl', 'requests.jsonl', 'server.jsonl'])
     client = [r for r in traffic if r['operation'] != 'checkpoint']
