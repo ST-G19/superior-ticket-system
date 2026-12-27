@@ -29,7 +29,7 @@ def _redact(value):
 
 
 def request(manifest, emit, t0, operation, customer, token, show, seats,
-            order_id=None, journey="", scheduled=None):
+            order_id=None, journey="", scheduled=None, *, retry_key=None):
     """Make a single attempt, recording even missing or malformed responses."""
     show_path = f"/shows/{show['id']}"
     path = {
@@ -53,11 +53,12 @@ def request(manifest, emit, t0, operation, customer, token, show, seats,
                "Content-Type": "application/json", "X-Request-ID": rid}
     checkout_key = None
     if operation == 'checkout' and manifest.get('keyed'):
-        checkout_key = str(uuid.uuid4())
+        checkout_key = retry_key or str(uuid.uuid4())
         headers['Idempotency-Key'] = checkout_key
     if token and operation not in {"catalog", "detail", "show"}:
         headers["Authorization"] = f"Bearer {token}"
     connection = HTTPConnection("app", 8000, timeout=5)
+    retry_after = None
     started = datetime.now(timezone.utc).isoformat()
     start = time.monotonic()
     try:
@@ -65,6 +66,8 @@ def request(manifest, emit, t0, operation, customer, token, show, seats,
         response = connection.getresponse()
         raw = response.read()
         status = response.status
+        if status == 503:
+            retry_after = response.getheader('Retry-After')
     except (HTTPException, OSError) as exc:
         status = None
         body = {"detail": type(exc).__name__}
@@ -91,6 +94,7 @@ def request(manifest, emit, t0, operation, customer, token, show, seats,
         "http_status": status, "order_id": body.get("id") if operation == "checkout" else order_id,
         "body": _redact(evidence), "elapsed_ms": (end - start) * 1000,
         "at": start - t0, "lag_ms": None if scheduled is None else (start - t0 - scheduled) * 1000,
+        "retry_after": retry_after,
         "journey": journey, "checkout_key": checkout_key,
     })
     expected = 201 if operation == "checkout" else 200

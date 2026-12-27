@@ -86,3 +86,18 @@ python -m perf.run_01.compare --run artifacts/final01
 python -m pytest -q tests/test_lost_reply.py --liveserver=127.0.0.1:0
 python scripts/mutation_check.py
 ```
+
+## Database outage and clean-room replay
+
+API database connectivity failures return HTTP 503 with Retry-After in seconds and no-store. A write may already have committed. Check the authenticated order first and use the same Idempotency-Key and unchanged payload for a checkout retry. Never blindly retry a purchase with a new key. Clients without a key should inspect their orders before taking action.
+
+Run `python -m perf.run_01.compare --only recovery --run artifacts/recovery01` with Docker Desktop in Linux mode. The original strict availability check still marks 5xx checkout attempts as failures. After the timed DB snapshot the lab retries each 503 checkout twice with its original key. retry.json is a separate post-recovery observation. Verify the same buyer, show, order ID, tickets and seat claims with load_replay. No extra payments are made.
+
+To reproduce the December 27 Windows delivery on a fresh Linux filesystem, from the repository root in PowerShell run the following for the trusted Group 19 archive. The archived verifier executes in a networkless container without access to the host project, database or Docker socket.
+
+```powershell
+$zip = (Resolve-Path ../Group19_Docker_20261227.zip).Path
+Get-Content -Raw scripts/verify_delivery.py | docker run --rm -i --network none --read-only --cap-drop ALL --security-opt=no-new-privileges --tmpfs /tmp:rw,noexec,size=512m --user 65534:65534 --mount "type=bind,source=$zip,target=/delivery.zip,readonly" python:3.12-slim python -ISB - /delivery.zip
+```
+
+A container checks portability of the archived evidence and evaluator, not hardware independence or independent implementation of the business rules.

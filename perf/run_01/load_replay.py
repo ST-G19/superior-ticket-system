@@ -91,6 +91,10 @@ def replay(folder):
     if len(checks) != expected_checks.get(scenario, 0):
         raise ValueError('Missing or repeated checkpoints')
     result = summarize(folder)
+    if scenario == 'db' and manifest.get('keyed') and any(
+            r['operation'] == 'checkout' and r['http_status'] == 503 for r in requests):
+        from perf.run_01.retry_probe import verify
+        result['verified_retries'] = verify(traffic, read('retry.json'))
     result.update(wall_s=round(events['wall_seconds'], 2), checks=len(checks),
                   failed_checks=[r['checkpoint'] for r in checks if not r['ok']])
     if scenario in ('app', 'db', 'control', 'overload'):

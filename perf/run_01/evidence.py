@@ -67,9 +67,9 @@ def bundle(root, out, *, regrade=False, count=None):
                 raise ValueError('Invalid run directory')
             folder = stage / 'runs' / source.name
             folder.mkdir(parents=True)
-            for name in FILES + ('resources.json',):
+            for name in FILES + ('resources.json', 'retry.json'):
                 path = source / name
-                if name == 'resources.json' and not path.exists():
+                if name in ('resources.json', 'retry.json') and not path.exists():
                     continue
                 if path.is_symlink() or not path.is_file():
                     raise ValueError(f'Missing or linked evidence: {path}')

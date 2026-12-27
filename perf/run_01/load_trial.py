@@ -85,6 +85,9 @@ def run(folder, source):
     for key, value in (('snapshot', data), ('ledger', reconcile(manifest, order_rows, data)),
                        ('audit', audit(manifest, rows, data, scenario))):
         (folder/(key+'.json')).write_text(json.dumps(value, indent=2))
+    if scenario == 'db' and manifest['keyed']:
+        from perf.run_01.retry_probe import probe
+        probe(folder, manifest, rows, t0)
     print(folder.name, len(rows), 'records', len(data['claims']), 'claims', value['status'], flush=True)
 
 

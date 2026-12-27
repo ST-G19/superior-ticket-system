@@ -9,6 +9,7 @@ from django.conf import settings
 from django.contrib.auth.hashers import check_password
 from django.core import signing
 from django.utils import timezone
+from django.db import OperationalError, InterfaceError
 from ninja import Header, NinjaAPI, Query, Status
 from ninja.errors import HttpError, ValidationError as NinjaValidationError
 from ninja.security import HttpBearer
@@ -116,6 +117,8 @@ class ContractNinjaAPI(NinjaAPI):
                 if method.upper() not in {'GET', 'POST', 'PUT', 'PATCH', 'DELETE'}:
                     continue
                 responses = operation.setdefault('responses', {})
+                self._add_error_response(responses, 503, 'Database temporarily unavailable. Check order status before resubmitting.')
+                responses[503]['headers'] = {'Retry-After': {'schema': {'type': 'integer'}}}
                 if operation.get('requestBody'):
                     self._add_error_response(
                         responses, 400, 'Malformed JSON or a rejected business rule.')
@@ -162,6 +165,21 @@ api = ContractNinjaAPI(
     openapi_url='/openapi.json',
     urls_namespace='api-v1',
 )
+
+
+@api.exception_handler(OperationalError)
+@api.exception_handler(InterfaceError)
+def unavailable(request, exc):
+    # SQL errors such as deadlocks, cancellations and bad credentials are not outages.
+    state = getattr(exc.__cause__, 'sqlstate', None)
+    if state and not (state.startswith('08') or state in {'57P01', '57P02', '57P03', '53300'}):
+        raise exc
+    detail = ('Database temporarily unavailable. Check your order before retrying. '
+              'For checkout, reuse the original Idempotency-Key.')
+    response = api.create_response(request, {'detail': detail}, status=503)
+    response['Retry-After'] = '2'
+    response['Cache-Control'] = 'no-store'
+    return response
 
 
 @api.exception_handler(RuleError)
