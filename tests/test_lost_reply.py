@@ -1,5 +1,6 @@
 """A loopback proxy drops one real committed checkout response before the buyer sees it."""
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import ExitStack
 from http.client import HTTPConnection, RemoteDisconnected
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
@@ -52,17 +53,22 @@ def test_network_loss_then_simultaneous_retries(world, live_server, copies):
     assert len(committed) == 1 and committed[0][0] == 201
     gate = Barrier(copies)
 
-    def retry(_):
-        connection = HTTPConnection(server.hostname, server.port, timeout=30)
-        try:
-            gate.wait(timeout=10)
-            connection.request('POST', path, payload, headers)
-            response = connection.getresponse()
-            return response.status, json.loads(response.read())['id']
-        finally:
-            connection.close()
+    def retry(connection):
+        gate.wait(timeout=10)
+        connection.request('POST', path, payload, headers)
+        response = connection.getresponse()
+        return response.status, json.loads(response.read())['id']
 
-    with ThreadPoolExecutor(max_workers=copies) as pool:
-        assert list(pool.map(retry, range(copies))) == [(200, committed[0][1])] * copies
+    # Establish TCP first so the tiny development server's listen backlog
+    # doesn't turn this application-level race into a connection burst.
+    with ExitStack() as stack:
+        sockets = []
+        for _ in range(copies):
+            conn = HTTPConnection(server.hostname, server.port, timeout=30)
+            stack.callback(conn.close)
+            conn.connect()
+            sockets.append(conn)
+        with ThreadPoolExecutor(max_workers=copies) as pool:
+            assert list(pool.map(retry, sockets)) == [(200, committed[0][1])] * copies
     assert Order.objects.count() == Ticket.objects.count() == Claim.objects.count() == 1
     assert str(Order.objects.get(checkout_key=key).pk) == committed[0][1]
